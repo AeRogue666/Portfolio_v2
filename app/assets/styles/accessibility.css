@@ -32,7 +32,7 @@ html[data-contrast="high"] {
 /* En contraste élevé, la sidebar peut contenir plus de contenu qu'en mode normal
 (textes plus grands, espacements plus importants). On active le scroll pour garantir
 l'accessibilité du contenu hors viewport, sur desktop et mobile. */
-html[data-crontrast="high"] #sidebar-left,
+html[data-contrast="high"] #sidebar-left,
 html[data-contrast="high"] #sidebar-right {
   overflow-y: auto;
   scrollbar-width: thin;
@@ -64,7 +64,7 @@ html[data-grayscale="true"] {
   --brand-color: var(--brand-color-gray);
   --success: var(--success-gray);
   --warning: var(--warning-gray);
-  --danger: var(--danger-gray);
+  --danger: var(--danger-contrast);
 
   --card-project-bg: var(--card-project-bg-grayscale);
   --card-project-accent: var(--card-project-accent-grayscale);
@@ -84,7 +84,7 @@ html[data-grayscale="true"] {
   --card-talk-accent: var(--card-talk-accent-grayscale);
 }
 
-html[data-grayscale="true"] image {
+html[data-grayscale="true"] img, html[data-grayscale="true"] svg {
   filter: grayscale(100%);
 }
 

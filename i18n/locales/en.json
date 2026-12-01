@@ -211,6 +211,7 @@
     "placeholder": "Search a post or a page here"
   },
   "filters": {
+    "label": "Feed filters",
     "filters": "Filters",
     "tags": "Tags",
     "kinds": "Kinds",
@@ -231,14 +232,15 @@
   "feed": {
     "title": "Portfolio - projects and contents",
     "load_more": "Load more articles",
-    "loaded_new_articles": "No more article available | A new article is available | {article} new articles available",
+    "page_announcement": "Page {page} of {totalPages} : showing items {start} to {end} of {total}",
     "no_results": "No posts match your filters. Try adjusting your selection.",
     "showing_filtered": "Showing {count} of {total} posts",
     "showing_all": "Showing {total} posts"
   },
   "pagination": {
     "previous": "Previous page",
-    "next": "Next page"
+    "next": "Next page",
+    "label": "Articles pagination"
   },
   "post": {
     "read_post": "Read the post",

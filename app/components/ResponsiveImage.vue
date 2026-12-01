@@ -26,16 +26,16 @@ const props = defineProps<{
 }>();
 
 const src = computed(() => {
-    if (props.image) return props.image.sources.feed?.mobile || props.image.sources.detail?.mobile
-    return props.mobile || props.desktop || '';
+    if (props.image) return props.image.sources.feed?.desktop || props.image.sources.detail?.desktop
+    return props.desktop || props.mobile || '';
 }),
     tabletSrc = computed(() => {
         if (props.image) return props.image.sources.feed?.tablet || props.image.sources.detail?.tablet
         return props.tablet || props.desktop || src.value;
     }),
     desktopSrc = computed(() => {
-        if (props.image) return props.image.sources.feed?.desktop || props.image.sources.detail?.desktop
-        return props.desktop || tabletSrc.value;
+        if (props.image) return props.image.sources.feed?.mobile || props.image.sources.detail?.mobile
+        return props.mobile || tabletSrc.value;
     }),
     altText = computed(() => {
         if (props.title) return '';

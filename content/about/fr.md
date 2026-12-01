@@ -9,13 +9,13 @@ image:
   alt: ""
   sources:
     feed:
-      mobile: /images/logo/mobile/dark.png
-      desktop: /images/logo/desktop/dark.png
-      tablet: /images/logo/mobile/dark.png
+      mobile: /images/logo/logo_k_dark_no_bg.png
+      desktop: /images/logo/logo_k_dark_no_bg.png
+      tablet: /images/logo/logo_k_dark_no_bg.png
     detail:
-      mobile: /images/logo/mobile/dark.png
-      desktop: /images/logo/desktop/dark.png
-      tablet: /images/logo/mobile/dark.png
+      mobile: /images/logo/logo_k_dark_no_bg.png
+      desktop: /images/logo/logo_k_dark_no_bg.png
+      tablet: /images/logo/logo_k_dark_no_bg.png
 kind: about
 locale: fr
 pinned: false

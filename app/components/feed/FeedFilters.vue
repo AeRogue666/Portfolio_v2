@@ -76,7 +76,7 @@ const handleResetFilters = () => {
 
 <template>
     <section aria-labelledby="feed-filter-title">
-        <h2 id="feed-filter-title" class="sr-only">Feed filters</h2>
+        <h2 id="feed-filter-title" class="sr-only">{{ t("filters.label") }}</h2>
         <!-- Tri + Bouton filtres -->
         <div class="flex items-center gap-2 mt-4 mb-4">
             <!-- Tri -->
@@ -95,24 +95,24 @@ const handleResetFilters = () => {
 
             <div class="flex items-center ml-auto gap-2">
                 <!-- Badge compteur de filtres actifs -->
-                <div v-if="hasActiveFilters" aria-live="polite"
-                    class="text-sm text-(--text-2) whitespace-nowrap fs-body">
-                    {{ t('filters.active_count', { count: selectedTags.length }) }}
+                <div aria-live="polite" aria-atomic="true" class="text-sm text-(--text-2) whitespace-nowrap fs-body">
+                    <span v-if="hasActiveFilters">
+                        {{ t('filters.active_count', { count: selectedTags.length }) }}
+                    </span>
                 </div>
 
-                <UModal class="flex flex-col w-full h-full gap-4" :title="t('filters.filters')"
-                    :description="t('filters.filter_options')" :close="{
+                <UModal v-model:open="isFiltersOpen" class="flex flex-col w-full h-full gap-4"
+                    :title="t('filters.filters')" :description="t('filters.filter_options')" :close="{
                         class: 'fs-body text-(--text)'
                     }" :ui="{
-                    base: 'bg-(--bg-2) hover:bg-(--bg-2) focus-visible:bg-(--bg-2) fs-body',
-                    content: 'bg-(--bg-2)',
-                    value: grayscale && colorMode.value == 'dark' ? 'text-inverted fs-body' : 'text-(--text) fs-body',
-                    item: grayscale && colorMode.value == 'dark' ? 'text-inverted fs-body' : 'text-(--text) fs-body',
-                }">
-                    <UButton :name="t('filters.filters')" :label="t('filters.filters')"
-                        :aria-description="t('filters.filter_description')" :aria-expanded="isFiltersOpen"
-                        aria-controls="filters-panel" variant="ghost" color="neutral" size="xl" tabindex="0"
-                        leading-icon="fa7-solid:sliders"
+                        base: 'bg-(--bg-2) hover:bg-(--bg-2) focus-visible:bg-(--bg-2) fs-body',
+                        content: 'bg-(--bg-2)',
+                        value: grayscale && colorMode.value == 'dark' ? 'text-inverted fs-body' : 'text-(--text) fs-body',
+                        item: grayscale && colorMode.value == 'dark' ? 'text-inverted fs-body' : 'text-(--text) fs-body',
+                    }">
+                    <UButton :label="t('filters.filters')" :aria-description="t('filters.filter_description')"
+                        :aria-expanded="isFiltersOpen" aria-controls="filters-panel" variant="ghost" color="neutral"
+                        size="xl" leading-icon="fa7-solid:sliders"
                         class="flex flex-row bg-(--bg-2) text-base text-(--text) font-medium hover:bg-(--bg-2) focus-visible:bg-(--bg-2) focus:ring-2 focus:ring-inverted fs-body" />
 
                     <template #body>
@@ -126,11 +126,15 @@ const handleResetFilters = () => {
                                     @click="handleKindClick(kind.value)" :aria-pressed="isKindSelected(kind.value)"
                                     :class="[
                                         'px-3 py-2 font-medium rounded transition-colors fs-body',
-                                        isKindSelected(kind.value)
-                                            ? 'bg-green-500 text-white ring-2 ring-blue-300'
-                                            : 'bg-(--bg-3) text-(--text-2) border border-bg-(--border-subtle)'
+                                        isKindSelected(kind.value) && grayscale
+                                            ? 'bg-(--text) text-(--bg) hover:bg-(--bg) hover:text-(--text) hover:ring-2 hover:ring-(--focus) focus-visible::bg-(--bg) focus-visible::text-(--text) focus-visible::ring-2 focus-visible::ring-(--focus)'
+                                            : isKindSelected(kind.value)
+                                            ? 'bg-(--brand-color)/50 text-(--text) ring-2 ring-(--focus)'
+                                            : 'bg-(--bg-3) text-(--text-2) border border-(--border-subtle)'
                                     ]">
                                     {{ t(kind.label) }}
+                                    <UIcon v-if="isKindSelected(kind.value)" name="fa7-solid:check" class="size-3.5"
+                                        aria-hidden="true" />
                                 </UButton>
                             </div>
                         </div>
@@ -147,11 +151,15 @@ const handleResetFilters = () => {
                                 <UButton v-for="tag in availableTags" :key="tag" @click="handleTagClick(tag)"
                                     :aria-pressed="isTagSelected(tag)" :class="[
                                         'px-3 py-2 text-sm font-medium rounded transition-colors fs-body',
-                                        isTagSelected(tag)
-                                            ? 'bg-green-500 text-white ring-2 ring-green-300'
-                                            : 'bg-(--bg-3) text-(--text-2) border border-bg-(--border-subtle)'
+                                        isTagSelected(tag) && grayscale
+                                            ? 'bg-(--text) text-(--bg) hover:bg-(--bg) hover:text-(--text) hover:ring-2 hover:ring-(--focus) focus-visible::bg-(--bg) focus-visible::text-(--text) focus-visible::ring-2 focus-visible::ring-(--focus)'
+                                            : isTagSelected(tag)
+                                            ? 'bg-(--brand-color)/50 text-(--text) ring-2 ring-(--focus)'
+                                            : 'bg-(--bg-3) text-(--text-2) border border-(--border-subtle)'
                                     ]">
                                     {{ tag }}
+                                    <UIcon v-if="isTagSelected(tag)" name="fa7-solid:check" class="size-3.5"
+                                        aria-hidden="true" />
                                 </UButton>
                             </div>
                             <p v-if="availableTags.length === 0" class="mt-2 fs-small text-(--text-3) italic">
@@ -162,13 +170,13 @@ const handleResetFilters = () => {
                         <!-- Bouton Reset -->
                         <div v-if="hasActiveFilters" class="pt-4 border-t border-(--border-subtle)">
                             <UButton @click="handleResetFilters" variant="soft" color="neutral"
-                                class="text-base bg-(--danger) text-(--text-1) fs-body hover:bg-(--accent) font-medium">
+                                class="text-base bg-(--danger) text-(--text) fs-body hover:bg-(--danger)/20 border border-(--border-medium) font-medium">
                                 <Icon name="fa7-solid:filter" class="size-4" />
                                 {{ t('filters.reset') }}
                             </UButton>
                         </div>
                     </template>
-                </Umodal>
+                </UModal>
             </div>
         </div>
     </section>

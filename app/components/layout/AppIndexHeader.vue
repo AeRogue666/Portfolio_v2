@@ -30,7 +30,7 @@ const isCollapsed = useState('sidebar-collapsed');
 
       <UContainer>
         <NuxtLink to="/" tabindex="0" :aria-label="t('header.span_title')"
-          class="relative w-max flex gap-1.5 focus:outline-none focus-visible:outline-none hover:text-highlighted rounded-lg px-2 py-1">
+          class="relative w-max flex gap-1.5 hover:text-highlighted rounded-lg px-2 py-1">
           <UColorModeImage light="/images/logo/logo_light_300x100.png" dark="/images/logo/logo_dark_300x100.png" width="150" height="50" sizes="150px" densities="x1 x2" fetchpriority="high" alt="" aria-hidden="true" :class="grayscale ? 'grayscale-100' : ''" />
         </NuxtLink>
       </UContainer>

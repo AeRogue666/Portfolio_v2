@@ -60,7 +60,7 @@ html[data-grayscale="true"] {
   THEME DARK GRAYSCALE
 ============ */
 
-[data-theme="dark"][data-grayscale="true"],
+[data-theme="dark"],
 .dark[data-grayscale="true"],
 html[data-grayscale="true"] {
   /* Backgrounds */

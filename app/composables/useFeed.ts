@@ -11,8 +11,28 @@ export function useFeed(options?: UseFeedOptions) {
   const router = useRouter();
   const { locale } = useI18n();
 
-  const limit = options?.limit ?? 10,
-    offset = ref<number>(0);
+  const limit = options?.limit ?? 10;
+  // offset = ref<number>(0);
+
+  /* ======
+      Pagination synchronisée avec l'URL (?page=2)
+    ====== */
+  const page = computed<number>({
+    get: () => {
+      const p = Number(route.query.page);
+      return Number.isInteger(p) && p >= 1 ? p : 1;
+    },
+    set: (newPage: number) => {
+      router.push({
+        query: {
+          ...route.query,
+          page: newPage > 1 ? String(newPage) : undefined,
+        },
+      });
+    },
+  });
+
+  const offset = computed(() => (page.value - 1) * limit);
 
   /* ======
       Récupérer les filtres depuis l'URL
@@ -78,8 +98,8 @@ export function useFeed(options?: UseFeedOptions) {
 
   const feedKey = computed(
     () =>
-      `feed-${locale.value}-${offset.value}:${limit}-${selectedTags.value.join(",")}-${selectedKinds.value.join(",")}-${sortBy.value}`,
-  );
+      `feed-${locale.value}:${limit}-${selectedTags.value.join(",")}-${selectedKinds.value.join(",")}-${sortBy.value}`,
+  ); // -${offset.value} après locale.value
 
   const { data, status, error, refresh } = useAsyncData(
     feedKey,
@@ -146,25 +166,15 @@ export function useFeed(options?: UseFeedOptions) {
       // Tri
       switch (sortBy.value) {
         case "oldest":
-          items.sort(
-            (a, b) =>
-              new Date(a.created_at).getTime() -
-              new Date(b.created_at).getTime(),
-          );
-          break;
+          return new Date(a.created_at).getTime() -
+            new Date(b.created_at).getTime();
         case "alpha":
-          items.sort((a, b) => (a.title ?? "").localeCompare(b.title ?? ""));
-          break;
+          return (a.title ?? "").localeCompare(b.title ?? "");
         case "alpha-desc":
-          items.sort((a, b) => (b.title ?? "").localeCompare(a.title ?? ""));
-          break;
+          return (b.title ?? "").localeCompare(a.title ?? "");
         default:
-          items.sort(
-            (a, b) =>
-              new Date(b.created_at).getTime() -
-              new Date(a.created_at).getTime(),
-          );
-          break;
+          return new Date(b.created_at).getTime() -
+            new Date(a.created_at).getTime();
       }
     });
 
@@ -179,11 +189,10 @@ export function useFeed(options?: UseFeedOptions) {
   );
 
   const total = computed(() => filteredItems.value.length);
-
-  const hasMore = computed(
+  const totalPages = computed(() => Math.max(1, Math.ceil(total.value / limit)));
+  /* const hasMore = computed(
     () => paginatedItems.value.length < filteredItems.value.length,
-  );
-
+  ); */
   const availableTags = computed(() => {
     const tags = new Set<string>();
 
@@ -203,11 +212,11 @@ export function useFeed(options?: UseFeedOptions) {
       ? selectedTags.value.filter((t: string) => t !== tag)
       : [...selectedTags.value, tag];
 
-    offset.value = 0;
     router.push({
       query: {
         ...route.query,
         tags: newTags.length > 0 ? newTags.join(",") : undefined,
+        page: undefined
       },
     });
   };
@@ -217,42 +226,39 @@ export function useFeed(options?: UseFeedOptions) {
       ? selectedKinds.value.filter((k: FeedKind) => k !== kind)
       : [...selectedKinds.value, kind];
 
-    offset.value = 0;
     router.push({
       query: {
         ...route.query,
         kinds: newKinds.length > 0 ? newKinds.join(",") : undefined,
+        page: undefined
       },
     });
   };
 
   const setSortBy = (sort: FeedSortValue) => {
-    offset.value = 0;
     router.push({
       query: {
         ...route.query,
         sort: sort !== "recent" ? sort : undefined,
+        page: undefined
       },
     });
   };
 
   // Réinitialiser tous les filtres
   const resetFilters = () => {
-    offset.value = 0;
     router.push({
       query: {},
     });
   };
 
-  const loadMore = () => {
-    offset.value += limit;
-  };
-
   return {
     items: paginatedItems,
     total,
+    limit,
+    page,
+    totalPages,
     availableTags,
-    hasMore,
     status,
     error,
 
@@ -264,7 +270,6 @@ export function useFeed(options?: UseFeedOptions) {
     toggleKind,
     setSortBy,
     resetFilters,
-    loadMore,
     refresh,
   };
 }

@@ -211,6 +211,7 @@
     "placeholder": "Chercher un post ou une page"
   },
   "filters": {
+    "label": "Filtres du fil d'actualité",
     "filters": "Filtres",
     "tags": "Tags",
     "kinds": "Types d'articles",
@@ -231,14 +232,15 @@
   "feed": {
     "title": "CodeKorico - Projets et contenus",
     "load_more": "Charger d'autres articles",
-    "loaded_new_articles": "Aucun nouvel article disponible | Un nouvel article est disponible | {article} nouveaux articles disponibles",
+    "page_announcement": "Page {page} sur {totalPages} : affichage des éléments {start} à {end} sur {total}",
     "no_results": "Aucun post ne correspond à vos filtres. Essayez d'ajuster votre sélection.",
     "showing_filtered": "Affichage de {count} sur {total} posts",
     "showing_all": "Affichage de {total} posts"
   },
   "pagination": {
     "previous": "Page précédente",
-    "next": "Page suivante"
+    "next": "Page suivante",
+    "label": "Pagination des articles"
   },
   "post": {
     "read_post": "Lire le post",

@@ -7,7 +7,6 @@ const feedStore = useFeedStore(),
 const {
     items,
     availableTags,
-    hasMore,
     selectedTags,
     selectedKinds,
     sortBy,
@@ -17,11 +16,21 @@ const {
     toggleKind,
     setSortBy,
     resetFilters,
-    loadMore,
-    total
+    total,
+    page,
+    limit,
+    totalPages
 } = useFeed({ limit: 10 });
+const feedTopRef = ref<HTMLElement | null>(null);
 
 const { polite, assertive } = useAnnouncer();
+
+const getPageRoute = (p: number) => ({
+    query: {
+        ...route.query,
+        page: p > 1 ? String(p) : undefined,
+    },
+});
 
 // Mettre à jour le store avec les posts
 watch(items, (newItems: any) => {
@@ -30,6 +39,14 @@ watch(items, (newItems: any) => {
         polite('Feed reloaded successfully');
     } catch (err) {
         assertive('Error: Feed failed to reload');
+    }
+});
+
+// Remonter en haut du feed quand le contenu change
+watch(page, () => {
+    if (import.meta.client) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        feedTopRef.value?.focus({ preventScroll: true });
     }
 });
 
@@ -101,10 +118,12 @@ useSeoMeta(({
 <template>
     <UContainer>
         <!-- Filtres -->
-        <FeedFilters :available-tags="availableTags" :selected-tags="selectedTags" :selected-kinds="selectedKinds"
-            :sort-by="sortBy" :has-active-filters="hasActiveFilters"
-            :active-filters-count="selectedTags.length + selectedKinds.length" @toggle-tag="toggleTag"
-            @toggle-kind="toggleKind" @set-sort="setSortBy" @reset-filters="resetFilters" />
+        <div ref="feedTopRef" tabindex="-1" class="outline-none">
+            <FeedFilters :available-tags="availableTags" :selected-tags="selectedTags" :selected-kinds="selectedKinds"
+                :sort-by="sortBy" :has-active-filters="hasActiveFilters"
+                :active-filters-count="selectedTags.length + selectedKinds.length" @toggle-tag="toggleTag"
+                @toggle-kind="toggleKind" @set-sort="setSortBy" @reset-filters="resetFilters" />
+        </div>
 
         <!-- Feed -->
         <Feed :items="items" :loading="status === 'pending'" :error="error?.message ?? null" />
@@ -119,25 +138,20 @@ useSeoMeta(({
             </button>
         </div>
 
-        <!-- Bouton Load More -->
-        <UContainer v-if="(items.length < total) && hasMore === false" class="mt-6">
-            <button id="button-load-articles" :aria-label="t('feed.load_more')" aria-controls="feed"
-                @click="loadMore()" :aria-busy="status === 'pending'" :disabled="status === 'pending'"
-                class="w-full px-4 py-2 bg-(--bg-2) hover:bg-(--bg-3) text-(--text) rounded border border-(--border-subtle) disabled:opacity-50 disabled:cursor-not-allowed transition-colors fs-body">
-                {{ t('feed.load_more') }}
-            </button>
-        </UContainer>
+        <div v-if="totalPages > 1" class="flex justify-center mt-8">
+            <LazyUPagination :page="page" :items-per-page="limit" :total="total" :to="getPageRoute" :aria-label="t('pagination.label')" />
+        </div>
 
         <!-- Annonce accessibilité pour lecteurs d'écran -->
-        <div v-if="status === 'success' && items.length > 0" aria-live="polite" class="sr-only">
-            <span v-if="hasMore && (total - items.length) > 1" class="fs-small">
-                {{ total - items.length }} {{ t('feed.loaded_new_articles', total - items.length) }}
-            </span>
-            <span v-else-if="hasMore && (total - items.length) === 1" class="fs-small">
-                {{ t('feed.loaded_new_articles', 1) }}
-            </span>
-            <span v-else class="fs-small">
-                {{ t('feed.loaded_new_articles', 0) }}
+        <div v-if="status === 'success' && items.length > 0" aria-live="polite" aria-atomic="true" class="sr-only">
+            <span class="fs-small">
+                {{ t('feed.page_announcement', {
+                    page,
+                    totalPages,
+                    start: (page - 1) * limit + 1,
+                    end: Math.min(page * limit, total),
+                    total
+                }) }}
             </span>
         </div>
     </UContainer>

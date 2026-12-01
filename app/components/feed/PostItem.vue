@@ -12,6 +12,7 @@ const { t, locale } = useI18n(),
     accessibilityStore = useAccessibilityStore(),
     { formatDate } = useDate();
 
+const displayTitle = computed(() => props.post.feed_title ?? props.post.title);
 const badgeLabel = computed(() => {
     if (props.post.pinned) return t('post.pinned_post');
 
@@ -59,7 +60,7 @@ const badgeIcon = computed(() => (props.post.pinned ? 'fa7-solid:thumbtack' : un
         </template>
 
         <h3 class="fs-title font-semibold leading-snug text-(--text)">
-            {{ post.feed_title ?? post.title }}
+            {{ displayTitle }}
         </h3>
         <p class="fs-body leading-relaxed text-(--text-2) max-w-prose">
             {{ post.feed_summary ?? post.description }}
@@ -71,8 +72,8 @@ const badgeIcon = computed(() => (props.post.pinned ? 'fa7-solid:thumbtack' : un
         </div>
 
         <template #actions>
-            <NuxtLink :to="postUrl" tabindex="0"
-                :aria-label="`${t(post.kind !== 'about' ? 'post.read_post' : `post.read_about`)} : ${post.title}`"
+            <NuxtLink :to="postUrl"
+                :aria-label="`${t(post.kind !== 'about' ? 'post.read_post' : `post.read_about`)} : ${displayTitle}`"
                 class="inline-flex items-center gap-2 text-(--accent) hover:text-(--accent-hover) font-medium fs-body transition-colors">
                 {{ t(post.kind !== 'about' ? 'post.read_post' : `post.read_about`) }}
                 <UIcon name="fa7-solid:arrow-right" class="fs-small" />

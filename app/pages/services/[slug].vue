@@ -102,7 +102,7 @@ const serviceType = computed(() => {
     if (slug.value === "maintenance-informatique") {
        return slug.value
     }
-    slug.value.split('-')[0]
+    return slug.value.split('-')[0]
 });
 const travelExpenses = computed(() => travelExpensesArray
     .find((travel: { language: 'en' | 'fr'; }) => travel.language === locale.value)
