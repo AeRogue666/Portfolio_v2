@@ -1,9 +1,9 @@
 ---
-title: RGAA 5, What's really changing and how it affects your projects
+title: "RGAA 5: What's really changing and how it affects your projects"
 created_at: "2026-11-30"
 description: France unveiled RGAA 5 on November 3, 2026, with publication scheduled for December 2026. Do we have to start all over? An in-depth look at the real technical and methodological changes, with concrete examples.
-feed_summary: France unveiled RGAA 5 on November 3, 2026, with publication scheduled for December 2026. Do we have to start all over? An in-depth look at the real technical and methodological changes, with concrete examples.
-feed_title: RGAA 5, What's really changing and how it affects your projects
+feed_summary: "Unveiled on November 3, 2026, ahead of its December release, France's updated accessibility standard (RGAA 5) is here; No need to rebuild everything from scratch-here is a practical breakdown of the technical updates, methodology shifts, and real-world code examples."
+feed_title: "RGAA 5: Key changes and impact on your web projects"
 accessible_name: rgaa 5, upcoming changes
 locale: en
 kind: article
@@ -18,13 +18,16 @@ image:
       mobile: /images/article/rgaa-5-changements/mobile.png
       desktop: /images/article/rgaa-5-changements/desktop.png
       tablet: /images/article/rgaa-5-changements/mobile.png
-previewUrl: /articles/rgaa-5-changements
-slug: rgaa-5-changements
+previewUrl: /articles/rgaa-5-upcoming-changes
+slug: rgaa-5-upcoming-changes
 pinned: false
 tags:
     - rgaa
-    - accessibilite
-    - conformite
+    - accessibility
+    - wcag
+    - a11y
+    - Nuxt 4
+    - Vue.js
 ---
 
 ## INTRODUCTION

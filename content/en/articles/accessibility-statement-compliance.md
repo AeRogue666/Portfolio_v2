@@ -1,14 +1,14 @@
 ---
-title: Accessibility Statement - Behind the Mirage of 100% Compliance
+title: "Accessibility Statement: Behind the Mirage of 100% Compliance"
 created_at: "2026-11-26"
-description: The accessibility statement - a compliance tool turned into a business and communication asset
-feed_summary: The accessibility statement - a compliance tool turned into a business and communication asset
-feed_title: Accessibility statement - Behind the Scenes
-accessible_name: accessibility statement - behind the scenes
+description: "Turned into a marketing tool to sell cheap audits, the accessibility statement oftens hide serious legal pitfalls. An investigation into the limits of the system."
+feed_summary: "Originally an essential legal compliance tool, the accessibility statement has become a favorite sales pitch for some SEO and communications agencies offering cut-rate packages-sometimes in complete violation of the law. What is really going on behind those 100 % compliance claims? An investigation into the system's flaws and limits."
+feed_title: "Accessibility statement: Behind the Scenes"
+accessible_name: accessibility statement, behind the scenes
 locale: en
 kind: article
-previewUrl: /articles/declaration-accessibilite-conformite
-slug: declaration-accessibilite-conformite
+previewUrl: /en/articles/accessibility-statement-compliance
+slug: accessibility-statement-compliance
 pinned: false
 tags:
   - accessibilite

@@ -1,9 +1,9 @@
 ---
-title: RGAA 5, ce qui change vraiment et ce que cela implique pour vos projets
+title: "RGAA 5 : ce qui change vraiment et ce que cela implique pour vos projets"
 created_at: "2026-11-30"
 description: La France a dévoilé le RGAA 5 le 3 novembre 2026 pour une publication prévue en décembre 2026. Faut-il tout refaire ? Décryptage des vrais changements techniques et méthodologies, avec des exemples concrets.
-feed_summary: La France a dévoilé le RGAA 5 le 3 novembre 2026 pour une publication prévue en décembre 2026. Faut-il tout refaire ? Décryptage des vrais changements techniques et méthodologies, avec des exemples concrets.
-feed_title: RGAA 5, ce qui change vraiment et ce que cela implique pour vos projets
+feed_summary: "Dévoilé le 3 novembre 2026 avant sa sortie officielle en décembre, le RGAA 5 arrive. Pas de panique : pas besoin de tout jeter. Voici l'analyse concrète des évolutions techniques, des nouveaux critères et de ce qui change dans vos audits."
+feed_title: "RGAA 5 : décryptage des nouveautés et impacts sur vos sites web"
 accessible_name: rgaa 5, les changements à venir
 locale: fr
 kind: article
@@ -24,7 +24,10 @@ pinned: false
 tags:
     - rgaa
     - accessibilite
-    - conformite
+    - wcag
+    - a11y
+    - Nuxt 4
+    - Vue.js
 ---
 
 ## INTRODUCTION

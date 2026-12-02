@@ -1,10 +1,10 @@
 ---
-title: Déclaration d'accessibilité - Derrière le mirage des 100% de conformité
+title: "Déclaration d'accessibilité : Derrière le mirage des 100% de conformité"
 created_at: "2026-11-26"
-description: La déclaration d'accessibilité - outil de conformité devenu outil de business et de communication
-feed_summary: La déclaration d'accessibilité - outil de conformité devenu outil de business et de communication
-feed_title: Déclaration d'accessibilité - L'envers du décor
-accessible_name: déclaration d'accessibilité - l'envers du décor
+description: "Devenue un argument marketing pour vendre des audits au rabais, la déclaration d'accessibilité cache parfois de vraies dérives légales. Enquête sur les limites du système."
+feed_summary: "Outil légal essentiel à l'origine, la déclaration d'accessibilité est devenue le produit d'appel favori de certaines agences SEO et de communication pour vendre des packages bon marché, parfois dans l'illégalité. Que se passe-t-il vraiment derrière ces taux de 100 % affichés ? Enqu^te sur les dérives et les limites du système."
+feed_title: "Déclaration d'accessibilité : L'envers du décor"
+accessible_name: déclaration d'accessibilité, l'envers du décor
 locale: fr
 kind: article
 previewUrl: /articles/declaration-accessibilite-conformite
