@@ -8,6 +8,7 @@ const { t, locale, locales } = useI18n(),
     accessibilityStore = useAccessibilityStore(),
     colorMode = useColorMode(),
     route = useRoute(),
+    localePath = useLocalePath(),
     { formatISO } = useDate();
 
 // Grayscale
@@ -21,9 +22,8 @@ const searchQuery = ref('');
 
 // Données du serveur
 const { data: reportData, pending } = await useFetch<AccessibilityReportResponse>("/api/accessibility-report", {
-    query: computed(() => ({
-        locale: locale.value
-    }))
+    query: { locale: locale.value },
+    watch: [locale]
 });
 
 // Filtrer les données
@@ -79,36 +79,33 @@ const stats = computed(() => {
 });
 
 const pagesScores = computed(() => {
-    if (!reportData.value || reportData.value.pageScores || !reportData.value.criteria) {
+    if (!reportData.value?.pageScores || !reportData.value?.criteria) {
         return [];
     }
 
-    const rawPageScores = reportData.value.pageScores;
-    const criteriaList = reportData.value.criteria;
+    return reportData.value?.pageScores.map((pageData) => {
+        const criteriaList = reportData.value!.criteria.filter((c: any) => !c.pages || c.pages.includes(pageData.page));
+        let conforme = 0;
+        let nonConforme = 0;
+        let nonApplicable = 0;
 
-    return rawPageScores.map((pageData) => {
-        let conformes = 0;
-        let nonConformes = 0;
-
-        criteriaList.forEach((criterion) => {
-            if (criterion.status === "C") {
-                conformes++;
-            } else if (criterion.status === "NC" && Array.isArray(criterion.pages)) {
-                nonConformes++;
-            } else {
-                conformes++;
-            }
+        criteriaList.forEach((c) => {
+            if (c.status === "C") conforme++; 
+            else if (c.status === "NC") nonConforme++; // && Array.isArray(c.pages)
+            else if (c.status === "NA") nonApplicable++;
         });
 
-        const totalApplicables = conformes + nonConformes;
-
-        const scoreCalculated = totalApplicables > 0
-        ? Math.round((conformes / totalApplicables) * 100)
-        : 100;
+        const applicable = conforme + nonConforme;
+        const score = applicable > 0
+        ? Math.round((conforme / applicable) * 100)
+        : 0;
 
         return {
             ...pageData,
-            accessibility: `${scoreCalculated}%`
+            conforme,
+            nonConforme,
+            nonApplicable,
+            score
         };
     });
 });
@@ -186,10 +183,10 @@ const getAccessibilityColor = (accessibility: string) => {
 const breadcrumbItems = computed<BreadcrumbItem[]>(() => [
     {
         label: t('breadcrumb.feed'),
-        to: ''
+        to: localePath('/feed')
     },
     {
-        label: t('breadcrumb.accessibility_report'),
+        label: reportData.value?.title || t('breadcrumb.accessibility_report'),
         to: ''
     },
 ]);

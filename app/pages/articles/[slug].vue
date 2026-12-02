@@ -1,17 +1,18 @@
 <script setup lang="ts">
 import type { BreadcrumbItem } from '@nuxt/ui';
 import ArticleLayout from '@/components/layout/molecules/ArticleLayout.vue';
+import { useLocalizedCollection } from '~/composables/useLocalizedCollection';
 
 const route = useRoute(),
     { t, locale, locales } = useI18n(),
-    { formatDate, formatISO } = useDate();
+    { formatDate, formatISO } = useDate(),
+    localePath = useLocalePath();
 
 const slug = computed(() => String(route.params.slug));
 const asyncKey = computed(() => `article-${slug.value}-${locale.value}`);
-
 const { data: article, error } = await useAsyncData(
     () => asyncKey.value,
-    () => queryCollection("articles")
+    () => useLocalizedCollection("articles")
         .where("slug", "=", slug.value)
         .where("locale", "=", locale.value)
         .first(),
@@ -29,7 +30,7 @@ watchEffect(() => {
 const breadcrumbItems = computed<BreadcrumbItem[]>(() => [
     {
         label: t('breadcrumb.feed'),
-        to: '/feed'
+        to: localePath({ path: "/feed", query: { kinds: article.value?.kind }})
     },
     {
         label: article.value?.title,
@@ -143,7 +144,7 @@ if (article.value) {
                     class="inline-flex items-center gap-2 fs-body text-(--accent) hover:text-(--accent-hover) font-medium text-scalable transition-colors">
                     {{ t('article.watch_demo') }}
                 </a>
-                <a v-if="article.links?.original" :href="`https://codekorico.com${route.path}`"
+                <a :href="`https://codekorico.com${route.path}`"
                     class="inline-flex items-center gap-2 fs-body text-(--accent) hover:text-(--accent-hover) font-medium text-scalable transition-colors">
                     {{ t('article.watch_demo') }}
                 </a>

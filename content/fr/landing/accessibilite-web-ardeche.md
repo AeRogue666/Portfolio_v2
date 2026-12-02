@@ -7,6 +7,7 @@ feed_title: Accessibilité Web Ardèche
 locale: fr
 previewUrl: /accessibilite-web-ardeche
 slug: accessibilite-web-ardeche
+accessible_name: l'accessibilité numérique au coeur de nos territoires
 tag: Landing
 highlighted: false
 ---

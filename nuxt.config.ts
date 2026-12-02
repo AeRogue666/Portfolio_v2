@@ -1,4 +1,4 @@
-const isDev = process.env.NODE_ENV === 'development';
+const isDev = process.env.NODE_ENV === "development";
 
 export default defineNuxtConfig({
   ssr: true,
@@ -19,14 +19,14 @@ export default defineNuxtConfig({
   ],
   content: {
     experimental: {
-      sqliteConnector: 'native'
+      sqliteConnector: "native",
     },
   },
   nitro: {
     preset: "vercel",
     prerender: {
-      crawlLinks: true
-    }
+      crawlLinks: true,
+    },
   },
   css: ["~/assets/styles/main.css"],
   plugins: ["~/dayjs_client.ts"],
@@ -38,11 +38,11 @@ export default defineNuxtConfig({
       { code: "fr", name: "Français", file: "fr.json" },
     ],
     defaultLocale: "fr",
-    strategy: "no_prefix",
+    strategy: "prefix_except_default",
     detectBrowserLanguage: false,
   },
   image: {
-    provider: process.env.VERCEL ? 'vercel' : 'ipx',
+    provider: process.env.VERCEL ? "vercel" : "ipx",
     screens: {
       xs: 320,
       sm: 640,
@@ -76,6 +76,21 @@ export default defineNuxtConfig({
     "/**": {
       appLayout: "default",
     },
+    "/sitemap.xml": {
+      prerender: true,
+      security: {
+        enabled: false, // Evite que COEP/CSP ne bloque les crawlers sur le XML
+      },
+    },
+    "/projects": { redirect: { to: '/feed?kinds=project', statusCode: 301 }},
+    "/articles": { redirect: { to: "/feed?kinds=article", statusCode: 301 }},
+    "/experiments": { redirect: { to: "/feed?kinds=experiment", statusCode: 301 }},
+    "/clients": { redirect: { to: "/feed?kinds=client", statusCode: 301 }},
+
+    "/en/projects": { redirect: { to: '/en/feed?kinds=project', statusCode: 301 }},
+    "/en/articles": { redirect: { to: "/en/feed?kinds=article", statusCode: 301 }},
+    "/en/experiments": { redirect: { to: "/en/feed?kinds=experiment", statusCode: 301 }},
+    "/en/clients": { redirect: { to: "/en/feed?kinds=client", statusCode: 301 }},
   },
   site: {
     url: "https://codekorico.com",
@@ -83,8 +98,8 @@ export default defineNuxtConfig({
   },
   security: {
     headers: {
-      crossOriginEmbedderPolicy: isDev ? 'unsafe-none' : 'require-corp',
-      crossOriginOpenerPolicy: isDev ? 'unsafe-none' : 'same-origin',
+      crossOriginEmbedderPolicy: isDev ? "unsafe-none" : "require-corp",
+      crossOriginOpenerPolicy: isDev ? "unsafe-none" : "same-origin",
       strictTransportSecurity: {
         maxAge: 31536000, // 1 an (Standard)
         includeSubdomains: true,
@@ -93,16 +108,43 @@ export default defineNuxtConfig({
       contentSecurityPolicy: {
         "default-src": ["'self'"],
         "script-src": isDev
-        ? ["'self'", "'unsafe-inline'", "'wasm-unsafe-eval'", "http://localhost:3000", "ws://localhost:3000", "blob:"]
-        : ["'self'", "'strict-dynamic'", "'nonce-{{nonce}}'", "'wasm-unsafe-eval'"],
+          ? [
+              "'self'",
+              "'unsafe-inline'",
+              "'wasm-unsafe-eval'",
+              "http://localhost:3000",
+              "ws://localhost:3000",
+              "blob:",
+            ]
+          : [
+              "'self'",
+              "'strict-dynamic'",
+              "'nonce-{{nonce}}'",
+              "'wasm-unsafe-eval'",
+            ],
         "script-src-attr": isDev
-        ? ["'unsafe-inline'"]
-        : ["'self'", "'nonce-{{nonce}}'"],
+          ? ["'unsafe-inline'"]
+          : ["'self'", "'nonce-{{nonce}}'"],
         "style-src": ["'self'", "'unsafe-inline'"],
-        "img-src": ["'self'","data:", "https://github.com", "https://avatars.githubusercontent.com"],
+        "img-src": [
+          "'self'",
+          "data:",
+          "https://github.com",
+          "https://avatars.githubusercontent.com",
+        ],
         "connect-src": isDev
-        ? ["'self'", "http://localhost:3000", "ws://localhost:3000", "https://api.iconify.design", "https://api2.iconify.design"]
-        : ["'self'", "https://api.iconify.design", "https://api2.iconify.design"],
+          ? [
+              "'self'",
+              "http://localhost:3000",
+              "ws://localhost:3000",
+              "https://api.iconify.design",
+              "https://api2.iconify.design",
+            ]
+          : [
+              "'self'",
+              "https://api.iconify.design",
+              "https://api2.iconify.design",
+            ],
         "upgrade-insecure-requests": !isDev,
       },
     },
@@ -112,37 +154,24 @@ export default defineNuxtConfig({
   },
   sitemap: {
     autoLastmod: true,
-    exclude: [
-      '/**/fr',
-      '/**/en'
-    ],
-    /* urls: [
-      '/about',
-      '/accessibility',
-      '/clients',
-      '/experiments',
-      '/legal-notices',
-      '/projects',
-      '/projects/front-ecommerce-headless',
-      '/projects/front-pomodoro-timer',
-      '/projects/front-weather-aggregator',
-      '/projects/plateforme-gestion-recettes',
-      '/projects/portfolio-v2',
-      '/services/creation-site',
-      '/services/refonte-site',
-      '/services/optimisation-site',
-      '/services/maintenance-site',
-      '/services/formations',
-      "/services/maintenance-informatique",
-      '/contact',
-      '/terms',
-      '/landing/accessibilite-web-ardeche',
-      '/articles/declaration-accessibilite-conformite'
-    ], */
+    sources: ["/api/sitemap/urls"],
   },
   ui: {
     theme: {
-      colors: ["primary", "secondary", "theme-bg-1", "theme-bg-2", "theme-bg-3", "theme-text-1", "theme-text-2", "theme-text-3", "info", "success", "warning", "error"],
+      colors: [
+        "primary",
+        "secondary",
+        "theme-bg-1",
+        "theme-bg-2",
+        "theme-bg-3",
+        "theme-text-1",
+        "theme-text-2",
+        "theme-text-3",
+        "info",
+        "success",
+        "warning",
+        "error",
+      ],
     },
   },
   build: {
@@ -165,6 +194,6 @@ export default defineNuxtConfig({
       weights: [400, 600, 700],
       styles: ["normal"],
       subsets: ["latin", "latin-ext"],
-    }
-  }
+    },
+  },
 });

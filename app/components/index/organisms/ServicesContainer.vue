@@ -1,8 +1,24 @@
 <script setup lang="ts">
-import type { ServiceResolved } from '~/types/service';
-
 const props = defineProps<{
-    services: ServiceResolved[];
+    services: {
+        slug: string;
+        created_at: string;
+        updated_at?: string | undefined;
+        title: string;
+        description?: {
+            title: string;
+            content: string;
+            children: {
+                title: string;
+                content: string;
+            }[];
+        }[] | undefined;
+        shortDescription: string;
+        feed_title: string;
+        feed_summary: string;
+        tag: string;
+        accessible_name: string;
+    }[],
     servicePage: boolean;
 }>();
 
@@ -89,10 +105,10 @@ function handleEscape(event: KeyboardEvent) {
                             </ul>
                         </template>
 
-                        <div v-if="service.tags?.length" class="flex flex-wrap pt-2 gap-2">
-                            <span v-for="tag in service.tags" :key="tag"
+                        <div v-if="service.tag" class="flex flex-wrap pt-2 gap-2">
+                            <span
                                 class="px-2.5 py-1 fs-small font-medium uppercase tracking-wider bg-(--text)/10 text-(--text-2) rounded-md">
-                                {{ tag }}
+                                {{ service.tag }}
                             </span>
                         </div>
                     </div>

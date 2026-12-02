@@ -54,7 +54,7 @@ Prenons l'exemple concret d'un audit simplifié portant sur 10 critères et 4 pa
 - Page 1 (Accueil) : 10 critères conformes sur 10 (100%)
 - Page 2 (Panier) : 10 critères conformes sur 10 (100%)
 - Page 3 (Livraison) : 10 critères conformes sur 10 (100%)
-- Page 4 (Paiement) : 9 critères conformes sur 10 (100%). le seule critère en échec concerne le bouton "Payer", totalement inaccessible au clavier.
+- Page 4 (Paiement) : 9 critères conformes sur 10 (90%). le seul critère en échec concerne le bouton "Payer", totalement inaccessible au clavier.
 
 Avec le taux moyen, on additionne les scores des pages et on divise par quatre : (100 + 100 + 100 + 90) / 4 = 97.5 % de conformité. Sur le papier, le site semble exemplaire.
 
@@ -72,7 +72,7 @@ En revanche, vous ne pourrez plus vous contenter d'un score global supérieur à
 
 ## Les autres évolutions majeures à anticiper
 
-Au-delà du mode de calcul, le RGAA 5 élargit son terrain de jeu et durcir le suivi administratif.
+Au-delà du mode de calcul, le RGAA 5 élargit son terrain de jeu et durcit le suivi administratif.
 
 ### Un référentiel unifié pour le web, le mobile et la bureautique
 
@@ -94,7 +94,7 @@ Pour intégrer les WCAG 2.2 et la norme européenne, le référentiel ajoute 40 
 | 3.3.8 Authentification accessible | AA | Se connecter ne doit pas reposer sur un test cognitif, comme retenir un mot de passe, recopier des caractères ou résoudre une énigme, sans alternative ni aide. Le copier-coller et les gestionnaires de mots de passe doivent fonctionner |
 | 3.3.9 Authentification accessible étendue | AAA (bonne pratique recommandée - non obligatoire) | Se connecter ne doit pas reposer sur un test cognitif, comme retenir un mot de passe, recopier des caractères, reconnaître une image, des vidéos, des sons ou sélectionner un élément (par exemple: "cliquez sur toutes les voitures"). Le copier-coller, l'auto-remplissage ou les gestionnaires de mots de passe doivent fonctionner. Des alternatives sans charge cognitive doivent être proposées comme des clés d'accès (passkeys / WebAuthn), liens magiques par e-mail ou connexion via un fournisseur d'identité, ou fournir une aide dédiée comme un mécanisme intégré qui assiste l'utilisateur pour passer l'étape sans devoir mémoriser ou deviner son contenu ou sa réponse seul. |
 
-Pour ce qui est du critère retiré, c'est le 4.1.1 Parsing du WCAG 2.2, jugé obsolète dû au fait que les navigateurs et les technologies d'assistance savent désormais interpréter un code imparfait, ce qui n'était pas le cas jusqu'à présent. On ne sait pas encore comment le RGAA 5 traitera son homologue, le critère 8.2 qui demande un code source valide.
+Pour ce qui est du critère retiré, c'est le 4.1.1 Parsing du WCAG 2.2, jugé obsolète du fait que les navigateurs et les technologies d'assistance savent désormais interpréter un code imparfait, ce qui n'était pas le cas jusqu'à présent. On ne sait pas encore comment le RGAA 5 traitera son homologue, le critère 8.2 qui demande un code source valide.
 
 ### Une transparence accrue pour les usagers
 
@@ -108,7 +108,7 @@ Les administrations, collectivités et établissements publics de santé ne publ
 
 Le RGAA 5 marque la fin d'une approche purement comptable de l'accessibilité. En supprimant le taux moyen et en sanctionnant les points bloquants dès la mention légale, le référentiel remet l'expérience réelle de l'utilisateur au centre du jeu. Pour les équipes techniques, c'est l'occasion de prioriser les correctifs qui ont un véritable impact sur le terrain plutôt que de courir après des pourcentages artificiels.
 
-Cependant, jusqu'à que le décret soit publié courant 2027, c'est le RGAA 4.1.2 déjà en place qui reste la référence sur laquelle baser vos audits et votre code.
+Cependant, jusqu'à ce que le décret soit publié courant 2027, c'est le RGAA 4.1.2 déjà en place qui reste la référence sur laquelle baser vos audits et votre code.
 Pour rappel, les déclarations d'accessibilité effectuées avant la publication du RGAA 5 restent valables 18 mois, dans la limite de 3 ans à partir de leur date de publication.
 Cela n'empêche donc pas les entreprises et collectivités d'effectuer dès à présent leur audit, de corriger en priorité des parcours essentiels (navigation, formulaires, connexion, commande), puis de vérifier les nouveaux critères du WCAG 2.2 avant de prévoir un contre-audit après la publication du RGAA 5, afin de mettre à jour la déclaration sur le nouveau référentiel.
 
@@ -119,3 +119,5 @@ Sources officielles pour aller plus loin :
 [The European accessibility standard EN 301 549 has been updated - AccessibleEU](https://accessible-eu-centre.ec.europa.eu/content-corner/news/european-accessibility-standard-en-301-549-has-been-updated-2026-09-07_en)
 PDF de la norme EN 301 549 (attention pour les lecteurs d'écran) :
 [La norme européenne EN 301 549 v4.1.1](https://www.etsi.org/deliver/etsi_en/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf)
+
+> L'article est mis en forme par Gemini avec pour base les éléments que je lui fournis (tous vérifiés, de sources connues et fiables). Je rédige la base de la structure, le code, et le fond, et l'IA m'aide à arrondir les angles sur la forme et la présentation.

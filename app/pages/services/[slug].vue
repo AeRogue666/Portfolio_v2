@@ -13,7 +13,7 @@ const asyncKey = computed(() => `services-${slug.value}-${locale.value}`);
 
 const { data: service, error } = await useAsyncData(
     () => asyncKey.value,
-    () => queryCollection("services")
+    () => useLocalizedCollection("services")
         .where("slug", "=", slug.value)
         .where("locale", "=", locale.value)
         .first(),

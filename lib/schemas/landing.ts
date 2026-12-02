@@ -9,7 +9,7 @@ export const landingSchema = z.object({
 
   feed_title: z.string().default(""),
   feed_summary: z.string().default(""),
-
+  accessible_name: z.string().default(""),
   features: z.array(z.string()).optional(),
   tag: z.string().default(""),
   tags: z.array(z.string()).optional().default([]),

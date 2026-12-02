@@ -10,7 +10,7 @@ const contentPath = computed(() => `/accessibility/${locale.value}`);
 const { data: page, error } = await useAsyncData(
     () => `accessibility-${locale.value}`,
     () =>
-        queryCollection('content')
+        useLocalizedCollection("content")
             .path(contentPath.value) // .where('path', '=', `/accessibility/${locale.value}`)
             .first()
 );

@@ -10,7 +10,7 @@ const contentPath = computed(() => `/legal_notices/${locale.value}`);
 const { data: page, error } = await useAsyncData(
     () => `legal_notices-${locale.value}`,
     () =>
-        queryCollection('content')
+        useLocalizedCollection("content")
             .path(contentPath.value) // .where('path', '=', `/legal_notices/${locale.value}`)
             .first()
 );

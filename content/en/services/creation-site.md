@@ -51,7 +51,7 @@ packages:
           - Sans module de paiement en ligne (gestion humaine des réservations)
 previewUrl: /services/creation-site
 slug: creation-site
-tag: Website
+tag: Creation
 highlighted: true
 ---
 

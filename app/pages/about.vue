@@ -18,7 +18,7 @@ const asyncKey = computed(() => `about-${locale.value}`);
 
 const { data: about, error } = await useAsyncData(
     () => asyncKey.value,
-    () => queryCollection('about')
+    () => useLocalizedCollection("about")
         .path(contentPath.value)
         .first(),
     {

@@ -19,6 +19,7 @@ export interface LandingTranslation {
   description?: string;
   feed_title?: string;
   feed_summary?: string;
+  accessible_name?: string;
 }
 
 export interface LandingResolved extends LandingTranslation {

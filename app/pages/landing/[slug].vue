@@ -9,10 +9,9 @@ const route = useRoute(),
 
 const slug = computed(() => String(route.params.slug));
 const asyncKey = computed(() => `landing-${slug.value}-${locale.value}`);
-
 const { data: landing, error } = await useAsyncData(
     () => asyncKey.value,
-    () => queryCollection("landing")
+    () => useLocalizedCollection("landing")
         .where("slug", "=", slug.value)
         .where("locale", "=", locale.value)
         .first(),
@@ -34,12 +33,12 @@ const landingType = computed(() => slug.value.split('-')[0]);
 
 const breadcrumbItems: BreadcrumbItem[] = [
     {
-        label: t('breadcrumb.feed'),
-        to: '/feed'
+        label: t('breadcrumb.homepage'),
+        to: '/'
     },
     {
-        label: t('breadcrumb.landing'),
-        to: ''
+        label: t("breadcrumb.landing"),
+        to: '/landing'
     },
     {
         label: landing.value.feed_title,

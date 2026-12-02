@@ -105,11 +105,11 @@ export function useFeed(options?: UseFeedOptions) {
     feedKey,
     async () => {
       const [projects, experiments, about, clients, articles] = await Promise.all([
-        queryCollection("projects").where("locale", "=", locale.value).all(),
-        queryCollection("experiments").where("locale", "=", locale.value).all(),
-        queryCollection("about").where("locale", "=", locale.value).all(),
-        queryCollection("clients").where("locale", "=", locale.value).all(),
-        queryCollection("articles").where("locale", "=", locale.value).all(),
+        useLocalizedCollection("projects").where("locale", "=", locale.value).all(),
+        useLocalizedCollection("experiments").where("locale", "=", locale.value).all(),
+        useLocalizedCollection("about").where("locale", "=", locale.value).all(),
+        useLocalizedCollection("clients").where("locale", "=", locale.value).all(),
+        useLocalizedCollection("articles").where("locale", "=", locale.value).all(),
       ]);
 
       let feed = [

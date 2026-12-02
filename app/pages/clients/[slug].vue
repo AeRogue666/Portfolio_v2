@@ -4,14 +4,14 @@ import ArticleLayout from '@/components/layout/molecules/ArticleLayout.vue';
 
 const route = useRoute(),
     { t, locale, locales } = useI18n(),
-    { formatDate, formatISO } = useDate();
+    { formatDate, formatISO } = useDate(),
+    localePath = useLocalePath();
 
 const slug = computed(() => String(route.params.slug));
 const asyncKey = computed(() => `clients-${slug.value}-${locale.value}`);
-
 const { data: client, error } = await useAsyncData(
     () => asyncKey.value,
-    () => queryCollection("clients")
+    () => useLocalizedCollection("clients")
         .where("slug", "=", slug.value)
         .where("locale", "=", locale.value)
         .first(),
@@ -28,11 +28,7 @@ if (!client.value) throw createError({ statusCode: 404, message: 'Client not fou
 const breadcrumbItems = computed<BreadcrumbItem[]>(() => [
     {
         label: t('breadcrumb.feed'),
-        to: '/feed'
-    },
-    {
-        label: t('breadcrumb.clients'),
-        to: ''
+        to: localePath({ path: "/feed", query: { kinds: client.value?.kind }})
     },
     {
         label: client.value?.customer_name,

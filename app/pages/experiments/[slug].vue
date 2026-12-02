@@ -5,14 +5,14 @@ import ArticleLayout from '@/components/layout/molecules/ArticleLayout.vue';
 
 const route = useRoute(),
     { t, locale, locales } = useI18n(),
-    { formatDate, formatISO } = useDate();
+    { formatDate, formatISO } = useDate(),
+    localePath = useLocalePath();
 
 const slug = computed(() => String(route.params.slug));
 const asyncKey = computed(() => `experiment-${slug.value}-${locale.value}`);
-
 const { data: experiment, error } = await useAsyncData(
     () => asyncKey.value,
-    () => queryCollection("experiments")
+    () => useLocalizedCollection("experiments")
         .where("slug", "=", slug.value)
         .where("locale", "=", locale.value)
         .first(),
@@ -28,11 +28,7 @@ if (!experiment.value) throw createError({ statusCode: 404, message: 'Experiment
 const breadcrumbItems = computed<BreadcrumbItem[]>(() => [
     {
         label: t('breadcrumb.feed'),
-        to: '/feed'
-    },
-    {
-        label: t('breadcrumb.experiments'),
-        to: ''
+        to: localePath({ path: "/feed", query: { kinds: experiment.value?.kind }})
     },
     {
         label: experiment.value?.title,

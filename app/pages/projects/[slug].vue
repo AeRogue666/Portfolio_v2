@@ -5,14 +5,14 @@ import ArticleLayout from '@/components/layout/molecules/ArticleLayout.vue';
 
 const route = useRoute(),
     { t, locale, locales } = useI18n(),
-    { formatDate, formatISO } = useDate();
+    { formatDate, formatISO } = useDate(),
+    localePath = useLocalePath();
 
 const slug = computed(() => String(route.params.slug));
 const asyncKey = computed(() => `project-${slug.value}-${locale.value}`);
-
 const { data: project, error } = await useAsyncData(
     () => asyncKey.value,
-    () => queryCollection("projects")
+    () => useLocalizedCollection("projects")
         .where("slug", "=", slug.value)
         .where("locale", "=", locale.value)
         .first(),
@@ -20,6 +20,7 @@ const { data: project, error } = await useAsyncData(
         query: { locale: locale.value }
     }), */
 );
+
 if (error.value) throw createError({ statusCode: 500, message: 'Failed to load project', statusMessage: 'Failed to load project', cause: error.value, fatal: true });
 if (!project.value) throw createError({ statusCode: 404, message: 'Project not found', statusMessage: 'Project not found', cause: error.value, fatal: true });
 
@@ -30,11 +31,7 @@ watchEffect(() => {
 const breadcrumbItems = computed<BreadcrumbItem[]>(() => [
     {
         label: t('breadcrumb.feed'),
-        to: '/feed'
-    },
-    {
-        label: t('breadcrumb.projects'),
-        to: ''
+        to: localePath({ path: "/feed", query: { kinds: project.value?.kind }})
     },
     {
         label: project.value?.title,
