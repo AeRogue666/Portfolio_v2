@@ -1,9 +1,9 @@
 ---
 title: Sauver le soldat Burger - Bâtir un menu mobile et desktop enfin accessible avec Nuxt 4 et Nuxt UI v3
 created_at: "2026-11-26"
-description: 
-feed_summary: 
-feed_title: Sauver le soldat Burger - Bâtir un menu mobile et desktop enfin accessible avec Nuxt 4 et Nuxt UI v3
+description: Ne coincez plus vos utilisateurs clavier dans votre DOM. Apprenez à coder un menu mobile et desktop accessible avec Nuxt 4, Nuxt UI v3, focus trap et inert.
+feed_summary: La majorité des menus burger mobiles sont un escape game involontaire pour les lecteurs d'écran et la navigation clavier. Voici un guide pratique et prêt à l'emploi pour corriger votre architecture avec Nuxt 4, Tailwind CSS v4, Reka Ui et l'attribut HTMl natif inert.
+feed_title: Bâtir un menu mobile et desktop accessible avec Nuxt 4 et Nuxt UI v3
 accessible_name: déclaration d'accessibilité - l'envers du décor
 locale: fr
 kind: article
@@ -12,8 +12,11 @@ slug: creer-menu-navigation-accessible-nuxt
 pinned: false
 tags:
   - accessibilite
-  - conformite
-  - rgaa
+  - a11y
+  - nuxt 4
+  - nuxt ui
+  - vue.js
+  - tailwindcss
 ---
 
 > "il y a trois sortes de mensonges: les mensonges, les gros mensonges et les benchmarks". - un développeur lucide (ou presque Mark Twain).
@@ -44,13 +47,12 @@ On crée un composant parent `AppHeader` dans le dossier `components/layout/` de
 
 ```vue
 <script setup lang="ts">
-// gestionnaire d'état partagé pour l'ouverture/fermeture du menu Desktop
 const isDesktopSidebarCollapsed = useState("sidebar-collapsed", () => false)
 </script>
 
 <template>
  <UHeader class="flex items-center w-full h-24 bg-(--bg) p-4 border-b border-(--border-medium) gap-2 relative z-50" 
- :ui={ container: 'max-w-none mx-6' }>
+ :ui="{ container: 'max-w-none mx-6' }">
   <!-- Réservé exclusivement à la navigation mobile -->
   <template #toggle>
    <AppSidebarMobile />
@@ -70,7 +72,7 @@ const isDesktopSidebarCollapsed = useState("sidebar-collapsed", () => false)
   
   <template #right>
    <div class="flex items-center gap-4">
-    <!-- Contenu additionnel (CTA, profil utilisateur, etc.) --> 
+    <!-- Contenu additionnel (CTA, profil utilisateur, etc.) - requiert votre carte bancaire --> 
    </div>
   </template>
  </UHeader>
@@ -146,24 +148,22 @@ On crée donc `components/AppSidebarDesktop.vue` au même endroit que `AppSideba
 
 ```vue
 <script setup lang="ts">
-import { ref } from "vue"
-
 const isCollapsed = useState('sidebar-collapsed')
 </script>
 
 <template>
  <aside id="sidebar-left-desktop" :aria-hidden="isCollapsed" :inert="isCollapsed" class="hidden lg:block w-64 h-fit bg-(--bg) sticky top-24 overflow-y-auto shrink-0 transition-all duration-300" :class="isCollapsed ? 'opacity-0 pointer-events-none translate-x-full' : 'opacity-100 translate-x-0'">
   <nav aria-label="Navigation principale" class="flex flex-col space-y-4">
-   <NuxtLink to="/" class="text-lg font-medium py-3 px-4 rounded-xl text-neutral-300 hover:bg-neutral-900 hover:text-amber-300 focus-visible:outline-2 focus-visible:outline-amber-400 transition-colors" @click="isOpen = false">
+   <NuxtLink to="/" class="text-lg font-medium py-3 px-4 rounded-xl text-neutral-300 hover:bg-neutral-900 hover:text-amber-300 focus-visible:outline-2 focus-visible:outline-amber-400 transition-colors">
     Accueil
    </NuxtLink>
-   <NuxtLink to="/services" class="text-lg font-medium py-3 px-4 rounded-xl text-neutral-300 hover:bg-neutral-900 hover:text-amber-300 focus-visible:outline-2 focus-visible:outline-amber-400 transition-colors" @click="isOpen = false">
+   <NuxtLink to="/services" class="text-lg font-medium py-3 px-4 rounded-xl text-neutral-300 hover:bg-neutral-900 hover:text-amber-300 focus-visible:outline-2 focus-visible:outline-amber-400 transition-colors">
     Nos Prestations
    </NuxtLink>
-   <NuxtLink to="/a-propos" class="text-lg font-medium py-3 px-4 rounded-xl text-neutral-300 hover:bg-neutral-900 hover:text-amber-300 focus-visible:outline-2 focus-visible:outline-amber-400 transition-colors" @click="isOpen = false">
+   <NuxtLink to="/a-propos" class="text-lg font-medium py-3 px-4 rounded-xl text-neutral-300 hover:bg-neutral-900 hover:text-amber-300 focus-visible:outline-2 focus-visible:outline-amber-400 transition-colors">
     A Propos
    </NuxtLink>
-   <NuxtLink to="/contact" class="text-lg font-medium py-3 px-4 rounded-xl text-neutral-300 hover:bg-neutral-900 hover:text-amber-300 focus-visible:outline-2 focus-visible:outline-amber-400 transition-colors" @click="isOpen = false">
+   <NuxtLink to="/contact" class="text-lg font-medium py-3 px-4 rounded-xl text-neutral-300 hover:bg-neutral-900 hover:text-amber-300 focus-visible:outline-2 focus-visible:outline-amber-400 transition-colors">
     Contact
    </NuxtLink>
   </nav>
