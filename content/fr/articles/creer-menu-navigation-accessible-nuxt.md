@@ -9,6 +9,7 @@ locale: fr
 kind: article
 previewUrl: /articles/creer-menu-navigation-accessible-nuxt
 slug: creer-menu-navigation-accessible-nuxt
+translationKey: "menu-accessible-nuxt"
 pinned: false
 tags:
   - accessibilite

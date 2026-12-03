@@ -31,6 +31,7 @@ export default defineNuxtConfig({
   css: ["~/assets/styles/main.css"],
   plugins: ["~/dayjs_client.ts"],
   i18n: {
+    baseUrl: "https://codekorico.com",
     restructureDir: "i18n",
     langDir: "locales",
     locales: [

@@ -9,6 +9,7 @@ locale: en
 kind: article
 previewUrl: /en/articles/accessibility-statement-compliance
 slug: accessibility-statement-compliance
+translationKey: "declaration-accessibilite-conformite"
 pinned: false
 tags:
   - accessibilite

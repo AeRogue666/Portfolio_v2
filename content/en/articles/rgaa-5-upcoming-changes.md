@@ -20,6 +20,7 @@ image:
       tablet: /images/article/rgaa-5-changements/mobile.png
 previewUrl: /articles/rgaa-5-upcoming-changes
 slug: rgaa-5-upcoming-changes
+translationKey: "rgaa-5-changements"
 pinned: false
 tags:
     - rgaa
@@ -118,8 +119,11 @@ This does not prevent companies anjd local governments from conducting their aud
 
 Official sources for further reading (in French):
 [DINUM's announcement on DesignGouv dated November 3, 2026](http://design.numerique.gouv.fr/articles/2026-11-03-rgaa5/)
+
 [General Guidelines for Improving Accessibility](https://accessibilite.numerique.gouv.fr/)
+
 [The European accessibility standard EN 301 549 has been updated - AccessibleEU](https://accessible-eu-centre.ec.europa.eu/content-corner/news/european-accessibility-standard-en-301-549-has-been-updated-2026-09-07_en)
+
 PDF of the EN 301 549 standard (note for screen reader users):
 [European Standard EN 301 549 v4.1.1](https://www.etsi.org/deliver/etsi_en/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf)
 

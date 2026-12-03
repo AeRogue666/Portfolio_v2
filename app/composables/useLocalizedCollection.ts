@@ -1,7 +1,24 @@
 import type { Collections } from "@nuxt/content";
 
-export function useLocalizedCollection<T extends "services" | "articles" | "projects" | "experiments" | "about" | "clients" | "landing" | "content">(baseName: T) {
+type BaseCollectionName =
+  | "articles"
+  | "projects"
+  | "experiments"
+  | "about"
+  | "clients"
+  | "services"
+  | "landing"
+  | "content";
+
+export function useLocalizedCollection<T extends BaseCollectionName>(
+  name: T,
+  overrideLocale?: "fr" | "en",
+) {
   const { locale } = useI18n();
-  const name = (locale.value === "en" ? `${baseName}_en` : `${baseName}_fr`) as `${T}_fr`;
-  return queryCollection(name)
+  const activeLocale = (overrideLocale ?? locale.value) as "fr" | "en";
+
+  const collectionName = `${name}_${activeLocale}` as `${T}_${"fr" | "en"}`;
+  return queryCollection(collectionName as keyof Collections) as ReturnType<
+    typeof queryCollection<`${T}_fr`>
+  >;
 }

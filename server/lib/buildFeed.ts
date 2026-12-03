@@ -2,11 +2,12 @@ import { Locale } from "~/types/i18n";
 import { toFeedItem } from "./toFeedItem";
 
 export async function buildFeed(event: any, locale: Locale) {
-  const [projects, experiments, about, clients] = await Promise.all([
-    queryCollection(event, "projects").where("locale", "=", locale).all(),
-    queryCollection(event, "experiments").where("locale", "=", locale).all(),
-    queryCollection(event, "about").where("locale", "=", locale).all(),
-    queryCollection(event, "clients").where("locale", "=", locale).all(),
+  const [projects, experiments, about, clients, articles] = await Promise.all([
+    queryCollection(event, `projects_${locale}`).all(),
+    queryCollection(event, `experiments_${locale}`).all(),
+    queryCollection(event, `about_${locale}`).all(),
+    queryCollection(event, `clients_${locale}`).all(),
+    queryCollection(event, `articles_${locale}`).all(),
   ]);
 
   let feed = [
@@ -16,6 +17,7 @@ export async function buildFeed(event: any, locale: Locale) {
     ),
     ...about.map((a: any) => toFeedItem({ ...a, kind: "about" as const })),
     ...clients.map((c: any) => toFeedItem({ ...c, kind: "client" as const })),
+    ...articles.map((a: any) => toFeedItem({ ...a, kind: "article" as const })),
   ];
 
   return feed;

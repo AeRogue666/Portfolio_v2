@@ -9,6 +9,7 @@ locale: en
 kind: article
 previewUrl: /articles/create-accessible-navigation-menu-nuxt
 slug: create-accessible-navigation-menu-nuxt
+translationKey: "menu-accessible-nuxt"
 pinned: false
 tags:
   - accessibility
@@ -60,12 +61,12 @@ const isDesktopSidebarCollapsed = useState("sidebar-collapsed", () => false)
   
   <template #left>
    <!-- Button to collapse/expand the side menu in desktop mode -->
-   <UButton id="button-sidebar-desktop" variant="ghost" color="neutral" icon="i-fa7-solid-bars" size="xl" :aria-expanded="!isDesktopSidebarCollapsed" aria-controls="sidebar-left-desktop" :aria-label="isDesktopSidebarCollapsed ? 'Afficher le menu latéral' : 'Masquer le menu latéral'" class="hidden lg:flex" @click="isDesktopSidebarCollapsed = !isDesktopSidebarCollapsed" />
+   <UButton id="button-sidebar-desktop" variant="ghost" color="neutral" icon="i-fa7-solid-bars" size="xl" :aria-expanded="!isDesktopSidebarCollapsed" aria-controls="sidebar-left-desktop" :aria-label="isDesktopSidebarCollapsed ? 'Show sidebar' : 'Hide sidebar'" class="hidden lg:flex" @click="isDesktopSidebarCollapsed = !isDesktopSidebarCollapsed" />
    
    <!-- SITE LOGO -->
    <UContainer :class="isDesktopSidebarCollapsed ? 'hidden' : 'hidden md:flex'">
     <NuxtLink to="/" class="text-xl font-black text-neutral-50 tracking-wider">
-     Mon <span class="text-amber-600">Site</span>
+     My <span class="text-amber-600">Site</span>
     </NuxtLink>
    </UContainer>
   </template>

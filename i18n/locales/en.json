@@ -284,6 +284,13 @@
     "team_list": "Our little but effective team",
     "user_tagline": "Full-stack developer focused on accessibility and produt quality. I enjoy building robust, and useful interfaces."
   },
+  "article": {
+    "links": {
+      "linkedin": "LinkedIn",
+      "medium": "Medium",
+      "devto": "DEV.to"
+    }
+  },
   "landing": {
     "talk_about_your_project": "Let's discuss the compliance of your current website"
   },

@@ -6,31 +6,52 @@ import { useLocalizedCollection } from '~/composables/useLocalizedCollection';
 const route = useRoute(),
     { t, locale, locales } = useI18n(),
     { formatDate, formatISO } = useDate(),
-    localePath = useLocalePath();
+    localePath = useLocalePath(),
+    setI18nParams = useSetI18nParams(),
+    switchLocalePath = useSwitchLocalePath();
 
 const slug = computed(() => String(route.params.slug));
-const asyncKey = computed(() => `article-${slug.value}-${locale.value}`);
 const { data: article, error } = await useAsyncData(
-    () => asyncKey.value,
+    () => `article-${slug.value}-${locale.value}`,
     () => useLocalizedCollection("articles")
         .where("slug", "=", slug.value)
-        .where("locale", "=", locale.value)
         .first(),
     /* $fetch(`/api/articles/${route.params.slug}`, {
         query: { locale: locale.value }
     }), */
 );
+
 if (error.value) throw createError({ statusCode: 500, message: 'Failed to load article', statusMessage: 'Failed to load article', cause: error.value, fatal: true });
 if (!article.value) throw createError({ statusCode: 404, message: 'article not found', statusMessage: 'article not found', cause: error.value, fatal: true });
 
+const targetLocale = computed(() => locale.value === "fr" ? "en" : "fr");
+
+const { data: translatedArticle } = await useAsyncData(
+    () => `translations-${article.value?.translationKey}-${targetLocale.value}`, async () => {
+        if (!article.value?.translationKey) return null
+        return useLocalizedCollection("articles", targetLocale.value)
+        .where("translationKey", "=", article.value?.translationKey)
+        .select("slug")
+        .first()
+    },
+    { watch: [article] });
+
 watchEffect(() => {
     if (!article.value) return;
+
+    const params: Record<string, { slug: string }> = {
+        [locale.value]: { slug: article.value.slug }
+    }
+    if (translatedArticle.value?.slug) {
+        params[targetLocale.value] = { slug: translatedArticle.value.slug }
+    }
+    setI18nParams(params);
 });
 
 const breadcrumbItems = computed<BreadcrumbItem[]>(() => [
     {
         label: t('breadcrumb.feed'),
-        to: localePath({ path: "/feed", query: { kinds: article.value?.kind }})
+        to: localePath({ path: "/feed", query: { kinds: article.value?.kind } })
     },
     {
         label: article.value?.title,
@@ -46,6 +67,17 @@ const created_atDate = computed(() => formatDate(article.value?.created_at)), //
 const src = computed(() => article.value?.image?.sources?.detail?.mobile || article.value?.image?.sources?.feed?.mobile || ''),
     tabletSrc = computed(() => article.value?.image?.sources?.detail?.tablet || article.value?.image?.sources?.feed?.tablet || src.value),
     desktopSrc = computed(() => article.value?.image?.sources?.detail?.desktop || article.value?.image?.sources?.feed?.desktop || tabletSrc.value);
+
+const alternateLinks = computed(() => {
+    return locales.value.filter((l: { code: string }) => {
+        return l.code === locale.value || Boolean(translatedArticle.value?.slug);
+    })
+    .map((l: { code: string }) => ({
+        rel: "alternate" as const,
+        hreflang: l.code,
+        href: `https://codekorico.com${switchLocalePath(l.code as "fr" | "en")}`,
+    }));
+});
 
 if (article.value) {
     useSeoMeta({
@@ -70,11 +102,7 @@ if (article.value) {
                     rel: 'canonical',
                     href: `https://codekorico.com${route.path}`
                 },
-                ...locales.value.map((l: { code: string }) => ({
-                    rel: 'alternate',
-                    hreflang: l.code,
-                    href: `https://codekorico.com${route.path}`
-                } as const))
+                ...alternateLinks.value,
             ]
         });
 }
@@ -134,19 +162,15 @@ if (article.value) {
             <template #footer>
                 <a v-if="article.links?.linkedin" :href="article.links.linkedin"
                     class="inline-flex items-center gap-2 fs-body text-(--accent) hover:text-(--accent-hover) font-medium text-scalable transition-colors">
-                    {{ t('article.watch_code') }}
+                    {{ t('article.links.linkedin') }}
                 </a>
                 <a v-if="article.links?.devto" :href="article.links.devto"
                     class="inline-flex items-center gap-2 fs-body text-(--accent) hover:text-(--accent-hover) font-medium text-scalable transition-colors">
-                    {{ t('article.watch_demo') }}
+                    {{ t('article.links.devto') }}
                 </a>
                 <a v-if="article.links?.medium" :href="article.links.medium"
                     class="inline-flex items-center gap-2 fs-body text-(--accent) hover:text-(--accent-hover) font-medium text-scalable transition-colors">
-                    {{ t('article.watch_demo') }}
-                </a>
-                <a :href="`https://codekorico.com${route.path}`"
-                    class="inline-flex items-center gap-2 fs-body text-(--accent) hover:text-(--accent-hover) font-medium text-scalable transition-colors">
-                    {{ t('article.watch_demo') }}
+                    {{ t('article.links.medium') }}
                 </a>
             </template>
         </ArticleLayout>

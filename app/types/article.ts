@@ -20,6 +20,7 @@ export interface Article {
   tags?: string[];
   links?: ArticleLinks;
   translations: Record<Locale, ArticleTranslation>;
+  translationKey: string;
 }
 
 export interface ArticleTranslation {
@@ -39,4 +40,5 @@ export interface ArticleResolved extends ArticleTranslation {
   image?: ResponsiveImage;
   tags?: string[];
   links?: ArticleLinks;
+  translationKey: string;
 }

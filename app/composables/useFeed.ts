@@ -12,7 +12,6 @@ export function useFeed(options?: UseFeedOptions) {
   const { locale } = useI18n();
 
   const limit = options?.limit ?? 10;
-  // offset = ref<number>(0);
 
   /* ======
       Pagination synchronisée avec l'URL (?page=2)
@@ -95,21 +94,21 @@ export function useFeed(options?: UseFeedOptions) {
   /**
    * Récupération des contenus
    */
-
   const feedKey = computed(
-    () =>
-      `feed-${locale.value}:${limit}-${selectedTags.value.join(",")}-${selectedKinds.value.join(",")}-${sortBy.value}`,
+    () => `feed-${locale.value}`,
   ); // -${offset.value} après locale.value
 
   const { data, status, error, refresh } = useAsyncData(
-    feedKey,
+    feedKey.value,
     async () => {
+      const currentLocale = locale.value as "fr" | "en"
+
       const [projects, experiments, about, clients, articles] = await Promise.all([
-        useLocalizedCollection("projects").where("locale", "=", locale.value).all(),
-        useLocalizedCollection("experiments").where("locale", "=", locale.value).all(),
-        useLocalizedCollection("about").where("locale", "=", locale.value).all(),
-        useLocalizedCollection("clients").where("locale", "=", locale.value).all(),
-        useLocalizedCollection("articles").where("locale", "=", locale.value).all(),
+        useLocalizedCollection("projects", currentLocale).all(),
+        useLocalizedCollection("experiments", currentLocale).all(),
+        useLocalizedCollection("about", currentLocale).all(),
+        useLocalizedCollection("clients", currentLocale).all(),
+        useLocalizedCollection("articles", currentLocale).all(),
       ]);
 
       let feed = [
@@ -127,14 +126,6 @@ export function useFeed(options?: UseFeedOptions) {
           toFeedItem({ ...a, kind: "article" as const })
         )
       ];
-
-      console.log({
-        projects: projects.length,
-        experiments: experiments.length,
-        about: about.length,
-        clients: clients.length,
-        articles: articles.length,
-      });
 
       return feed;
     },

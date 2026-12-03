@@ -9,6 +9,7 @@ locale: fr
 kind: article
 previewUrl: /articles/declaration-accessibilite-conformite
 slug: declaration-accessibilite-conformite
+translationKey: "declaration-accessibilite-conformite"
 pinned: false
 tags:
   - accessibilite

@@ -4,8 +4,9 @@ import FontScaleSelector from './FontScaleSelector.vue';
 import SidebarSelectorBase from '../molecules/SidebarSelectorBase.vue';
 
 const accessibilityStore = useAccessibilityStore(),
-    { t, locale, locales, setLocale } = useI18n(),
-    colorMode = useColorMode();
+    { t, locale, locales } = useI18n(),
+    colorMode = useColorMode(),
+    switchLocalePath = useSwitchLocalePath();
 
 // Font family
 const fontFamilyItems = ref<SelectMenuItem[]>([
@@ -40,12 +41,18 @@ const grayscale = computed({
 
 const fontScale = computed(() => accessibilityStore.fontScale);
 const switching = ref(false);
+
 async function changeLanguage(newLocale: string) {
     if (newLocale === locale.value) return
-
     switching.value = true
-    await setLocale(newLocale as "en" | "fr")
-    switching.value = false
+    try {
+        const targetPath = switchLocalePath(newLocale as "en" | "fr");
+        if (targetPath) {
+            await navigateTo(targetPath);
+        }
+    } finally {
+        switching.value = false;
+    }
 };
 
 /* <SwitchButton id="button-switch-grayscale" label="Grayscale switch" type="button" color="neutral"

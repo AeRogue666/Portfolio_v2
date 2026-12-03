@@ -287,6 +287,13 @@
   "landing": {
     "talk_about_your_project": "Discutons de la conformité de votre site actuel"
   },
+  "article": {
+    "links": {
+      "linkedin": "LinkedIn",
+      "medium": "Medium",
+      "devto": "DEV.to"
+    }
+  },
   "footer": {},
   "error": {
     "feed_loading_error": "Nous sommes dans l'incapacité de charger le feed",

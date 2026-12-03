@@ -12,6 +12,7 @@ export interface Service {
   tag?: string;
   highlighted: boolean;
   translations: Record<Locale, ServiceTranslation>;
+  translationKey: string;
 }
 
 export interface ServiceTranslation {
@@ -50,6 +51,7 @@ export interface ServiceResolved extends ServiceTranslation {
   tag?: string;
   tags?: string[];
   highlighted: boolean;
+  translationKey: string;
 }
 
 export interface ServiceResponse {

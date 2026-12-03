@@ -10,7 +10,8 @@ const props = defineProps<{
 
 const { t, locale } = useI18n(),
     accessibilityStore = useAccessibilityStore(),
-    { formatDate } = useDate();
+    { formatDate } = useDate(),
+    localePath = useLocalePath();
 
 const displayTitle = computed(() => props.post.feed_title ?? props.post.title);
 const badgeLabel = computed(() => {
@@ -72,7 +73,7 @@ const badgeIcon = computed(() => (props.post.pinned ? 'fa7-solid:thumbtack' : un
         </div>
 
         <template #actions>
-            <NuxtLink :to="postUrl"
+            <NuxtLink :to="localePath(postUrl)"
                 :aria-label="`${t(post.kind !== 'about' ? 'post.read_post' : `post.read_about`)} : ${displayTitle}`"
                 class="inline-flex items-center gap-2 text-(--accent) hover:text-(--accent-hover) font-medium fs-body transition-colors">
                 {{ t(post.kind !== 'about' ? 'post.read_post' : `post.read_about`) }}

@@ -11,31 +11,39 @@ const subCollections = [
   "articles",
 ] as const;
 
-const localizedSubCollections = Object.fromEntries(
-  subCollections.flatMap((name) => [
+type subCollectionName = (typeof subCollections)[number];
+
+type CollectionSchema = Parameters<typeof defineCollection>[0]["schema"];
+
+function buildPageCollection(
+  include: string,
+  prefix: string,
+  schema: CollectionSchema,
+) {
+  return defineCollection({
+    type: "page",
+    source: { include, prefix },
+    schema,
+  });
+}
+
+function createLocalizedPair<K extends subCollectionName>(name: K) {
+  const schema = contentRegistry[name].schema;
+
+  return [
     [
       `${name}_fr`,
-      defineCollection({
-        type: "page",
-        source: {
-          include: `fr/${name}/**/*.md`,
-          prefix: `/${name}`, // génère /articles/mon-slug
-        },
-        schema: contentRegistry[name].schema,
-      }),
+      buildPageCollection(`fr/${name}/**/*.md`, `/${name}`, schema),
     ],
     [
       `${name}_en`,
-      defineCollection({
-        type: "page",
-        source: {
-          include: `en/${name}/**/*.md`,
-          prefix: `/${name}`, // génère /en/articles/mon-slug
-        },
-        schema: contentRegistry[name].schema,
-      }),
+      buildPageCollection(`en/${name}/**/*.md`, `/en/${name}`, schema),
     ],
-  ]),
+  ] as const;
+}
+
+const localizedSubCollections = Object.fromEntries(
+  subCollections.flatMap((name) => createLocalizedPair(name)),
 );
 
 export default defineContentConfig({

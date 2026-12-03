@@ -13,7 +13,7 @@ export const articleSchema = z.object({
   feed_title: z.string().default(""),
   feed_summary: z.string().default(""),
   accessible_name: z.string().default(""),
-  
+  translationKey: z.string().default(""),
   tags: z.array(z.string()).optional().default([]),
   image: responsiveImageSchema.optional(),
   links: z
