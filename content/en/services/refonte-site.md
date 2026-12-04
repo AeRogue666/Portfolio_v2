@@ -90,6 +90,7 @@ Utilisez le curseur pour voir la différence entre un code lourd et une version 
 
 ::image-slider
 ---
+    orientation: "horizontal"
     imageBefore: "/images/services/refonte-site/desktop_before.png"
     altBefore: "Ancienne version du site : contrastes faibles et structure encombrée."
     imageAfter: "/images/services/refonte-site/desktop_after.png"
