@@ -5,13 +5,10 @@ const { t, locale, locales } = useI18n(),
     route = useRoute(),
     { formatDate, formatISO } = useDate();
 
-const contentPath = computed(() => `/terms/${locale.value}`);
-
 const { data: page, error } = await useAsyncData(
     () => `terms-${locale.value}`,
     () =>
         useLocalizedCollection("content")
-            .path(contentPath.value) // .where('path', '=', `/legalmention/${locale.value}`)
             .first()
 );
 if (error.value) {
@@ -43,20 +40,7 @@ if (page.value) {
         ogUrl: () => `https://codekorico.com${route.path}`,
         articlePublishedTime: articlePublishedTime.value ?? created_atDate.value ?? "",
         articleModifiedTime: articleModifiedTime.value ?? updated_atDate.value ?? "",
-    }),
-        useHead({
-            link: [
-                {
-                    rel: 'canonical',
-                    href: `https://codekorico.com${route.path}`
-                },
-                ...locales.value.map((l: { code: string }) => ({
-                    rel: 'alternate',
-                    hreflang: l.code,
-                    href: `https://codekorico.com${route.path}`
-                } as const))
-            ]
-        });
+    });
 }
 </script>
 

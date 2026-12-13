@@ -123,20 +123,7 @@ useSeoMeta({
     ogUrl: () => `https://codekorico.com${route.path}`,
     articlePublishedTime: articlePublishedTime.value ?? "",
     articleModifiedTime: articleModifiedTime.value ?? "",
-}),
-    useHead({
-        link: [
-            {
-                rel: 'canonical',
-                href: `https://codekorico.com${route.path}`
-            },
-            ...locales.value.map((l: { code: string }) => ({
-                rel: 'alternate',
-                hreflang: l.code,
-                href: `https://codekorico.com${route.path}`
-            } as const))
-        ]
-    });
+});
 </script>
 
 <template>

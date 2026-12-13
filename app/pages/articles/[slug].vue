@@ -95,16 +95,7 @@ if (article.value) {
         articleAuthor: ['CodeKorico'],
         articlePublishedTime: articlePublishedTime.value ?? created_atDate.value ?? "",
         articleModifiedTime: articleModifiedTime.value ?? updated_atDate.value ?? "",
-    }),
-        useHead({
-            link: [
-                {
-                    rel: 'canonical',
-                    href: `https://codekorico.com${route.path}`
-                },
-                ...alternateLinks.value,
-            ]
-        });
+    });
 }
 /* <NuxtPicture :src="src" :srcset="`${src} 640w, ${tabletSrc} 768w, ${desktopSrc} 1024w`" :img-attrs="{
                 alt: article.image?.alt,

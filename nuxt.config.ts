@@ -16,6 +16,7 @@ export default defineNuxtConfig({
     "@tailwindcss/vite",
     "nuxt-security",
     "nuxt-schema-org",
+    "@nuxt/a11y",
   ],
   content: {
     experimental: {
@@ -83,6 +84,31 @@ export default defineNuxtConfig({
         enabled: false, // Evite que COEP/CSP ne bloque les crawlers sur le XML
       },
     },
+    "/sitemap_index.xml": {
+      prerender: true,
+      security: {
+        enabled: false,
+      },
+    },
+    "/__sitemap__.xml": {
+      prerender: true,
+      security: {
+        enabled: false,
+      },
+    },
+    "/api/__sitemap__/urls": {
+      security: {
+        enabled: false,
+      },
+    },
+    "/about": { prerender: true },
+    "/legal-notices": { prerender: true },
+    "/terms": { prerender: true },
+    "/accessibility": { prerender: true },
+    "/en/about": { prerender: true },
+    "/en/legal-notices": { prerender: true },
+    "/en/terms": { prerender: true },
+    "/en/accessibility": { prerender: true },
     "/projects": { redirect: { to: '/feed?kinds=project', statusCode: 301 }},
     "/articles": { redirect: { to: "/feed?kinds=article", statusCode: 301 }},
     "/experiments": { redirect: { to: "/feed?kinds=experiment", statusCode: 301 }},
@@ -96,6 +122,7 @@ export default defineNuxtConfig({
   site: {
     url: "https://codekorico.com",
     name: "CodeKorico",
+    // withSiteTrailingSlash: false
   },
   security: {
     headers: {
@@ -155,7 +182,8 @@ export default defineNuxtConfig({
   },
   sitemap: {
     autoLastmod: true,
-    sources: ["/api/sitemap/urls"],
+    sources: ["/api/__sitemap__/urls"],
+    exclude: [],
   },
   ui: {
     theme: {

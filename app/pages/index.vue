@@ -219,7 +219,7 @@ const partnerElements = reactive<Partner[]>([
         tag: t('index.partner_section.partners.1.tag'),
         title: t('index.partner_section.partners.1.title'),
         description: t('index.partner_section.partners.1.description'),
-        image: '/images/logo/partenaires/emerveilles_par_ardeche.png',
+        image: '/images/logo/partenaires/emerveilles_par_ardeche_1.png',
         imageAlt: t('index.partner_section.partners.1.image_alt'),
         class: 'md:col-span-2',
         imageClass: 'h-14'
@@ -228,7 +228,7 @@ const partnerElements = reactive<Partner[]>([
         tag: t('index.partner_section.partners.2.tag'),
         title: t('index.partner_section.partners.2.title'),
         description: t('index.partner_section.partners.2.description'),
-        image: '/images/logo/partenaires/pollen_scop.png',
+        image: '/images/logo/partenaires/pollen_scop_1.png',
         imageAlt: t('index.partner_section.partners.2.image_alt'),
         class: '',
         imageClass: 'h-12'
@@ -262,56 +262,7 @@ useSeoMeta({
     ogUrl: () => `https://codekorico.com${route.path}`,
     articlePublishedTime: articlePublishedTime.value ?? "",
     articleModifiedTime: articleModifiedTime.value ?? "",
-}),
-    useHead({
-        link: [
-            {
-                rel: 'canonical',
-                href: `https://codekorico.com${route.path}`
-            },
-            ...locales.value.map((l: { code: string; }) => ({
-                rel: "alternate",
-                hreflang: l.code,
-                href: `https://codekorico.com${route.path}`
-            } as const))
-        ]
-    });
-
-/* useHead(() => ({
-    title: t('seo.home.title'),
-    meta: [
-        // Meta names
-        { name: 'description', content: t('seo.home.description') },
-        { name: 'application-name', content: 'CodeKorico' },
-        { name: 'twitter:card', content: 'summary_large_image' },
-        // Meta properties
-        { property: 'og:title', content: t('seo.home.title') },
-        { property: 'og:description', content: t('seo.home.description') },
-        { property: 'og:type', content: 'website' },
-        { property: 'og:locale', content: locale.value },
-        { property: 'og:url', content: 'https://codekorico.com' },
-        { property: 'og:site:name', content: 'CodeKorico' },
-        { property: 'article:author', content: 'Aureldev' },
-        { property: 'article:published_time', content: articlePublishedTime.value ?? '' },
-        { property: 'article:modified_time', content: articleModifiedTime.value ?? '' },
-    ],
-    link: [
-        {
-            rel: 'canonical',
-            href: `https://codekorico.com${route.path}`
-        },
-        ...locales.value.map((l: { code: string }) => ({
-            rel: 'alternate',
-            hreflang: l.code,
-            href: `https://codekorico.com${route.path}`
-        }))
-    ]
-}));
-
-useSeoMeta(({
-    ogImageAlt: t('seo.home.description'),
-    twitterCard: 'summary_large_image',
-})); */
+});
 </script>
 
 <template>

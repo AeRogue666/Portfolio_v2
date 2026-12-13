@@ -58,12 +58,6 @@ const partnerIndexElements = reactive<Partner[]>([
         imageClass: 'h-12'
     },
 ]);
-
-useHead(() => ({
-    htmlAttrs: {
-        lang: locale.value
-    }
-}));
 </script>
 
 <template>

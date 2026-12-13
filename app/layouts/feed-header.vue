@@ -3,12 +3,6 @@ import AppHeader from "@/components/layout/AppHeader.vue";
 import SidebarLeftDesktop from "../components/layout/SidebarLeftDesktop.vue";
 
 const { t, locale } = useI18n();
-
-useHead(() => ({
-    htmlAttrs: {
-        lang: locale.value
-    }
-}));
 </script>
 
 <template>

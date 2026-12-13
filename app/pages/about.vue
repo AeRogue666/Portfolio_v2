@@ -18,8 +18,7 @@ const asyncKey = computed(() => `about-${locale.value}`);
 
 const { data: about, error } = await useAsyncData(
     () => asyncKey.value,
-    () => useLocalizedCollection("about")
-        .path(contentPath.value)
+    () => useLocalizedCollection("content")
         .first(),
     {
         watch: [locale]
@@ -76,20 +75,7 @@ if (about.value) {
         articleAuthor: ['CodeKorico'],
         articlePublishedTime: articlePublishedTime.value ?? created_atDate.value ?? '',
         articleModifiedTime: articleModifiedTime.value ?? updated_atDate.value ?? '',
-    }),
-        useHead({
-            link: [
-                {
-                    rel: 'canonical',
-                    href: `https://codekorico.com${route.path}`
-                },
-                ...locales.value.map((l: { code: string }) => ({
-                    rel: 'alternate',
-                    hreflang: l.code,
-                    href: `https://codekorico.com${route.path}`
-                } as const))
-            ]
-        });
+    });
 }
 </script>
 

@@ -99,21 +99,6 @@ useSeoMeta({
     ogDescription: "",
     ogUrl: () => `https://codekorico.com${route.path}`,
 })
-useHead({
-    link: [
-        {
-            key: "canonical",
-            rel: "canonical",
-            href: `https://codekorico.com${route.path}`
-        },
-        ...locales.value.map((l: { code: string }) => ({
-            key: `alternate-${l.code}`,
-            rel: 'alternate',
-            hreflang: l.code,
-            href: `https://codekorico.com${route.path}`
-        } as const))
-    ]
-})
 
 useSchemaOrg([
     defineWebPage({

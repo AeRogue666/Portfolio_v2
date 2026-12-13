@@ -58,12 +58,6 @@ const partnerIndexElements = reactive<Partner[]>([
         imageClass: 'h-12'
     },
 ]);
-
-useHead(() => ({
-    htmlAttrs: {
-        lang: locale.value
-    }
-}));
 </script>
 
 <template>
@@ -97,8 +91,9 @@ useHead(() => ({
                                     <UIcon name="fa7-solid:phone" class="text-(--text-muted) shrink-0 fs-small"
                                         aria-hidden="true" />
                                     <a href="tel:+3343347803"
-                                        class="hover:text-(--accent) transition-colors focus-visible:outline-2 focus-visible:outline-(--focus) rounded">07
-                                        43 34 78 03</a>
+                                        class="hover:text-(--accent) transition-colors focus-visible:outline-2 focus-visible:outline-(--focus) rounded">
+                                        07 43 34 78 03
+                                    </a>
                                 </div>
 
                                 <div

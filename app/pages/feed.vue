@@ -64,20 +64,7 @@ useSeoMeta({
     articleAuthor: ['CodeKorico', 'Aureldev'],
     articlePublishedTime: articlePublishedTime.value ?? "",
     articleModifiedTime: articleModifiedTime.value ?? "",
-}),
-    useHead({
-        link: [
-            {
-                rel: 'canonical',
-                href: `https://codekorico.com${route.path}`
-            },
-            ...locales.value.map((l: { code: string }) => ({
-                rel: 'alternate',
-                hreflang: l.code,
-                href: `https://codekorico.com${route.path}`
-            } as const))
-        ]
-    });
+});
 
 /* useHeadSafe(() => ({
     title: t('seo.feed.title'),
