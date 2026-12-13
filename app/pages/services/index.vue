@@ -8,8 +8,7 @@ const servicesAsyncKey = computed(() => `index-services-${locale.value}`);
 
 const { data: servicesData, error: servicesError } = await useAsyncData(
     () => servicesAsyncKey.value,
-    () => useLocalizedCollection("services")
-        .where("locale", "=", locale.value)
+    () => useLocalizedCollection("services", locale.value)
         .all(),
     { watch: [locale] }
 );
@@ -48,13 +47,12 @@ useHead({
 <template>
     <UContainer class="prose prose-neutral w-full max-w-7xl mx-auto px-4 py-10 prose-headings:scroll-mt-24">
         <header class="flex flex-col mb-10">
-            <h1 id="services-index-title"
-                class="fs-heading font-bold lg:leading-none my-2">
+            <h1 id="services-index-title" class="fs-heading font-bold lg:leading-none my-2">
                 {{ t('index.services_section.title') || "Mes Prestations & Services" }}
             </h1>
             <p class="text-(--text-2) fs-subtitle max-w-[65ch] leading-snug wrap-break-word">
-                {{ t('index.services_section.description') || 
-                "Découvrez comment je peux vous accompagner dans vos projets web et d'accessibilité." }}
+                {{ t('index.services_section.description') ||
+                    "Découvrez comment je peux vous accompagner dans vos projets web et d'accessibilité." }}
             </p>
         </header>
 

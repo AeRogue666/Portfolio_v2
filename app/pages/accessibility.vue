@@ -8,8 +8,9 @@ const { t, locale, locales } = useI18n(),
 const { data: page, error } = await useAsyncData(
     () => `accessibility-${locale.value}`,
     () =>
-        useLocalizedCollection("content")
-            .first()
+        useLocalizedCollection("content", locale.value)
+        .where("stem", "=", `${locale.value}/accessibility`)
+        .first(),
 );
 if (error.value) {
     throw createError({ status: 404, statusMessage: 'Accessibility data not found', cause: error.value, fatal: true })

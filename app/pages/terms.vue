@@ -8,8 +8,9 @@ const { t, locale, locales } = useI18n(),
 const { data: page, error } = await useAsyncData(
     () => `terms-${locale.value}`,
     () =>
-        useLocalizedCollection("content")
-            .first()
+        useLocalizedCollection("content", locale.value)
+        .where("stem", "=", `${locale.value}/terms`)
+        .first(),
 );
 if (error.value) {
     throw createError({ status: 404, statusMessage: 'Terms of Use data not found', cause: error.value, fatal: true })

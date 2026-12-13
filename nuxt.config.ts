@@ -19,15 +19,15 @@ export default defineNuxtConfig({
     "@nuxt/a11y",
   ],
   content: {
-    experimental: {
+    /* experimental: {
       sqliteConnector: "native",
-    },
+    }, */
   },
   nitro: {
     preset: "vercel",
     prerender: {
       crawlLinks: true,
-    },
+    }
   },
   css: ["~/assets/styles/main.css"],
   plugins: ["~/dayjs_client.ts"],
@@ -78,27 +78,9 @@ export default defineNuxtConfig({
     "/**": {
       appLayout: "default",
     },
-    "/sitemap.xml": {
-      prerender: true,
-      security: {
-        enabled: false, // Evite que COEP/CSP ne bloque les crawlers sur le XML
-      },
-    },
-    "/sitemap_index.xml": {
-      prerender: true,
-      security: {
-        enabled: false,
-      },
-    },
-    "/__sitemap__.xml": {
-      prerender: true,
-      security: {
-        enabled: false,
-      },
-    },
     "/api/__sitemap__/urls": {
       security: {
-        enabled: false,
+        enabled: false, 
       },
     },
     "/projects": { redirect: { to: '/feed?kinds=project', statusCode: 301 }},
@@ -184,6 +166,7 @@ export default defineNuxtConfig({
     autoLastmod: true,
     sources: ["/api/__sitemap__/urls"],
     exclude: [],
+    zeroRuntime: true,
   },
   ui: {
     theme: {
@@ -210,7 +193,7 @@ export default defineNuxtConfig({
     logLevel: "warn",
     optimizeDeps: {
       include: ["dayjs", "dayjs/locale/fr", "dayjs/locale/en", "zod"],
-      exclude: ["better-sqlite3"],
+      exclude: [], // "better-sqlite3"
     },
   },
   devtools: { enabled: true },

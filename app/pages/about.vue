@@ -18,7 +18,8 @@ const asyncKey = computed(() => `about-${locale.value}`);
 
 const { data: about, error } = await useAsyncData(
     () => asyncKey.value,
-    () => useLocalizedCollection("content")
+    () => useLocalizedCollection("content", locale.value)
+        .where("stem", "=", `${locale.value}/about`)
         .first(),
     {
         watch: [locale]

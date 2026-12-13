@@ -1,3 +1,4 @@
+import { defineSitemapEventHandler } from "#sitemap/server";
 import { Collections } from "@nuxt/content";
 
 /**
@@ -37,7 +38,6 @@ export default defineSitemapEventHandler(async (event) => {
     .map((doc) => ({
       loc: doc.path.replace(/^\/fr(\/|$)/, "/"),
       lastmod: (doc as any).updated_at || new Date().toISOString(),
-      _sitemap: "fr",
     }));
 
   const enUrls = enDocs
@@ -46,7 +46,6 @@ export default defineSitemapEventHandler(async (event) => {
     .map((doc) => ({
       loc: doc.path.startsWith("/en") ? doc.path : `/en${doc.path}`,
       lastmod: (doc as any).updated_at || new Date().toISOString(),
-      _sitemap: "en",
     }));
 
   return [...frUrls, ...enUrls];

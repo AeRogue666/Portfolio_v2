@@ -51,17 +51,16 @@ export default defineContentConfig({
     content_fr: defineCollection({
       type: "page",
       source: {
-        include: "fr/**/*.md",
-        exclude: subCollections.map((c) => `fr/${c}/**`),
-        prefix: "", // Chaîne vide pour générer /legal-notices et les autres (évite //legal-notices)
+        include: "fr/*.md",
+        // exclude: subCollections.map((c) => `fr/${c}/**`),
       },
       schema: contentRegistry.content.schema,
     }),
     content_en: defineCollection({
       type: "page",
       source: {
-        include: "en/**/*.md",
-        exclude: subCollections.map((c) => `en/${c}/**`),
+        include: "en/*.md",
+        // exclude: subCollections.map((c) => `en/${c}/**`),
         prefix: "/en", // /en/legal-notices
       },
       schema: contentRegistry.content.schema,

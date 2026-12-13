@@ -39,8 +39,7 @@ const grayscale = computed(() => accessibilityStore.grayscale);
 const clientsAsyncKey = computed(() => `index-clients-${locale.value}`);
 const { data: clientsData, error: clientsError } = await useAsyncData(
     () => clientsAsyncKey.value,
-    () => useLocalizedCollection("clients")
-        .where("locale", "=", locale.value)
+    () => useLocalizedCollection("clients", locale.value)
         .where("kind", "=", "client")
         .all(),
     /* $fetch<FeedResponse>('/api/posts', {
