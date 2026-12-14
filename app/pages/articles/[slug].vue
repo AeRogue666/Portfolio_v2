@@ -81,20 +81,20 @@ const alternateLinks = computed(() => {
 
 if (article.value) {
     useSeoMeta({
-        title: `${article.value.title} | CodeKorico`,
-        ogTitle: `${article.value.title} | CodeKorico`,
-        description: article.value.description,
-        ogDescription: article.value.description,
+        title: `${article.value.feed_title} | CodeKorico`,
+        ogTitle: `${article.value.feed_title} | CodeKorico`,
+        description: article.value.feed_summary,
+        ogDescription: article.value.feed_summary,
         ogUrl: () => `https://codekorico.com${route.path}`,
-        ogImage: () => `https://codekorico.com/images/${route.path}/mobile.png`,
+        ogType: "article",
+        ogImage: () => `https://codekorico.com/images/${route.path}/desktop.png`,
         ogImageAlt: article.value.image?.alt,
         ogImageType: 'image/png',
-        ogImageWidth: 1080,
-        ogImageHeight: 1920,
-        ogType: 'article',
-        articleAuthor: ['CodeKorico'],
-        articlePublishedTime: articlePublishedTime.value ?? created_atDate.value ?? "",
-        articleModifiedTime: articleModifiedTime.value ?? updated_atDate.value ?? "",
+        ogImageWidth: 1900,
+        ogImageHeight: 778,
+        articleAuthor: ['CodeKorico', 'Aureldev'],
+        articlePublishedTime: () => articlePublishedTime.value ?? created_atDate.value ?? undefined,
+        articleModifiedTime: () => articleModifiedTime.value ?? updated_atDate.value ?? undefined,
     });
 }
 /* <NuxtPicture :src="src" :srcset="`${src} 640w, ${tabletSrc} 768w, ${desktopSrc} 1024w`" :img-attrs="{

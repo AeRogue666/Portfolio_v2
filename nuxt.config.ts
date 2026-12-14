@@ -92,14 +92,6 @@ export default defineNuxtConfig({
     "/en/articles": { redirect: { to: "/en/feed?kinds=article", statusCode: 301 }},
     "/en/experiments": { redirect: { to: "/en/feed?kinds=experiment", statusCode: 301 }},
     "/en/clients": { redirect: { to: "/en/feed?kinds=client", statusCode: 301 }},
-    /* "/about": { prerender: true },
-    "/legal-notices": { prerender: true },
-    "/terms": { prerender: true },
-    "/accessibility": { prerender: true },
-    "/en/about": { prerender: true },
-    "/en/legal-notices": { prerender: true },
-    "/en/terms": { prerender: true },
-    "/en/accessibility": { prerender: true }, */
   },
   site: {
     url: "https://codekorico.com",
@@ -165,7 +157,7 @@ export default defineNuxtConfig({
   sitemap: {
     autoLastmod: true,
     sources: ["/api/__sitemap__/urls"],
-    exclude: [],
+    exclude: ["/legal-notices", "/terms", "/accessibility-report", "/report"],
     zeroRuntime: true,
   },
   ui: {

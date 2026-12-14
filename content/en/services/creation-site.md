@@ -3,15 +3,15 @@ title: Création de site internet
 created_at: "2026-02-11"
 shortDescription: Un site professionnel, ergonomique et optimisé pour le SEO/AIO, conçu pour lancer votre activité sans barrière technique.
 description: 
-  - title: Votre site internet sur-mesure, conçu pour durer.
-    content: Vous partez de zéro ? Je crée un site léger, sécurisé et pensé dès la première ligne de code pour être lisible et utilisable par tous vos clients. Pas de jargon d'agence, juste un outil de travail performant et durable.
+  - title: Pour lancer votre activité avec des bases solides.
+    content: Un site vitrine ou catalogue conçu pour convertir vos visiteurs en clients, rapide, sécurisé et accessible à tous dès le premier jour.
     children:
       - title: Connecté aux nouveaux moteurs de recherche (SEO & AIO)
         content: Une structure technique saine et moderne, prête pour le référencement traditionnel sur Google et optimisée pour la recherche par Intelligence Artificielle.
       - title: Accessibilité & Ergonomie native
         content: Un confort de navigation fluide sur tous les écrans, adapté aux utilisateurs comme aux outils d'assistance.
-feed_summary: Un site clair, rapide et accessible pour lancer votre activité.
-feed_title: Un site sur-mesure pour lancer votre activité
+feed_summary: "Création de site internet sur-mesure en Ardèche, Drôme et Haute-Loire : un site vitrine rapide, accessible (RGAA) et optimisé pour Google et les IA (AIO). Devis gratuit."
+feed_title: Création de site internet en Ardèche & Drôme
 accessible_name: la création de site
 locale: en
 packages:

@@ -93,21 +93,29 @@ onMounted(async () => {
 });
 
 useSeoMeta({
-    title: "Démarrer un projet internet accessible | CodeKorico",
-    ogTitle: "Démarrer un projet internet accessible | CodeKorico",
-    description: "",
-    ogDescription: "",
+    title: `${t("contact.title")} | CodeKorico`,
+    ogTitle: `${t("contact.title")} | CodeKorico`,
+    description: t("contact.description"),
+    ogDescription: t("contact.description"),
     ogUrl: () => `https://codekorico.com${route.path}`,
-})
+    ogType: "website",
+    ogImage: "https://codekorico.com",
+    ogImageAlt: () => t('seo.page.description', { pagetitle: t("contact.title") }),
+    ogImageType: 'image/png',
+    ogImageWidth: 1900,
+    ogImageHeight: 778,
+});
 
 useSchemaOrg([
     defineWebPage({
         "@type": "ContactPage",
-        name: "Espace de Qualification et Contact - CodeKorico",
-        description: "Formulaire interactif à étapes pour qualifiers les besoins de création de site web, refonte, optimisation et maintenance ainsi que de formations au numérique et à l'IA éthique pour les professionnels, entreprises et particuliers.",
-        provider: {
-            type: "ProfessionnalService",
-            '@id': "https://codekorico.com"
+        "@id": () => `https://codekorico.com${route.path}#webpage`,
+        url: () => `https://codekorico.com${route.path}`,
+        name: t('contact.feed_title'),
+        description: t('contact.feed_summary'),
+        inLanguage: () => (locale.value === "fr" ? "fr-FR" : "en-US"),
+        mainEntity: {
+            "@id": "https://codekorico.com"
         }
     })
 ])
@@ -124,30 +132,31 @@ useSchemaOrg([
         </div> -->
 
         <UCard :ui="{
-                root: 'overflow-y-auto bg-(--bg-2) ring-(--border-subtle)',
-                title: 'fs-title text-(--text)',
-                description: 'fs-small text-(--text-muted)',
-                header: 'bg-(--bg-2) text-(--text-2) border-(--border-medium)',
-                body: 'flex flex-col bg-(--bg-2) text-(--text-2) fs-body gap-6'
-            }">
+            root: 'overflow-y-auto bg-(--bg-2) ring-(--border-subtle)',
+            title: 'fs-title text-(--text)',
+            description: 'fs-small text-(--text-muted)',
+            header: 'bg-(--bg-2) text-(--text-2) border-(--border-medium)',
+            body: 'flex flex-col bg-(--bg-2) text-(--text-2) fs-body gap-6'
+        }">
             <template #header>
                 <div class="flex flex-col gap-4">
-                    <h1 ref="stepTitleRef" tabindex="-1" class="fs-heading font-bold tracking-tight leading-relaxed whitespace-normal wrap-break-word">
-                        Démarrons votre projet
+                    <h1 ref="stepTitleRef" tabindex="-1"
+                        class="fs-heading font-bold tracking-tight leading-relaxed whitespace-normal wrap-break-word">
+                        {{ t('contact.start_project') }}
                     </h1>
                     <p class="fs-body font-normal text-(--text-2)">
-                        Etape {{ leadStore.step }} sur {{ totalSteps }}
+                        {{ t('contact.modal_step', { step: leadStore.step, total: totalSteps}) }}
                     </p>
                 </div>
             </template>
 
             <UStepper v-model="progressBar" :items="tabs" disabled :ui="{
-                    header: 'flex flex-col md:flex-row gap-4',
-                    trigger: grayscale
-                        ? 'data-[state=active]:bg-(--bg) data-[state=active]:text-(--text-2) data-[state=inactive]:bg-(--bg-2) data-[state=inactive]:text-(--text-muted) data-[state=completed]:bg-(--bg-3) data-[state=completed]:text-(--text-muted) pointer-events-none opacity-50'
-                        : 'data-[state=active]:bg-(--focus) data-[state=active]:text-(--text) data-[state=inactive]:bg-(--bg) data-[state=inactive]:text-(--text-muted) data-[state=completed]:bg-(--bg-3) data-[state=completed]:text-(--text-muted) pointer-events-none opacity-50',
-                    separator: 'data-[state=active]:bg-(--focus) data-[state=inactive]:bg-(--bg) data-[state=completed]:bg-(--bg-3)'
-                }" />
+                header: 'flex flex-col md:flex-row gap-4',
+                trigger: grayscale
+                    ? 'data-[state=active]:bg-(--bg) data-[state=active]:text-(--text-2) data-[state=inactive]:bg-(--bg-2) data-[state=inactive]:text-(--text-muted) data-[state=completed]:bg-(--bg-3) data-[state=completed]:text-(--text-muted) pointer-events-none opacity-50'
+                    : 'data-[state=active]:bg-(--focus) data-[state=active]:text-(--text) data-[state=inactive]:bg-(--bg) data-[state=inactive]:text-(--text-muted) data-[state=completed]:bg-(--bg-3) data-[state=completed]:text-(--text-muted) pointer-events-none opacity-50',
+                separator: 'data-[state=active]:bg-(--focus) data-[state=inactive]:bg-(--bg) data-[state=completed]:bg-(--bg-3)'
+            }" />
 
             <Transition class="min-h-70 py-4">
                 <StepStarting v-if="leadStore.step === 0" />
@@ -161,13 +170,22 @@ useSchemaOrg([
 
             <div class="flex flex-col md:flex-row items-center md:justify-between mt-6 gap-4">
                 <div class="flex flex-col md:flex-row mt-6 gap-4">
-                    <UButton @click="goBack" :label="'Retour'" variant="ghost" :disabled="leadStore.step > 0 ? false : true" class="block w-3xs md:w-xs mt-3 bg-(--bg-2) text-(--text-2) fs-body ring ring-(--focus) border-(--border-subtle) hover:bg-(--bg) hover:ring-2 hover:ring-(--focus) hover:border-(--border-subtle)" />
-                    <UButton v-if="leadStore.step < totalSteps" @click="goNext" :label="'Suivant'" variant="ghost" :disabled="leadStore.step !== 0 ? leadStore.data.projectType ? false : true : false" class="block w-3xs md:w-xs mt-3 bg-(--bg-2) text-(--text-2) fs-body ring ring-(--accent) border-(--border-subtle) hover:bg-(--bg) hover:ring-2 hover:ring-(--focus) hover:border-(--border-subtle)" />
+                    <UButton @click="goBack" :label="t('contact.back')" variant="ghost"
+                        :disabled="leadStore.step > 0 ? false : true"
+                        class="block w-3xs md:w-xs mt-3 bg-(--bg-2) text-(--text-2) fs-body ring ring-(--focus) border-(--border-subtle) hover:bg-(--bg) hover:ring-2 hover:ring-(--focus) hover:border-(--border-subtle)" />
+                    <UButton v-if="leadStore.step < totalSteps" @click="goNext" :label="t('contact.next')" variant="ghost"
+                        :disabled="leadStore.step !== 0 ? leadStore.data.projectType ? false : true : false"
+                        class="block w-3xs md:w-xs mt-3 bg-(--bg-2) text-(--text-2) fs-body ring ring-(--accent) border-(--border-subtle) hover:bg-(--bg) hover:ring-2 hover:ring-(--focus) hover:border-(--border-subtle)" />
                 </div>
 
                 <div class="flex flex-col md:flex-row mt-6 gap-4">
-                    <UButton @click="leadStore.reset()" :label="'Réinitialiser le formulaire'" :disabled="leadStore.data ? false : true" variant="ghost" class="block w-3xs md:w-xs mt-3 dark:bg-(--brand-color)/20 light:bg-(--brand-color)/40 text-(--text) fs-body ring ring-(--accent) border-(--border-subtle) dark:hover:bg-(--brand-color) light:hover:bg-(--brand-color)/90 light:hover:text-inverted hover:ring-2 hover:ring-(--focus) hover:border-(--border-subtle)" />
-                    <UButton @click="handleSubmit" :loading="loading" :disabled="leadStore.data.contact.email ? false : true" :label="'Soumettre le formulaire'" variant="ghost" class="block w-3xs md:w-xs mt-3 bg-(--bg-2) text-(--text-2) fs-body ring ring-(--accent) border-(--border-subtle) hover:bg-(--bg) hover:ring-2 hover:ring-(--focus) hover:border-(--border-subtle)" />
+                    <UButton @click="leadStore.reset()" :label="'Réinitialiser le formulaire'"
+                        :disabled="leadStore.data ? false : true" variant="ghost"
+                        class="block w-3xs md:w-xs mt-3 dark:bg-(--brand-color)/20 light:bg-(--brand-color)/40 text-(--text) fs-body ring ring-(--accent) border-(--border-subtle) dark:hover:bg-(--brand-color) light:hover:bg-(--brand-color)/90 light:hover:text-inverted hover:ring-2 hover:ring-(--focus) hover:border-(--border-subtle)" />
+                    <UButton @click="handleSubmit" :loading="loading"
+                        :disabled="leadStore.data.contact.email ? false : true" :label="'Soumettre le formulaire'"
+                        variant="ghost"
+                        class="block w-3xs md:w-xs mt-3 bg-(--bg-2) text-(--text-2) fs-body ring ring-(--accent) border-(--border-subtle) hover:bg-(--bg) hover:ring-2 hover:ring-(--focus) hover:border-(--border-subtle)" />
                 </div>
             </div>
         </UCard>

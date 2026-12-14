@@ -51,20 +51,19 @@ watchEffect(() => {
 
 if (experiment.value) {
     useSeoMeta({
-        title: `${experiment.value.title} | CodeKorico`,
-        ogTitle: `${experiment.value.title} | CodeKorico`,
-        description: experiment.value.description,
-        ogDescription: experiment.value.description,
+        title: `${experiment.value.feed_title} | CodeKorico`,
+        ogTitle: `${experiment.value.feed_title} | CodeKorico`,
+        description: experiment.value.feed_summary,
+        ogDescription: experiment.value.feed_summary,
         ogUrl: () => `https://codekorico.com${route.path}`,
-        ogImage: () => `https://codekorico.com/images/${route.path}/mobile.png`,
-        ogImageAlt: experiment.value.image?.alt,
+        ogType: "website",
+        ogImage: () => "https://codekorico.com",
+        ogImageAlt: t('seo.page.description', { pagetitle: experiment.value?.title }),
         ogImageType: 'image/png',
-        ogImageWidth: 1080,
-        ogImageHeight: 1920,
-        ogType: 'article',
-        articleAuthor: ['CodeKorico'],
-        articlePublishedTime: articlePublishedTime.value ?? created_atDate.value ?? "",
-        articleModifiedTime: articleModifiedTime.value ?? updated_atDate.value ?? "",
+        ogImageWidth: 1900,
+        ogImageHeight: 778,
+        articlePublishedTime: () => articlePublishedTime.value ?? created_atDate.value ?? undefined,
+        articleModifiedTime: () => articleModifiedTime.value ?? updated_atDate.value ?? undefined,
     });
 }
 

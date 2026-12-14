@@ -89,7 +89,7 @@ const { data: servicesData, error: servicesError } = await useAsyncData(
 if (servicesError.value) {
     throw createError({ status: 404, statusMessage: 'Pricing services data not found', cause: servicesError.value, fatal: true })
 }
-const servicesContainerItems = computed(() => {
+const initialServicesContainerItems = computed(() => {
     if (!servicesData.value) return [];
 
     const servicesItems = servicesData.value.map((item) => ({
@@ -106,10 +106,17 @@ const servicesContainerItems = computed(() => {
         accessible_name: item.accessible_name,
     }));
 
-    const filteredElements = servicesItems.filter((item: { slug: string }) => item.slug == 'formation');
-    const nonFilteredElements = servicesItems.filter((item: { slug: string }) => item.slug !== 'formation');
+    return servicesItems
+});
+const servicesContainerItems = computed(() => {
+    const filteredElements = ["formations", "maintenance-informatique"];
 
-    return [...nonFilteredElements, ...filteredElements];
+    return initialServicesContainerItems.value.filter((item: { slug: string }) => !filteredElements.includes(item.slug));
+});
+const secondaryServicesContainerItems = computed(() => {
+    const filteredElements = ["formations", "maintenance-informatique"];
+
+    return initialServicesContainerItems.value.filter((item: { slug: string }) => filteredElements.includes(item.slug));
 });
 
 // Expertise section
@@ -193,21 +200,25 @@ const differenciationElements = reactive<Element[]>([
 const questionElements = reactive<Element[]>([
     {
         title: t('index.problem_section.problem.1.title'),
+        description: t('index.problem_section.problem.1.description'),
         icon: 'fa7-solid:eye',
         iconClass: 'size-16 md:size-8',
     },
     {
         title: t('index.problem_section.problem.2.title'),
+        description: t('index.problem_section.problem.2.description'),
         icon: 'fa7-solid:arrow-trend-up',
         iconClass: 'size-16 md:size-8',
     },
     {
         title: t('index.problem_section.problem.3.title'),
+        description: t('index.problem_section.problem.3.description'),
         icon: 'fa7-solid:gear',
         iconClass: 'size-16 md:size-8',
     },
     {
         title: t('index.problem_section.problem.4.title'),
+        description: t('index.problem_section.problem.4.description'),
         icon: 'fa7-solid:tachometer-fast',
         iconClass: 'size-16 md:size-8',
     },
@@ -218,7 +229,7 @@ const partnerElements = reactive<Partner[]>([
         tag: t('index.partner_section.partners.1.tag'),
         title: t('index.partner_section.partners.1.title'),
         description: t('index.partner_section.partners.1.description'),
-        image: '/images/logo/partenaires/emerveilles_par_ardeche_1.png',
+        image: '/images/logo/partenaires/emerveilles_par_ardeche.png',
         imageAlt: t('index.partner_section.partners.1.image_alt'),
         class: 'md:col-span-2',
         imageClass: 'h-14'
@@ -227,7 +238,7 @@ const partnerElements = reactive<Partner[]>([
         tag: t('index.partner_section.partners.2.tag'),
         title: t('index.partner_section.partners.2.title'),
         description: t('index.partner_section.partners.2.description'),
-        image: '/images/logo/partenaires/pollen_scop_1.png',
+        image: '/images/logo/partenaires/pollen_scop.png',
         imageAlt: t('index.partner_section.partners.2.image_alt'),
         class: '',
         imageClass: 'h-12'
@@ -262,6 +273,46 @@ useSeoMeta({
     articlePublishedTime: articlePublishedTime.value ?? "",
     articleModifiedTime: articleModifiedTime.value ?? "",
 });
+
+useSchemaOrg([
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+            "@type": "Question",
+            name: t('index.problem_section.problem.1.title'),
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: t('index.problem_section.problem.1.description'),
+            }
+        },
+        {
+            "@type": "Question",
+            name: t('index.problem_section.problem.2.title'),
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: t('index.problem_section.problem.2.description'),
+            }
+        },
+        {
+            "@type": "Question",
+            name: t('index.problem_section.problem.3.title'),
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: t('index.problem_section.problem.3.description'),
+            }
+        },
+        {
+            "@type": "Question",
+            name: t('index.problem_section.problem.4.title'),
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: t('index.problem_section.problem.4.description'),
+            }
+        },
+      ]
+    }
+])
 </script>
 
 <template>
@@ -357,6 +408,38 @@ useSeoMeta({
             </template>
 
             <ServicesContainer :services="servicesContainerItems" :service-page="false" />
+
+            <p class="flex flex-col font-normal lg:text-center w-full text-(--text-2) my-6 sm:px-16 xl:px-48 fs-lead">
+                <span>{{ t('index.services_section.want_more.question') }}</span>
+                <span>{{ t('index.services_section.want_more.answer') }}</span>
+            </p>
+            <ContactLinkBase :cta-label="t('index.landing_section.cta_contact_me')" :cta-icon="'fa7-solid:message'"
+                :cta-class="'inline-flex items-center justify-center px-5 py-2.5 gap-2 rounded-lg bg-(--bg-2) text-(--text) border transition-all duration-200 hover:bg-(--text) hover:text-(--bg) hover:border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--focus) fs-body shadow-sm whitespace-normal break-words'"
+                :project-type="'message'" />
+        </IndexSection>
+
+        <!-- Secondary Plan section (Prestations secondaires) -->
+        <IndexSection id="services-section-secondary" :class="bgColors?.[1]" :fill="fillColors?.[2]">
+            <template #tag>
+                <span class="font-semibold lg:text-center text-(--text-2) tracking-widest uppercase fs-small">
+                    {{ t('index.services_secondary_section.tag') }}
+                </span>
+            </template>
+
+            <template #title>
+                <h2 id="services-secondary-title"
+                    class="font-semibold leading-snug text-scalable tracking-tight lg:font-extrabold lg:leading-none lg:text-center mb-4 lg:mb-7 xl:px-36 fs-title">
+                    {{ t('index.services_secondary_section.title') }}
+                </h2>
+            </template>
+
+            <template #description>
+                <p class="font-normal lg:text-center w-full text-(--text-2) mb-6 sm:px-16 xl:px-48 fs-lead">
+                    {{ t('index.services_secondary_section.description') }}
+                </p>
+            </template>
+
+            <ServicesContainer :services="secondaryServicesContainerItems" :service-page="false" />
 
             <p class="flex flex-col font-normal lg:text-center w-full text-(--text-2) my-6 sm:px-16 xl:px-48 fs-lead">
                 <span>{{ t('index.services_section.want_more.question') }}</span>

@@ -26,7 +26,12 @@ const props = defineProps<{
                 </div>
 
                 <div class="flex-1 pt-1">
-                    <p class="text-(--text) fs-body leading-relaxed">{{ el.title }}</p>
+                    <h3 class="text-(--text) fs-subtitle leading-relaxed">
+                        {{ el.title }}
+                    </h3>
+                    <p class="text-(--text) fs-lead leading-relaxed">
+                        {{ el.description }}
+                    </p>
                 </div>
             </div>
         </UCard>

@@ -4,15 +4,15 @@ created_at: "2026-02-11"
 updated_at: "2026-11-08"
 shortDescription: Votre site reste sécurisé, rapide et fonctionnel en continu, sans intervention de votre part.
 description: 
-  - title: Un suivi rigoureux pour garantir un site opérationnel.
-    content: Ne redoutez plus les pannes invisibles, les bugs. J'assure la surveillance technique et le maintien à niveau constant de votre plateforme pour que vous puissiez vous concentrer sur votre coeur de métier.
+  - title: Pour ne plus jamais vous soucier de la technique
+    content: "Mises à jour, sauvegardes quotidiennes, surveillance de sécurité et conformité RGPD : je veille sur votre site pendant que vous vous concentrez sur votre métier."
     children:
       - title: Vigilance technique & Sauvegardes
         content: Mises à jour minutieuses de vos outils, sauvegardes déportées fréquentes et maintien des critères de conformité RGPD.
       - title: Performance préservée
         content: Votre vitrine en ligne conserve sa légèreté, sa rapidité de chargement sa disponibilité pour vos usagers.
-feed_summary: Protégez votre investissement numérique avec une maintenance rigoureuse, préventive et transparente.
-feed_title: Maintenance et suivi technique de site web
+feed_summary: Confiez la maintenance technique de votre site en Ardèche et Drôme : mises à jour, sauvegardes quotidiennes, sécurité, conformité RGPD et support réactif, rigoureux et transparent.
+feed_title: Maintenance et suivi technique de site internet en Ardèche
 accessible_name: la maintenance de site web
 locale: fr
 packages:

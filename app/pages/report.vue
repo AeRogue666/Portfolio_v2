@@ -121,8 +121,8 @@ useSeoMeta({
     description: t('seo.page.description', { pagetitle: t('breadcrumb.report') }),
     ogDescription: t('seo.page.description', { pagetitle: t('breadcrumb.report') }),
     ogUrl: () => `https://codekorico.com${route.path}`,
-    articlePublishedTime: articlePublishedTime.value ?? "",
-    articleModifiedTime: articleModifiedTime.value ?? "",
+    articlePublishedTime: () => articlePublishedTime.value ?? undefined,
+    articleModifiedTime: () => articleModifiedTime.value ?? undefined,
 });
 </script>
 
@@ -188,7 +188,7 @@ useSeoMeta({
                     hint: 'fs-small'
                 }" required>
                     <UInput v-model="form.email" type="email" autocomplete="off"
-                        :placeholder="t('sidebar-left.modal-message.step-summary.email_placeholder')" size="xl"
+                        :placeholder="t('contact.modal-message.step-summary.email_placeholder')" size="xl"
                         tabindex="0" class="block w-3xs md:w-1/2 mt-3" :ui="{
                             base: grayscale && colorMode.value == 'dark'
                                 ? 'bg-(--bg-2) text-inverted fs-body ring-(--border-medium) placeholder:text-(--text-muted)'
@@ -202,7 +202,7 @@ useSeoMeta({
                 }" required>
                     <UTextarea v-model="form.description" :rows="10" :maxrows="20" minlength="20"
                         maxlength="3000"
-                        :placeholder="t('sidebar-left.modal-message.step-complexity.business-goals-placeholder', { maxlength: 3000 })"
+                        :placeholder="t('contact.modal-message.step-complexity.business-goals-placeholder', { maxlength: 3000 })"
                         class="block w-3xs md:w-1/2 mt-3" :ui="{
                             base: grayscale && colorMode.value == 'dark'
                                 ? 'bg-(--bg-2) text-inverted fs-body ring-(--border-medium) placeholder:text-(--text-muted)'

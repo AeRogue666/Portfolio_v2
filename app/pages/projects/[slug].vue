@@ -50,20 +50,19 @@ const src = computed(() => project.value?.image?.sources?.detail?.mobile || proj
 
 if (project.value) {
     useSeoMeta({
-        title: `${project.value.title} | CodeKorico`,
-        ogTitle: `${project.value.title} | CodeKorico`,
-        description: project.value.description,
-        ogDescription: project.value.description,
+        title: `${project.value.feed_title} | CodeKorico`,
+        ogTitle: `${project.value.feed_title} | CodeKorico`,
+        description: project.value.feed_summary,
+        ogDescription: project.value.feed_summary,
         ogUrl: () => `https://codekorico.com${route.path}`,
-        ogImage: () => `https://codekorico.com/images/${route.path}/mobile.png`,
-        ogImageAlt: project.value.image?.alt,
+        ogType: "website",
+        ogImage: () => "https://codekorico.com",
+        ogImageAlt: t('seo.page.description', { pagetitle: project.value?.title }),
         ogImageType: 'image/png',
-        ogImageWidth: 1080,
-        ogImageHeight: 1920,
-        ogType: 'article',
-        articleAuthor: ['CodeKorico'],
-        articlePublishedTime: articlePublishedTime.value ?? created_atDate.value ?? "",
-        articleModifiedTime: articleModifiedTime.value ?? updated_atDate.value ?? "",
+        ogImageWidth: 1900,
+        ogImageHeight: 778,
+        articlePublishedTime: () => articlePublishedTime.value ?? created_atDate.value ?? undefined,
+        articleModifiedTime: () => articleModifiedTime.value ?? updated_atDate.value ?? undefined,
     });
 }
 /* <NuxtPicture :src="src" :srcset="`${src} 640w, ${tabletSrc} 768w, ${desktopSrc} 1024w`" :img-attrs="{

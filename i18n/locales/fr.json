@@ -10,7 +10,7 @@
     "title": "Profil",
     "description": "Découvrez mon profil",
     "user_title": "Aureldev",
-    "user_description": "Développeur Full-stack orienté Accessibilité",
+    "user_description": "Développeur Web & Consultant Accessibilité Numérique",
     "user_tagline": "J'accompagne les équipes dans la conception et le développement d'applications web accessibles, évolutives et maintenables.",
     "user_alternative_text": "Sur cette image est représenté le logo lettré (lettre K) de CodeKorico",
     "contact_me": "Contactez ou envoyez votre avis",
@@ -47,8 +47,8 @@
   },
   "seo": {
     "home": {
-      "title": "CodeKorico - Création de sites internet Accessibles",
-      "description": "Création de sites internet accessibles, évolutifs et centrés sur l'utilisateur avec Nuxt, Vue, Wordpress, WooCommerce ou Shopify, en Ardèche, Drôme, Haute-Loire, Gard et Auvergne Rhône-Alpes."
+      "title": "Création de sites internet accessibles en Ardèche | CodeKorico",
+      "description": "Artisan web en Ardèche, Drôme et Haute-Loire (Auvergne-Rhône-Alpes) : création et refonte de sites rapides, accessibles et visibiles sur Google et les IA (AIO)."
     },
     "feed": {
       "title": "Fil d'actualité - CodeKorico",
@@ -63,13 +63,13 @@
     "user_title": "Par Aureldev",
     "lettered_logo": "Logo lettré (lettre K) de CodeKorico",
     "landing_section": {
-      "title": "Votre artisan web de proximité pour un site qui attire de vrais clients.",
-      "description": "Basé en Ardèche, je conçois des sites sur-mesure, ultra-rapides et accessibles à tous. Simples, sécurisés et sans jargon.",
+      "title": "Votre artisan web en Ardèche : un site rapide, visible et facile à utiliser pour attirer de vrais clients",
+      "description": "Création ou refonte de site internet : je conçois des sites accessibles à tous, pensés pour convaincre vos visiteurs et être recommandés par Google et les IA (AIO).",
       "title_accent": "Votre artisan web de proximité",
       "title_rest": "pour un site qui attire de vrais clients.",
       "cta_project": "Discuter de votre projet",
       "cta_feed": "Découvrez le fil d'actualité",
-      "cta_audit": "Obtenir un audit gratuit",
+      "cta_audit": "Demander mon audit gratuit",
       "cta_contact_me": "Me contacter",
       "cta_download_card": "Enregistrer ma carte de visite (vCard)",
       "department_prev": "Département précédent",
@@ -88,29 +88,44 @@
       "description": "Découvrez mon laboratoire et comment j'ai pu créer ces fabuleux projets"
     },
     "problem_section": {
-      "tag": "",
+      "tag": "bénéfices clients",
       "title": "Un problème, une solution",
-      "description": "Vous voulez enfin mettre en place les bonnes actions pour vous rendre visible et vendre vos services ou produits ?",
+      "description": "Pourquoi votre site actuel vous fait peut-être perdre des clients ?",
       "problem": {
         "1": {
-          "title": "Avoir un site qui vous permet de gagner en visibilité, crédibilité et notoriété."
+          "title": "Vous êtes invisible sur Google et les nouveaux moteurs IA ?",
+          "description": "Je structure votre site pour qu'il ressorte en tête des recherches locales et soit cité comme référence par les assistants d'Intelligence Artificielle."
         },
         "2": {
-          "title": "Comprendre votre site que vous serez enfin en mesure de prendre en main et de faire évoluer en même temps que votre business."
+          "title": "Votre site est lent ou difficile à lire sur téléphone ?",
+          "description": "Plus de la moitié des visiteurs quittent un site qui met plus de 3 secondes à charger. Je conçois des pages ultra-légères qui retiennent l'attention et donc vos clients."
         },
         "3": {
-          "title": "Maîtriser un outil qui centralise vos activités et vous permet de trouver des clients 24h sur 24, 7 jours sur 7."
+          "title": "Certains clients n'arrivent pas à naviguer ou commander ?",
+          "description": "En tant que spécialiste de l'accessibilité numérique, je rends votre site fluide et lisible pour 100 % de vos utilisateurs (et conforme aux obligations légales du RGAA & RGPD)."
         },
         "4": {
-          "title": "Utiliser un site rapide et respectueux des bonnes pratiques en matière d'accessibilité (RGAA, WCAG), de sécurité et de gestion des données utilisateurs (RGPD)."
+          "title": "Vous avez peur de tout casser dès que vous modifiez une virgule ?",
+          "description": "Je vous livre un outil clé en main, avec une interface simple et une formation pour que vous restiez maître de votre site en toute autonomie."
         }
       },
       "commitment": "Mon engagement ? Développer des interfaces tellement fluides et inclusives que vos clients naviguent et achètent chez vous sans avoir à réfléchir."
     },
     "services_section": {
-      "tag": "Services",
-      "title": "Mes prestations",
-      "description": "Choisissez l'offre adaptée à votre besoin. Je vous accompagne ensuite pour aller plus loin.",
+      "tag": "Mes prestations web",
+      "title": "Des solutions adaptées à votre budget et à vos objectifs",
+      "description": "Que vous ayez besoin de démarrer vite avec une solution clé en main ou de bâtir une plateforme sur-mesure évolutive, je choisis l'outil le plus pertinent pour votre activité sans vous enfermer dans des abonnnements inutiles.",
+      "learn_more": "En savoir plus",
+      "learn_more_about": "En savoir plus sur {service}",
+      "want_more": {
+        "question": "Vous souhaitez créer votre site par vous-même mais ne savez pas par où commencer ?",
+        "answer": "N'hésitez pas à me contacter, je serais ravi d'en discuter avec vous !"
+      }
+    },
+    "services_secondary_section": {
+      "tag": "Services complémentaires",
+      "title": "Besoin d'un coup de main au quotidien avec le numérique ?",
+      "description": "En parallèle de la création web, j'accompagne les professionnels et les particuliers d'Ardèche, de Drôme et de Haute-Loire à reprendre le contrôle de leurs outils.",
       "learn_more": "En savoir plus",
       "learn_more_about": "En savoir plus sur {service}",
       "want_more": {
@@ -147,28 +162,28 @@
     },
     "differenciation_section": {
       "tag": "Différenciation",
-      "title": "Pourquoi travailler avec moi ?",
-      "description": "Allier la puissance de l'IA éthique à la rigueur des normes d'accessibilité (RGAA/WCAG) pour vous offrir un site d'avenir, respectueux de vos utilisateurs.",
+      "title": "Pourquoi travailler avec CodeKorico ?",
+      "description": "L'exigence d'un spécialiste, la proximité d'un artisan local",
       "process": {
         "1": {
-          "title": "Approche centrée utilisateur",
-          "description": "Du design, oui, mais toujours avec l'utilisateur en tête"
+          "title": "Double expertise rare (Performance + Accessibilite)",
+          "description": "Peu de développeurs maîtrisent réellement les normes d'accessibilité (RGAA/WCAG). C'est l'assurance d'un site plus propre, plus vertueux, éco-conçu, mieux référencé et ouvert à tous les publics."
         },
         "2": {
-          "title": "Accessibilité : votre site est accessible à tous",
-          "description": "À quoi bon réaliser un site si personne ne peut l'utiliser ?"
+          "title": "Zéro jargon, 100 % pédagogie",
+          "description": "Je vous explique chaque étape avec des mots simples. Vous savez ce que vous achetez et comment l'utiliser."
         },
         "3": {
-          "title": "Performance : site rapide et correctement référencé",
-          "description": "Si rapide que même Usain Bolt est à la traîne !"
+          "title": "Un partenaire engagé en Ardèche",
+          "description": "basé à Lachapelle-sous-Aubenas et membre de la coopérative Pollen SCOP (et partenaire Emerveillés par l'Ardèche via la coopérative), je privilégie les échanges humains et les circuits courts."
         },
         "4": {
-          "title": "Explications simples, sans jargon",
-          "description": "Toujours avec pédagogie, je vous explique avec un vocabulaire adapté car je le sais, vous n'êtes pas ingénieur(e) en informatique."
+          "title": "Indépendance et transparence",
+          "description": "Votre site vous appartient intégralement. Pas de frais cachés ni de dépendance technique."
         },
         "5": {
-          "title": "Tout est réalisé et hébergé localement",
-          "description": "La souveraineté numérique a son importance elle aussi."
+          "title": "Souveraineté numérique",
+          "description": "Le site et réalisé et hébergé localement, en France ou en Europe."
         }
       }
     },
@@ -491,7 +506,7 @@
     "formations": "Formation au numérique",
     "warning": {
       "title": "Important",
-      "description": "Les tarifs indiqués sur cette page sont d'ordre indicatif et ne représentent en aucun cas la réalité. Un devis sur la création, l'optimisation ou la maintenance d'un site internet s'étudie au cas par cas en fonction de vos besoins et demandes. Il vous est possible de supprimer certaines fonctionnalités pour alléger le tarif ou au contraire, ajouter de nouvelles fonctions pour étoffer votre projet. De plus, les coûts de déplacements si nécessaires ne sont pas compris dans les tarifs indiqués. Il en va de même pour l'hébergement et le nom de domaine qui dépendent du choix de l'hébergeur ainsi que de l'offre d'hébergement, et de l'extension du nom de domaine choisi (.fr, .com, .net, .org, etc.). Je me ferais un plaisir de vous aider à choisir le meilleur hébergement pour votre site internet afin qu'il vous coûte le moins cher possible et soit le plus rapide possible."
+      "description": "Les tarifs indiqués 'à partir de' sont calculés au plus juste pour s'adapter aux réalités des indépendants et petites structures. Ils servent de base claire et transparente à votre budget : Chaque projet étant unique, nous ajustons ensemble le devis final selon vos besoins réels (ajout ou retrait de fonctionnalités). L'hébergement et le nom de domaine restent à votre charge directe (comptez environ 50 € à 100 €/an), je vous conseille gratuitement pour choisir l'offre la plus fiable et économique."
     },
     "price_starting_at": "A partir de",
     "on_estimate": "Sur devis",
@@ -500,8 +515,8 @@
       "refonte": "Demander une refonte du site",
       "optimisation": "Demander une optimisation du site",
       "maintenance": "Demander une intervention sur mon site",
-      "maintenance-informatique": "Demander une intervention",
-      "formation": "Discuter des formations",
+      "maintenance-informatique": "Demander une intervention informatique",
+      "formations": "Discuter des formations",
       "audit": "Faire analyser mon site"
     },
     "travel_expenses": {
@@ -510,6 +525,14 @@
     }
   },
   "contact": {
+    "title": "Espace de Qualification et Contact - CodeKorico",
+    "description": "Formulaire interactif à étapes pour qualifiers les besoins de création de site web, refonte, optimisation et maintenance ainsi que de formations au numérique et à l'IA éthique pour les professionnels, entreprises et particuliers.",
+    "feed_title": "Page de contact",
+    "feed_summary": "N'hésitez pas à me contacter",
+    "start_project": "Démarrons votre projet",
+    "modal_step": "Etape {step} sur {total}",
+    "back": "Retour",
+    "next": "Suivant",
     "modal-message": {
       "title": "Envoyer un message",
       "description": "Envoyer un message à l'équipe de CodeKorico",

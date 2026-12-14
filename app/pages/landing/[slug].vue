@@ -48,20 +48,20 @@ const breadcrumbItems: BreadcrumbItem[] = [
 
 if (landing.value) {
     useSeoMeta({
-        title: `${landing.value.title} | CodeKorico`,
-        ogTitle: `${landing.value.title} | CodeKorico`,
-        description: landing.value.description,
-        ogDescription: landing.value.description,
+        title: `${landing.value.feed_title} | CodeKorico`,
+        ogTitle: `${landing.value.feed_title} | CodeKorico`,
+        description: landing.value.feed_summary,
+        ogDescription: landing.value.feed_summary,
         ogUrl: () => `https://codekorico.com${route.path}`,
-        ogImage: () => `https://codekorico.com/images/${route.path}/mobile.png`,
+        ogType: "article",
+        ogImage: () => `https://codekorico.com/images/${route.path}/desktop.png`,
         ogImageAlt: landing.value.image?.alt,
         ogImageType: 'image/png',
-        ogImageWidth: 1080,
-        ogImageHeight: 1920,
-        ogType: 'article',
-        articleAuthor: ['CodeKorico'],
-        articlePublishedTime: articlePublishedTime.value ?? created_atDate.value ?? "",
-        articleModifiedTime: articleModifiedTime.value ?? updated_atDate.value ?? "",
+        ogImageWidth: 1900,
+        ogImageHeight: 778,
+        articleAuthor: ['CodeKorico', 'Aureldev'],
+        articlePublishedTime: () => articlePublishedTime.value ?? created_atDate.value ?? undefined,
+        articleModifiedTime: () => articleModifiedTime.value ?? updated_atDate.value ?? undefined,
     });
 }
 </script>

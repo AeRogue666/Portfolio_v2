@@ -3,8 +3,8 @@ title: A propos
 created_at: 2026-04-13
 updated_at: 2026-05-20
 description: Qu'est-ce que CodeKorico ?
-feed_summary: Une page à propos de CodeKorico et de moi
-feed_title: A propos
+feed_summary: Découvrez le parcours d'Aurélien gasnier (CodeKorico, Aureldev), développeur web spécialisé en accessibilité (RGAA/WCAG) et membre de Pollen SCOP en Ardèche.
+feed_title: A propos d'Aurélien Gasnier, Artisan Web
 image:
   alt: ""
   sources:

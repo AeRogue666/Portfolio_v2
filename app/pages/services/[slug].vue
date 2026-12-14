@@ -13,9 +13,8 @@ const asyncKey = computed(() => `services-${slug.value}-${locale.value}`);
 
 const { data: service, error } = await useAsyncData(
     () => asyncKey.value,
-    () => useLocalizedCollection("services")
+    () => useLocalizedCollection("services", locale.value)
         .where("slug", "=", slug.value)
-        .where("locale", "=", locale.value)
         .first(),
     /* $fetch(`/api/services/${route.params.slug}`, {
         query: { locale: locale.value }
@@ -100,7 +99,7 @@ const src = computed(() => service.value?.image?.sources?.detail?.mobile || serv
 
 const serviceType = computed(() => {
     if (slug.value === "maintenance-informatique") {
-       return slug.value
+        return slug.value
     }
     return slug.value.split('-')[0]
 });
@@ -115,48 +114,62 @@ watchEffect(() => {
 
 if (service.value) {
     useSeoMeta({
-        title: `${service.value.title} | CodeKorico`,
-        ogTitle: `${service.value.title} | CodeKorico`,
-        description: service.value.shortDescription,
-        ogDescription: service.value.shortDescription,
+        title: `${service.value.feed_title} | CodeKorico`,
+        ogTitle: `${service.value.feed_title} | CodeKorico`,
+        description: service.value.feed_summary,
+        ogDescription: service.value.feed_summary,
         ogUrl: () => `https://codekorico.com${route.path}`,
-        ogImage: () => `https://codekorico.com/images/${route.path}/mobile.png`,
+        ogType: "website",
+        ogImage: () => "https://codekorico.com",
         ogImageAlt: t('seo.page.description', { pagetitle: service.value?.title }),
         ogImageType: 'image/png',
-        ogImageWidth: 1080,
-        ogImageHeight: 1920,
-        ogType: 'article',
-        articleAuthor: ['CodeKorico'],
-        articlePublishedTime: articlePublishedTime.value ?? created_atDate.value ?? '',
-        articleModifiedTime: articleModifiedTime.value ?? updated_atDate.value ?? '',
+        ogImageWidth: 1900,
+        ogImageHeight: 778,
+        articlePublishedTime: () => articlePublishedTime.value ?? created_atDate.value ?? undefined,
+        articleModifiedTime: () => articleModifiedTime.value ?? updated_atDate.value ?? undefined,
     });
 
     useSchemaOrg([
-        defineOrganization({
-            name: 'CodeKorico',
-            url: 'https://codekorico.com',
-            logo: '',
-            sameAs: [
-                'https://github.com'
-            ]
-        }),
-        defineService({
-            name: service.value.title,
-            description: service.value.shortDescription,
+        {
+            "@type": "Service",
+            "@id": () => `https://codekorico.com${route.path}#service`,
+            name: () => service.value?.title,
+            description: () => service.value?.shortDescription,
+            url: () => `https://codekorico.com${route.path}`,
             provider: {
-                type: 'Organization',
-                name: 'CodeKorico',
-                url: 'https://codekorico.com'
+                "@id": "https://codekorico.com"
             },
-            inLanguage: locale.value === 'fr' ? 'fr-FR' : 'en-US',
-            offers: service.value.packages?.map((pkg: any) => ({
-                type: 'Offer',
+            areaServed: [
+                {
+                    "@type": "AdministrativeArea",
+                    name: "Auvergne-Rhône-Alpes"
+                },
+                {
+                    "@type": "AdministrativeArea",
+                    name: "Ardèche"
+                },
+                {
+                    "@type": "AdministrativeArea",
+                    name: "Drôme"
+                },
+                {
+                    "@type": "AdministrativeArea",
+                    name: "Haute-Loire"
+                },
+            ],
+            inLanguage: () => (locale.value === "fr" ? "fr-FR" : "en-US"),
+            offers: () =>
+            service.value?.packages?.map((pkg: any) => ({
+                "@type": "Offer",
+                name: pkg.title,
+                priceCurrency: "EUR",
+                availability: "https://schema.org",
                 itemOffered: {
-                    type: 'Service',
+                    "@type": "Service",
                     name: pkg.title
                 }
-            }))
-        })
+            })) || []
+        }
     ]);
 }
 </script>
@@ -229,7 +242,8 @@ if (service.value) {
                     <ul>
                         <li v-for="travel in travelExpenses" :key="travel" class="ml-6 list-disc">
                             <p class="fs-small text-(--text-2) wrap-break-word">
-                                <strong>{{ travel.title }}</strong> ({{ travel.area }}) : <strong>{{ travel.price }}</strong>
+                                <strong>{{ travel.title }}</strong> ({{ travel.area }}) : <strong>{{ travel.price
+                                    }}</strong>
                             </p>
                         </li>
                     </ul>

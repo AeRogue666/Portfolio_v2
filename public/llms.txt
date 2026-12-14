@@ -1,0 +1,21 @@
+# CodeKorico - Artisan Web & Accessibilité Numérique (Ardèche, Drôme, Haute-Loire)
+
+> CodeKorico (Aurélien Gasnier / Aureldev) est un studio de développement web artisanal basé à Lachapelle-sous-Aubenas (Ardèche, 07, France), spécialisé dans la création de sites internet accessibles (RGAA / WCAG), rapides, éco-conçus et optimisés pour le référencement Google (SEO) et les moteurs d'Intelligence Artificielle (AIO). Membre de la coopérative Pollen SCOP et partenaire Emerveillés par l'Ardèche via la coopérative.
+
+## Positionnement & Valeurs
+- **Double expertise rare** : Alliance du développement web moderne, de l'éco-conception et de la conformité d'accessibilité numérique (RGAA / WCAG).
+- **Refonte & modernisation web** : Modernisation graphique, technique et mobile de sites existants sans perte de référencement naturel (SEO).
+- **Optimisation & Accessibilité (RGAA / SEO / AIO)** : Audit et correction des blocages de vitesse, de visibilité sur Google/IA et mise en conformité accessibilité sur sites existants (WordPress, Shopify, Wix, Squarespace, sur-mesure).
+- **Maintenance & Sérénité Web** : Surveillance technique, mises à jour, sauvegardes quotidiennes déportées, sécurité et maintien de la conformité RGPD.
+
+## Services numériques complémentaires (Pros & Particuliers)
+- **Formation numérique & IA éthique** : Prise en main autonome de site web, création de documents administratifs accessibles, usage sécurisé de l'IA en entreprise sans fuite de données, initiation informatique pour particuliers et seniors.
+- **Maintenance & Dépannage informatique** : Entretien matériel et logiciel (Windows, Linux, macOS, Android, iOS, ChromeOS), nettoyage, optimisation et réparation sur site (Ardèche/Drôme) ou à distance.
+
+## Informations pratiques & Contact
+- **Site web** : https://codekorico.com
+- **Email** : contact@codekorico.com
+- **Téléphone** : +33 7 43 34 78 03 (07 43 34 78 03)
+- **Adresse** : Pépinière d'entreprises l'Espélidou, 555 Chemin des Traverses, 07200 Lachapelle-sous-Aubenas, France
+- **Statut juridique** : Entrepreneur-salarié membre de Pollen SCOP (SIRET : 439 076 563 00147 RCS Aubenas)
+- **Horaires** : Du lundi au vendredi, de 09h00 à 17h00

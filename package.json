@@ -23,7 +23,7 @@
     "better-sqlite3": "^12.11.1",
     "dayjs": "^1.11.23",
     "focus-trap": "^8.2.6",
-    "nuxt": "^4.7.1",
+    "nuxt": "^4.6.4",
     "resend": "^6.41.0",
     "tailwindcss": "^4.3.5",
     "zod": "4.6.7"

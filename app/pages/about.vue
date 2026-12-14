@@ -13,7 +13,6 @@ const colorModeRendering = ref('border-white');
 
 const grayscale = computed(() => accessibilityStore.grayscale);
 
-const contentPath = computed(() => `/about/${locale.value}`)
 const asyncKey = computed(() => `about-${locale.value}`);
 
 const { data: about, error } = await useAsyncData(
@@ -63,20 +62,48 @@ const created_atDate = computed(() => formatDate(about.value?.created_at)), // d
 
 if (about.value) {
     useSeoMeta({
-        title: about.value?.title, // t('seo.page.title', { pagetitle: t('breadcrumb.about') }),
-        ogTitle: about.value?.title, // t('seo.page.title', { pagetitle: t('breadcrumb.about') }),
-        description: about.value?.description, // t('seo.page.description', { pagetitle: t('breadcrumb.about') }),
-        ogDescription: about.value?.description, // t('seo.page.description', { pagetitle: t('breadcrumb.about') }),
-        ogImage: `https://codekorico.com${route.path}`,
-        ogImageAlt: t('seo.page.description', { pagetitle: about.value?.title }),
-        ogImageType: 'image/png',
-        ogImageWidth: 1920,
-        ogImageHeight: 1080,
+        title: about.value?.feed_title, // t('seo.page.title', { pagetitle: t('breadcrumb.about') }),
+        ogTitle: about.value?.feed_title, // t('seo.page.title', { pagetitle: t('breadcrumb.about') }),
+        description: about.value?.feed_summary, // t('seo.page.description', { pagetitle: t('breadcrumb.about') }),
+        ogDescription: about.value?.feed_summary, // t('seo.page.description', { pagetitle: t('breadcrumb.about') }),
+        ogImage: "https://codekorico.com",
         ogType: 'article',
         articleAuthor: ['CodeKorico'],
-        articlePublishedTime: articlePublishedTime.value ?? created_atDate.value ?? '',
-        articleModifiedTime: articleModifiedTime.value ?? updated_atDate.value ?? '',
+        articlePublishedTime: () => articlePublishedTime.value ?? created_atDate.value ?? undefined,
+        articleModifiedTime: () => articleModifiedTime.value ?? updated_atDate.value ?? undefined,
     });
+    useSchemaOrg([
+        {
+            "@type": "AboutPage",
+            "@id": `https://codekorico.com${route.path}#webpage`,
+            url: `https://codekorico.com${route.path}`,
+            name: () => about.value?.feed_title || t("about.seo.title"),
+            inLanguage: () => (locale.value === "fr" ? "fr-FR" : "en-US"),
+            mainEntity: {
+                "@type": "Person",
+                "@id": "https://codekorico.com",
+                name: "Aurélien Gasnier",
+                alternateName: "Aureldev",
+                jobTitle: t("sidebar-left.user_description"),
+                worksFor: {
+                    "@id": "https://codekorico.com",
+                },
+                memberOf: {
+                    "@type": "Organization",
+                    name: "Pollen SCOP",
+                    url: "https://pollen.coop"
+                },
+                sameAs: [
+                    "https://pollen.coop/entrepreneur/codekorico-developpement-web-accessibilite-formation/",
+                    "https://github.com/AeRogue666",
+                    "https://dev.to/codekorico",
+                    "https://linkedin.com/in/aurelien-gasnier",
+                    "https://codekorico.medium.com",
+                    "https://www.facebook.com/people/CodeKorico/61596505328017/",
+                ],
+            }
+        }
+    ]);
 }
 </script>
 

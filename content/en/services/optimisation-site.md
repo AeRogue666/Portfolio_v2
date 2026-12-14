@@ -4,15 +4,15 @@ created_at: "2026-02-11"
 updated_at: "2026-11-08"
 shortDescription: Améliorez votre site actuel pour gagner en rapidité, en visibilité moderne et en confort de navigation.
 description: 
-  - title: Votre site internet est en ligne mais montre des faiblesses ?
-    content: S'il manque de vitesse, s'il se positionne mal sur les moteurs de recherche ou s'il savère difficile d'accès pour certains usagers, pas besoin de tout reconstruire. Identifions ses points de blocage pour exploiter proprement son infrastructure existante.
+  - title: Pour corriger les blocages sans tout reconstruire
+    content: Votre site existe déjà mais manque de vitesse, de visibilité ou n'est pas conforme aux normes d'accessibilité ? J'interviens directement sur votre site actuel (WordPress, Shopify, Wix, Squarespace, sur-mesure...) pour débloquer ses performances.
     children:
       - title: Vitesse & Ergonomie
         content: Allègement du code sous-jacent, optimisation des ressources et fluidification du parcours pour le confort de navigation.
       - title: Visibilité SEO & Réponses IA (AIO)
         content: Structuration propre des données et des contenus pour répondre aux exigences des moteurs classiques et des résumeurs d'IA.
-feed_title: Optimisation technique de site internet
-feed_summary: Améliorez la rapidité, l'accessibilité et le référencement sémantique de votre site actuel sans passer par une refonte totale.
+feed_title: Audit Accessibilité RGAA & Optimisation SEO / AIO
+feed_summary: Améliorez la vitesse, le référencement Google/IA et la conformité accessibilité (RGAA/WCAG) de votre site existant (WordPress, Shopify, sur-mesure) en AURA.
 accessible_name: l'optimisation de site web
 locale: en
 packages:
@@ -53,7 +53,6 @@ Une intervention chirurgicale ciblée sur le code existant permet souvent de ret
   Ajustement des contrastes, navigation au clavier et balisage pour ouvrir votre site à tous les usagers.
   :::
 ::
-
 
 ## Une structure technique assainie et pérenne
 

@@ -1,18 +1,18 @@
 ---
-title: Maintenance Informatique & dépannage
+title: Maintenance & Dépannage informatique
 created_at: "2026-11-21"
 updated_at: "2026-11-22"
 shortDescription: Gardez vos équipements informatiques rapides, sécurisés et fonctionnels au quotidien grâce à un entretien matériel et logiciel de proximité.
 description:
-  - title: Votre ordinateur ou appareil ralentit, chauffe ou montre des signes de faiblesse ?
-    content: Qu'il s'agisse d'un nettoyage préventif, d'une mise à jour majeure ou d'une remise en état après un incident, j'interviens sur vos équipements matériels et logiciels (Windows, Linux, ChromeOS, Android, Apple) pour prolonger leur durée de vie et sécuriser vos données.
+  - title: Un ordinateur qui ralentit ou un souci matériel ?
+    content: Qu'il s'agisse d'un nettoyage préventif, d'une mise à jour majeure ou d'une remise en état après un incident, j'interviens sur site ou à distance pour prolonger la vie de vos équipements et sécuriser vos données (Windows, Linux, macOS, Android, iOS, ChromeOS).
     children:
       - title: Pour les particuliers
         content: Intervention à domicile ou à distance pour l'entretien courant, l'élimination de virus et de menaces informatiques, le remplacement de composants et l'amélioration des performances.
       - title: Pour les professionnels
         content: Maintien en condition opérationnelle de votre parc informatique sur site, en atelier ou à distance, le remplacement de composants et l'amélioration des performances.
-feed_summary: Entretien matériel et logiciel, optimisation et désinfection de vos équipements informatiques pour particuliers et professionnels.
-feed_title: Maintenance informatique & dépannage
+feed_summary: Entretien matériel et logiciel, optimisation et désinfection de vos équipements informatiques pour particuliers et professionnels sur site et à domicile.
+feed_title: Maintenance & dépannage informatique
 accessible_name: la maintenance informatique
 locale: fr
 packages:

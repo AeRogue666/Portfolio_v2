@@ -1,18 +1,18 @@
 ---
-title: Formation numérique et maîtrise de l'Intelligence Artificielle
+title: Formation numérique et IA responsable
 created_at: "2026-02-11"
 updated_at: "2026-11-08"
 shortDescription: Gagnez en autonomie et maîtrisez vos outils digitaux du quotidien, ainsi que l'Intelligence Artificielle.
 description:
   - title: Reprenez le contrôle de vos outils numériques.
-    content: Besoin de dompter votre ordinateur, de sécuriser vos démarches ou d'intégrer une IA de façon éthique et responsable dans votre travail ? Que vous soyez un particulier ou un professionnel, je vous accompagne pas à pas et avec pédagogie pour faire du numérique un allié fiable.
+    content: Apprenez à gérer votre site en autonomie, à créer et rendre vos documents administratifs accessibles et conformes, ou à utiliser l'Intelligence Artificielle de manière sécurisée et utile dans votre travail sans lui fournir les données de vos clients.
     children:
       - title: Pour tous (particuliers & seniors)
         content: Prise en main sereine du matériel (ordinateur, tablette, téléphone), démarches administratives, visios familiales, et prévention des arnaques.
       - title: Pour les pros & entreprises
         content: Gestion autonome de votre site web, outils collaboratifs modernes, utilisation sécurisée de l'IA sans fuite de données et prévention des arnaques au travail.
-feed_title: Formation numérique et IA
-feed_summary: Gagnez en autonomie et maîtrisez vos outils digitaux du quotidien, ainsi que l'Intelligence Artificielle de façon responsable.
+feed_title: Formation numérique et IA éthique en Ardèche
+feed_summary: Formations numériques et maîtrise de l'IA sans fuite de données pour pros et particuliers en Ardèche, Drôme et Haute-Loire.
 accessible_name: la formation numérique
 locale: fr
 packages:
