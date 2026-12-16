@@ -1,7 +1,7 @@
 ---
 title: Maintenance & Dépannage informatique
 created_at: "2026-11-21"
-updated_at: "2026-11-22"
+updated_at: "2026-12-16"
 shortDescription: Gardez vos équipements informatiques rapides, sécurisés et fonctionnels au quotidien grâce à un entretien matériel et logiciel de proximité.
 description:
   - title: Un ordinateur qui ralentit ou un souci matériel ?
@@ -106,7 +106,7 @@ Nettoyage complet après une infection ou un comportement suspect, récupératio
 ::
 
 :::content-card{icon="i-fa7-solid:handshake" title="Un réseau local de confiance"}
-Si votre équipement nécessite une réparation complexe (micro-soudure, carte mère HS, récupération de données en salle blanche) ou concerne un système spécifique, je ne vous laisse pas sans solution. Je vous oriente directement vers un prestataire local de confianc,e sélectionné pour son sérieux et la qualité de son travail.
+Si votre équipement nécessite une réparation complexe (micro-soudure, carte mère HS, récupération de données en salle blanche) ou concerne un système spécifique, je ne vous laisse pas sans solution. Je vous oriente directement vers un prestataire local de confiance sélectionné pour son sérieux et la qualité de son travail.
 :::
 
 ::content-cta-modal
@@ -119,7 +119,7 @@ Si votre équipement nécessite une réparation complexe (micro-soudure, carte m
     ctaBtnLabel: "Consulter les forfaits"
     ctaBtnAriaLabel: "Voir les tarifs des forfaits de maintenance informatique"
     ctaBtnName: "button-maintenance-info-tarif"
-    ctaBtnLink: "#forfaits-particuliers-à-domicile-ou-à-distance"
+    ctaBtnLink: "#les-forfaits-de-maintenance-informatique"
     ctaBtnClass: "inline-flex items-center justify-center px-5 py-2.5 gap-2 rounded-lg bg-(--bg-2) text-(--text) border transition-all duration-200 hover:bg-(--text) hover:text-(--bg) hover:border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--focus) fs-body shadow-sm leading-relaxed whitespace-normal wrap-break-word max-w-[65%] sm:max-w-none"
     ctaBtnIcon: "fa7-solid:chart-simple"
 ---

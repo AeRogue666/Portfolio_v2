@@ -201,7 +201,7 @@ importers:
         specifier: ^8.2.6
         version: 8.2.6
       nuxt:
-        specifier: ^4.7.1
+        specifier: ^4.6.4
         version: 4.7.1(6b65649fb763fff1b18c028c3316b4d8)
       resend:
         specifier: ^6.41.0

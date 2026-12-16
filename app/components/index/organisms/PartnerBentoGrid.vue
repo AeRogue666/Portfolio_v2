@@ -32,7 +32,7 @@ const props = defineProps<{
       </div>
       <div class="flex justify-start items-center">
         <img :src="pt.image" :alt="pt.imageAlt ?? ''" width="57" height="57"
-          class="w-auto object-contain grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
+          class="w-auto object-contain grayscale-0 opacity-100 transition-all duration-300"
           :class="pt.imageClass" />
       </div>
     </div>

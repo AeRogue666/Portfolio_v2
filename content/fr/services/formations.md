@@ -1,7 +1,7 @@
 ---
 title: Formation numérique et IA responsable
 created_at: "2026-02-11"
-updated_at: "2026-11-08"
+updated_at: "2026-12-16"
 shortDescription: Gagnez en autonomie et maîtrisez vos outils digitaux du quotidien, ainsi que l'Intelligence Artificielle.
 description:
   - title: Reprenez le contrôle de vos outils numériques.
@@ -16,7 +16,7 @@ feed_summary: Formations numériques et maîtrise de l'IA sans fuite de données
 accessible_name: la formation numérique
 locale: fr
 packages:
-  - title: Forfaits de Formations Professionnelles (De 1 à 4 personnes)
+  - title: Forfaits de Formations Professionnelles (De 1 à 4 personnes - finançables par OPCO)
     children:
       - title: À l'heure
         description: +15€ H.T par personne supplémentaire
@@ -46,6 +46,8 @@ slug: formations
 tag: Formations
 highlighted: false
 ---
+
+En tant qu'entrepreneur-salarié au sein de **Pollen SCOP** _(coopérative ardéchoise engagée et labellisée **Emerveillés par l'Ardèche**)_, je propose des formations finançables pour les professionnels via **Pollen Formation** _(organisme certifié **Qualiopi** - **Eligible OPCO**)_.
 
 ## Le choix de la pédagogie et du rythme
 
@@ -90,7 +92,7 @@ service:
     ctaBtnLabel: "Consulter les tarifs"
     ctaBtnAriaLabel: "Voir la grille des tarifs de formation"
     ctaBtnName: "button-formation-tarif"
-    ctaBtnLink: "#forfaits-de-formations-professionnelles-de-1-à-4-personnes"
+    ctaBtnLink: "#les-forfaits-de-formation"
     ctaBtnClass: "inline-flex items-center justify-center px-5 py-2.5 gap-2 rounded-lg bg-(--bg-2) text-(--text) border transition-all duration-200 hover:bg-(--text) hover:text-(--bg) hover:border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--focus) fs-body shadow-sm leading-relaxed whitespace-normal wrap-break-word max-w-[65%] sm:max-w-none"
     ctaBtnIcon: "fa7-solid:chart-simple"
 ---
@@ -116,12 +118,14 @@ Pensé pour les professionnels, indépendants et structures associatives.
 
 ### Usage responsable et éthique de l'IA
 
-Destiné aux entrepeneurs, artisans et curieux de technologies actuelles.
+Destiné aux entrepreneurs, artisans et curieux de technologies actuelles.
 
 - Comprendre le fonctionnement réel de modèles comme ChatGPT, Claude, Gemini ou Mistral.
 - Rédiger des requêtes efficaces pour automatiser vos tâches répétitives et gagner du temps.
-- Bonnes pratiques : utiliser l'IA de manière éthique, sans exposer vos données confidentielles.
+- Bonnes pratiques : Apprenez à utiliser l'Intelligence Artificielle (IA) pour gagner du temps sur votre communication et votre site web, sans fuite de données et avec une méthode pro.
 
 ### Accompagnement sur-mesure
 
-Une session construite exclusivement autoru de vos besoins spécifiques, sur vos propres outils techniques.
+Une session construite exclusivement autour de vos besoins spécifiques, sur vos propres outils techniques.
+
+## Les forfaits de formation

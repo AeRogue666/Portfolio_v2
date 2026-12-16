@@ -1,6 +1,7 @@
 ---
 title: Création de site internet
 created_at: "2026-02-11"
+updated_at: "2026-12-16"
 shortDescription: Un site professionnel, ergonomique et optimisé pour le SEO/AIO, conçu pour lancer votre activité sans barrière technique.
 description: 
   - title: Pour lancer votre activité avec des bases solides.
@@ -120,7 +121,7 @@ service:
 
 ::content-grid{columns=3 class="my-6 gap-4"}
   :::content-card{icon="i-fa7-solid:bolt" title="Vitesse de chargement"}
-  Un code éco-conçu débarassé du superflu, pour un affichage instantané même avec une mauvaise connexion.
+  Un code éco-conçu débarrassé du superflu, pour un affichage instantané même avec une mauvaise connexion.
   :::
   :::content-card{icon="i-fa7-solid:magnifying-glass" title="Prêt pour le référencement de demain."}
   Le référencement naturel commence par un code propre. Une indexation optimisée pour les moteurs de recherche et les nouvelles intelligences artificielles de recherche (SEO/AIO).

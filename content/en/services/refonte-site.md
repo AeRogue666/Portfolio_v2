@@ -1,45 +1,48 @@
 ---
 title: Refonte & modernisation web
 created_at: "2026-02-11"
-updated_at: "2026-09-15"
+updated_at: "2026-12-16"
 shortDescription: Reconstruisons votre site actuel sur des base saines, fluides, éco-conçues et lisibles par tous.
 description: 
   - title: Pour redonner un coup de jeune à un site vieillissant
-    content: Votre site date d'il y a quelques années ? Je modernise son design, sa vitesse sur mobile et sa compatibilité avec les nouveaux moteurs de recherche, sans perdre votre référencement acquis.
+    content: "Votre site date d'il y a quelques années ? Je modernise son design, sa vitesse sur mobile et sa compatibilité avec les nouveaux moteurs de recherche, sans perdre votre référencement acquis."
     children:
       - title: Modernisation technique & AIO
         content: Passage aux architectures modernes pour répondre aux exigences de rapidité de chargement et de lisibilité par les IA de recherche.
       - title: Ergonomie & Accessibilité (RGAA)
         content: Transition fluide vers une interface plus lisible, inclusive et intuitive pour l'ensemble des internautes.
-feed_summary: Modernisez votre site vieillissant en Ardèche, Drôme ou Haute-Loire : design mobile, vitesse de chargement, accessibilité RGAA et préservation de votre SEO / AIO.
-feed_title: Refonte & modernisation de sites internet en Ardèche & Drôme
+feed_summary: "Modernisez votre site vieillissant en Ardèche, Drôme ou Haute-Loire : design mobile, vitesse de chargement, accessibilité RGAA et préservation de votre SEO / AIO."
+feed_title: "Refonte & modernisation de sites internet en Ardèche & Drôme"
 accessible_name: la refonte et modernisation web
 locale: en
 packages:
   - title: Forfaits de refonte
     children:
-      - title: Remise en forme technique
-        description: Optimisation de code, ergonomie de base & Accessibilité.
-        price: 400€
-        features:
-          - Nettoyage et optimisation globale du code existant
-          - Correction des bugs d'affichage gênants et ajustement ergonomique
-          - Amélioration des contrastes et de la lisibilité des textes
-          - Mise en conformité d'accessibilité de premier niveau
-      - title: Refonte complète
-        description: Nouvelle structure technique, parée pour l'AIO & Design épuré
+      - title: Refonte simple
+        description: Nouvelle structure technique, parée pour la recherche par Intelligence Artificielle & Design épuré
         price: 1200€
         features:
+          - Jusqu'à 5 pages (Accueil, Services, A propos, Contact, Mentions légales)
+          - Optimisation du code obsolète ou lourd, refonte sémantique légère pour optimiser la remontée de votre site dans les résultats Google sans perdre votre référencement.
+          - Le contenu (textes et images/photos) est à fournir par le client (issus de son site original).
+          - Deux séries de retours/modifications incluses (allers-retours design).
+          - Mise en conformité d'accessibilité de premier niveau
+      - title: Refonte complète
+        description: Nouvelle structure technique, parée pour la recherche par Intelligence Artificielle & Design épuré
+        price: 1900€
+        features:
           - Passage complet sur une architecture web moderne, légère et durable
-          - Optimisation du code obsolète ou lourd, refonte sémantique profonde pour le SEO et les moteurs IA
+          - Optimisation du code obsolète ou lourd, refonte sémantique profonde pour optimiser la remontée de votre site dans les résultats Google et la recherche augmentée par Intelligence Artificielle sans perdre votre référencement.
           - Nouvelle interface sur-mesure, pensée pour l'accessibilité
           - Respect rigoureux des critères d'accessibilité de second niveau
       - title: Modernisation E-commerce
         price: Sur devis
         features:
           - Analyse et assainissement de vos bases de données produits
-          - Plan de redirection précis pour ne perdre aucun acquis Google (SEO)
+          - Plan de redirection précis pour ne pas perdre votre référencement (SEO)
           - Migration sécurisée du catalogue et des comptes clients
+          - Nouvelle interface sur-mesure, pensée pour l'accessibilité
+          - Respect rigoureux des critères d'accessibilité de second niveau
 previewUrl: /services/refonte-site
 slug: refonte-site
 tag: Website
@@ -112,7 +115,7 @@ L'interface est retravaillée pour respecter les critères du RGAA. Elle devient
 
 ### Sécurité & Référencement sauvegardés
 
-Les adresses de vos pages changent ? Un plan de redirection strict est mis en place pour que vos anciens liens sur Google renvoient proprement vers le nouveau site, tout en sécurisant les formulaires.
+Les adresses de vos pages changent ? Un plan de redirection strict est mis en place pour que vos anciens liens sur Google renvoient proprement vers le nouveau site, tout en sécurisant les formulaires, évitant de perdre votre référencement durement acquis.
 
 ---
 

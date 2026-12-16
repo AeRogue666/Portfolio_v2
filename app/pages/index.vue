@@ -42,9 +42,6 @@ const { data: clientsData, error: clientsError } = await useAsyncData(
     () => useLocalizedCollection("clients", locale.value)
         .where("kind", "=", "client")
         .all(),
-    /* $fetch<FeedResponse>('/api/posts', {
-        query: { locale: locale.value }
-    }), */
     { watch: [locale] }
 );
 if (clientsError.value) {
@@ -78,12 +75,8 @@ const servicesAsyncKey = computed(() => `index-services-${locale.value}`);
 const { data: servicesData, error: servicesError } = await useAsyncData(
     () => servicesAsyncKey.value,
     () => useLocalizedCollection("services")
-    .select("slug", "created_at", "updated_at", "previewUrl", "title", "description", "shortDescription", "feed_title", "feed_summary", "tag", "accessible_name")
-    .all(),
-    // .where("locale", "=", locale.value)
-    /* $fetch('/api/services', {
-        query: { locale: locale.value }
-    }), */
+        .select("slug", "created_at", "updated_at", "previewUrl", "title", "description", "shortDescription", "feed_title", "feed_summary", "tag", "accessible_name")
+        .all(),
     { watch: [locale] }
 );
 if (servicesError.value) {
@@ -163,14 +156,14 @@ const differenciationElements = reactive<Element[]>([
     {
         title: t('index.differenciation_section.process.1.title'),
         description: t('index.differenciation_section.process.1.description'),
-        icon: 'fa7-solid:user-check',
+        icon: 'fa7-brands:accessible-icon',
         class: 'bg-yellow-500',
         iconClass: 'size-24 bg-white',
     },
     {
         title: t('index.differenciation_section.process.2.title'),
         description: t('index.differenciation_section.process.2.description'),
-        icon: 'fa7-brands:accessible-icon',
+        icon: 'fa7-solid:user-check',
         class: 'bg-purple-500',
         iconClass: 'size-24 bg-white',
     },
@@ -276,41 +269,41 @@ useSeoMeta({
 
 useSchemaOrg([
     {
-      "@type": "FAQPage",
-      mainEntity: [
-        {
-            "@type": "Question",
-            name: t('index.problem_section.problem.1.title'),
-            acceptedAnswer: {
-                "@type": "Answer",
-                text: t('index.problem_section.problem.1.description'),
-            }
-        },
-        {
-            "@type": "Question",
-            name: t('index.problem_section.problem.2.title'),
-            acceptedAnswer: {
-                "@type": "Answer",
-                text: t('index.problem_section.problem.2.description'),
-            }
-        },
-        {
-            "@type": "Question",
-            name: t('index.problem_section.problem.3.title'),
-            acceptedAnswer: {
-                "@type": "Answer",
-                text: t('index.problem_section.problem.3.description'),
-            }
-        },
-        {
-            "@type": "Question",
-            name: t('index.problem_section.problem.4.title'),
-            acceptedAnswer: {
-                "@type": "Answer",
-                text: t('index.problem_section.problem.4.description'),
-            }
-        },
-      ]
+        "@type": "FAQPage",
+        mainEntity: [
+            {
+                "@type": "Question",
+                name: t('index.problem_section.problem.1.title'),
+                acceptedAnswer: {
+                    "@type": "Answer",
+                    text: t('index.problem_section.problem.1.description'),
+                }
+            },
+            {
+                "@type": "Question",
+                name: t('index.problem_section.problem.2.title'),
+                acceptedAnswer: {
+                    "@type": "Answer",
+                    text: t('index.problem_section.problem.2.description'),
+                }
+            },
+            {
+                "@type": "Question",
+                name: t('index.problem_section.problem.3.title'),
+                acceptedAnswer: {
+                    "@type": "Answer",
+                    text: t('index.problem_section.problem.3.description'),
+                }
+            },
+            {
+                "@type": "Question",
+                name: t('index.problem_section.problem.4.title'),
+                acceptedAnswer: {
+                    "@type": "Answer",
+                    text: t('index.problem_section.problem.4.description'),
+                }
+            },
+        ]
     }
 ])
 </script>
@@ -409,13 +402,8 @@ useSchemaOrg([
 
             <ServicesContainer :services="servicesContainerItems" :service-page="false" />
 
-            <p class="flex flex-col font-normal lg:text-center w-full text-(--text-2) my-6 sm:px-16 xl:px-48 fs-lead">
-                <span>{{ t('index.services_section.want_more.question') }}</span>
-                <span>{{ t('index.services_section.want_more.answer') }}</span>
-            </p>
-            <ContactLinkBase :cta-label="t('index.landing_section.cta_contact_me')" :cta-icon="'fa7-solid:message'"
-                :cta-class="'inline-flex items-center justify-center px-5 py-2.5 gap-2 rounded-lg bg-(--bg-2) text-(--text) border transition-all duration-200 hover:bg-(--text) hover:text-(--bg) hover:border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--focus) fs-body shadow-sm whitespace-normal break-words'"
-                :project-type="'message'" />
+            <LazyDoodlesLevitatingDoodle class="w-full md:w-1/2 lg:w-1/3 xl:w-1/4 2xl:w-1/5" :bg-color="'var(--bg-3)'"
+                :fill-color="'var(--accent)'" :stroke-color="'var(--text)'" />
         </IndexSection>
 
         <!-- Secondary Plan section (Prestations secondaires) -->
@@ -441,10 +429,20 @@ useSchemaOrg([
 
             <ServicesContainer :services="secondaryServicesContainerItems" :service-page="false" />
 
-            <p class="flex flex-col font-normal lg:text-center w-full text-(--text-2) my-6 sm:px-16 xl:px-48 fs-lead">
-                <span>{{ t('index.services_section.want_more.question') }}</span>
-                <span>{{ t('index.services_section.want_more.answer') }}</span>
-            </p>
+            <div class="flex flex-row justify-between">
+                <p
+                    class="flex flex-col font-normal lg:text-center w-full text-(--text-2) my-6 sm:px-16 xl:px-48 fs-lead">
+                    <span>
+                        {{ t('index.services_secondary_section.want_more.question') }}
+                    </span>
+                    <span>
+                        {{ t('index.services_secondary_section.want_more.answer') }}
+                    </span>
+                </p>
+
+                <LazyDoodlesLovingDoodle class="w-full md:w-1/2 lg:w-1/3 xl:w-1/4 2xl:w-1/5" :bg-color="'var(--bg-3)'"
+                :fill-color="'var(--accent)'" :stroke-color="'var(--text)'" />
+            </div>
             <ContactLinkBase :cta-label="t('index.landing_section.cta_contact_me')" :cta-icon="'fa7-solid:message'"
                 :cta-class="'inline-flex items-center justify-center px-5 py-2.5 gap-2 rounded-lg bg-(--bg-2) text-(--text) border transition-all duration-200 hover:bg-(--text) hover:text-(--bg) hover:border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--focus) fs-body shadow-sm whitespace-normal break-words'"
                 :project-type="'message'" />
@@ -523,7 +521,8 @@ useSchemaOrg([
         </IndexSection>
 
         <!-- Clients section -->
-        <IndexSection v-if="clientsCarouselItems.length !== 0" id="client-section" :class="bgColors?.[4]" :fill="fillColors?.[5]">
+        <IndexSection v-if="clientsCarouselItems.length !== 0" id="client-section" :class="bgColors?.[4]"
+            :fill="fillColors?.[5]">
             <template #tag>
                 <span class="font-semibold lg:text-center text-(--text-2) tracking-widest uppercase fs-small">
                     {{ t('index.client_section.tag') }}
@@ -574,6 +573,9 @@ useSchemaOrg([
                 </p>
             </template>
 
+            <LazyDoodlesSittingDoodle class="w-full md:w-1/3 lg:w-1/4 xl:w-1/5 2xl:w-1/7" :bg-color="'var(--bg-3)'"
+                :fill-color="'var(--accent)'" :stroke-color="'var(--text)'" />
+
             <ContactLinkBase :cta-label="t('index.landing_section.cta_project')" :cta-icon="'fa7-solid:comment-dots'"
                 :cta-class="'inline-flex items-center justify-center px-5 py-2.5 gap-2 rounded-lg bg-(--text) text-(--bg) border border-transparent transition-all duration-200 hover:bg-(--bg-3)/10 hover:text-(--text) hover:border-(--text) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--focus) fs-lead shadow-md whitespace-normal break-words'" />
 
@@ -583,10 +585,6 @@ useSchemaOrg([
                     {{ t('index.contact_section.reassurance_banner') }}
                 </p>
             </div>
-
-            <ContactLinkBase :cta-label="t('index.landing_section.cta_contact_me')" :cta-icon="'fa7-solid:message'"
-                :cta-class="'inline-flex items-center justify-center px-5 py-2.5 gap-2 rounded-lg bg-(--bg-2) text-(--text) border transition-all duration-200 hover:bg-(--text) hover:text-(--bg) hover:border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--focus) fs-body shadow-sm whitespace-normal break-words'"
-                :project-type="'message'" />
         </IndexSection>
     </UContainer>
 </template>

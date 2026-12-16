@@ -19,7 +19,7 @@ const props = defineProps<{
             :title="service.title" :description="service.description"
             :price="service.price !== t('plans.on_estimate') ? `${t('plans.price_starting_at')} ${service.price} ${service.ttc === true ? 'TTC' : 'H.T'}*` : `${service.price}*`"
             :features="service.features"
-            :badge="service.badge == 'Populaire' ? { label: 'Populaire', color: 'neutral', variant: 'solid' } : service.badge"
+            :badge="service.badge == 'Populaire' ? { label: 'Populaire', color: 'theme-bg-2', variant: 'solid' } : service.badge ? { label: service.badge, color: 'theme-text-1', variant: 'outline' } : undefined"
             class="p-8 rounded-xl border border-(--bg-2) bg-(--bg) shadow-md transition-all duration-300 hover:border-(--accent)/40 group"
             :highlight="false" :ui="{
                 root: 'flex flex-col justify-between h-full md:flex-row gap-6',

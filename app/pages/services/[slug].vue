@@ -215,7 +215,7 @@ if (service.value) {
 
             <ul>
                 <li v-for="(content, i) in service.packages" :key="i" class="flex flex-col mb-6 gap-6">
-                    <h2 class="fs-subtitle font-semibold tracking-tight leading-snug mt-2">{{ content.title }}</h2>
+                    <h3 class="fs-subtitle font-semibold tracking-tight leading-snug mt-2">{{ content.title }}</h3>
                     <PackagesContainer :services="content.children" />
                 </li>
             </ul>

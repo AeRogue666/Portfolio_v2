@@ -48,11 +48,11 @@
   "seo": {
     "home": {
       "title": "Création de sites internet accessibles en Ardèche | CodeKorico",
-      "description": "Artisan web en Ardèche, Drôme et Haute-Loire (Auvergne-Rhône-Alpes) : création et refonte de sites rapides, accessibles et visibiles sur Google et les IA (AIO)."
+      "description": "Artisan web en Ardèche, Drôme et Haute-Loire (Auvergne-Rhône-Alpes) : création et refonte de sites rapides, accessibles et visibles sur Google et les IA (AIO)."
     },
     "feed": {
       "title": "Fil d'actualité - CodeKorico",
-      "description": "Decouvrez le contenu du fil d'actualité"
+      "description": "Découvrez le contenu du fil d'actualité"
     },
     "page": {
       "title": "{pagetitle} - CodeKorico",
@@ -64,9 +64,9 @@
     "lettered_logo": "Logo lettré (lettre K) de CodeKorico",
     "landing_section": {
       "title": "Votre artisan web en Ardèche : un site rapide, visible et facile à utiliser pour attirer de vrais clients",
-      "description": "Création ou refonte de site internet : je conçois des sites accessibles à tous, pensés pour convaincre vos visiteurs et être recommandés par Google et les IA (AIO).",
+      "description": "Création ou refonte de site internet : je conçois des sites accessibles à tous, pensés pour convaincre vos visiteurs et être recommandés par Google et les intelligences artificielles (IA).",
       "title_accent": "Votre artisan web de proximité",
-      "title_rest": "pour un site qui attire de vrais clients.",
+      "title_rest": "pour un site rapide et qui attire de vrais clients.",
       "cta_project": "Discuter de votre projet",
       "cta_feed": "Découvrez le fil d'actualité",
       "cta_audit": "Demander mon audit gratuit",
@@ -80,7 +80,7 @@
       "title": "Ils m'ont fait confiance",
       "description": "",
       "be_the_first": "Soyez le premier !",
-      "button": "Lire le témoigagne de {customer_name}"
+      "button": "Lire le témoignage de {customer_name}"
     },
     "campain_section": {
       "tag": "Portfolio",
@@ -114,13 +114,9 @@
     "services_section": {
       "tag": "Mes prestations web",
       "title": "Des solutions adaptées à votre budget et à vos objectifs",
-      "description": "Que vous ayez besoin de démarrer vite avec une solution clé en main ou de bâtir une plateforme sur-mesure évolutive, je choisis l'outil le plus pertinent pour votre activité sans vous enfermer dans des abonnnements inutiles.",
+      "description": "Que vous ayez besoin de démarrer vite avec une solution clé en main ou de bâtir une plateforme sur-mesure évolutive, je choisis l'outil le plus pertinent pour votre activité sans vous enfermer dans des abonnements inutiles.",
       "learn_more": "En savoir plus",
-      "learn_more_about": "En savoir plus sur {service}",
-      "want_more": {
-        "question": "Vous souhaitez créer votre site par vous-même mais ne savez pas par où commencer ?",
-        "answer": "N'hésitez pas à me contacter, je serais ravi d'en discuter avec vous !"
-      }
+      "learn_more_about": "En savoir plus sur {service}"
     },
     "services_secondary_section": {
       "tag": "Services complémentaires",
@@ -134,7 +130,7 @@
       }
     },
     "expertise_section": {
-      "tag": "Déroulé d'un projet",
+      "tag": "Une méthode simple, étape par étape",
       "title": "Mon expertise",
       "description": "Mais dites-moi, comment ça se passe ?",
       "process": {
@@ -147,11 +143,11 @@
           "description": "Je vous propose une solution simple et claire et nous validons ensemble le projet, le budget et une deadline acceptable."
         },
         "3": {
-          "title": "Let's work!",
+          "title": "Conception & développement",
           "description": "Je crée ou améliore votre site et vous tiens au courant de son avancée."
         },
         "4": {
-          "title": "Test In Real Life",
+          "title": "Tests en conditions réelles",
           "description": "On teste en conditions réelles et on optimise ensemble."
         },
         "5": {
@@ -166,24 +162,24 @@
       "description": "L'exigence d'un spécialiste, la proximité d'un artisan local",
       "process": {
         "1": {
-          "title": "Double expertise rare (Performance + Accessibilite)",
-          "description": "Peu de développeurs maîtrisent réellement les normes d'accessibilité (RGAA/WCAG). C'est l'assurance d'un site plus propre, plus vertueux, éco-conçu, mieux référencé et ouvert à tous les publics."
+          "title": "Double expertise rare (Performance + Accessibilité)",
+          "description": "Peu de développeurs maîtrisent réellement l'accessibilité web. C'est l'assurance d'un site plus propre, éco-conçu, mieux référencé sur Google et utilisable par 100% de vos clients."
         },
         "2": {
           "title": "Zéro jargon, 100 % pédagogie",
-          "description": "Je vous explique chaque étape avec des mots simples. Vous savez ce que vous achetez et comment l'utiliser."
+          "description": "Je vous explique chaque étape avec des mots simples. Vous savez exactement ce que vous achetez et comment gérer votre outil en autonomie."
         },
         "3": {
-          "title": "Un partenaire engagé en Ardèche",
-          "description": "basé à Lachapelle-sous-Aubenas et membre de la coopérative Pollen SCOP (et partenaire Emerveillés par l'Ardèche via la coopérative), je privilégie les échanges humains et les circuits courts."
+          "title": "Indépendance et transparence",
+          "description": "Votre site vous appartient intégralement. Pas de frais cachés, pas d'abonnement obligatoire ni de dépendance technique : vous restez libre."
         },
         "4": {
-          "title": "Indépendance et transparence",
-          "description": "Votre site vous appartient intégralement. Pas de frais cachés ni de dépendance technique."
+          "title": "Un partenaire de proximité engagé",
+          "description": "Basé à Lachapelle-sous-Aubenas, je privilégie les échanges humains, le bon sens et les circuits courts pour faire avancer votre activité."
         },
         "5": {
           "title": "Souveraineté numérique",
-          "description": "Le site et réalisé et hébergé localement, en France ou en Europe."
+          "description": "Votre site est conçu en Ardèche et hébergé localement, en France ou en Europe, dans le strict respect des données de vos clients."
         }
       }
     },
@@ -194,7 +190,7 @@
       "partners": {
         "1": {
           "tag": "Territoire",
-          "title": "Un artisan du web juste à coté de chez vous.",
+          "title": "Un artisan du web juste à côté de chez vous.",
           "description": "Parce qu'on travaille mieux quand on se comprend. En étant partenaire d'Emerveillé par l'Ardèche via Pollen SCOP, CodeKorico fait le choix de la proximité, du bon sens et du travail bien fait, ici, dans nos vallées, en Ardèche, en Drôme et en Haute-Loire.",
           "image_alt": "Logo de Emerveillés par l'Ardèche",
           "header_title": "CodeKorico est Emerveillé par l'Ardèche"
@@ -212,7 +208,7 @@
       "tag": "Contact",
       "title": "Prêt à en discuter ?",
       "description": "N'attendez plus et contactez-moi dès maintenant ci-dessous !",
-      "reassurance_banner": "De la Drôme au Gard, en passant par la Haute-Loire : je vous garantis un projet durable et transparent, du premier devis jusqu'à la maintenance de votre site."
+      "reassurance_banner": "De l'Ardèche à la Haute-Loire, en passant par la Drôme et le Gard : je vous garantis un projet durable et transparent, du premier devis jusqu'à la maintenance de votre site."
     }
   },
   "search": {

@@ -10,7 +10,7 @@
     "title": "Profile",
     "description": "Discover my profile",
     "user_title": "Aureldev",
-    "user_description": "Accessibility-first Full-stack Developer",
+    "user_description": "Web Developer & Digital Accessibility Consultant",
     "user_tagline": "Helping teams design and ship accessible, scalable and maintainable web applications.",
     "user_alternative_text": "On this image is represented the CodeKorico lettered logo (letter K).",
     "contact_me": "Contact me or send feedback",
@@ -48,7 +48,7 @@
   "seo": {
     "home": {
       "title": "CodeKorico - Accessible Website creation",
-      "description": "Creation of accessible, scalable, user-centered websites with Nuxt, Vue, Wordpress, WooCommerce or Shopify, in Ardèche, Drôme, Haute-Loire, Gard and Auvergne Rhône-Alpes."
+      "description": "Web developer in Ardèche, Drôme, and Haute-Loire (Auvergne-Rhône-Alpes, France): creation and redesign of fast, accessible websites that rank well on Google and AI platforms (AIO)."
     },
     "feed": {
       "title": "Feed - CodeKorico",
@@ -60,13 +60,13 @@
     }
   },
   "index": {
-    "user_title": "Aureldev",
+    "user_title": "By Aureldev",
     "lettered_logo": "CodeKorico lettered logo (letter K).",
     "landing_section": {
-      "title": "A website that attracts customers, not just a well-designed site.",
-      "description": "Fast websites that are accessible to everyone.. and that you can really understand.",
-      "title_accent": "A website that attracts customers,",
-      "title_rest": "not just a well-designed site",
+      "title": "Your web designer in Ardèche: a fast, visible, and user-friendly website to attract real customers",
+      "description": "Website creation or redesign: I design websites that are accessible to everyone, crafted to engage your visitors and rank well with Google and artificial intelligence (AI).",
+      "title_accent": "Your local web developer",
+      "title_rest": "for a fast website that attracts real customers.",
       "cta_project": "Discuss your project",
       "cta_feed": "Discover the feed",
       "cta_audit": "Get a Free audit",
@@ -88,29 +88,40 @@
       "description": "Discover my laboratory and how I was able to create these fabulous projects."
     },
     "problem_section": {
-      "tag": "",
+      "tag": "customer benefits",
       "title": "A problem, a solution",
-      "description": "Are you ready to finally take the right steps to boost your visibility and sell your services or products?",
+      "description": "Why your current website might be causing you to lose customers?",
       "problem": {
         "1": {
-          "title": "Have a website that helps you gain visibility, credibility, and recognition."
+          "title": "Are you invisible on Google and new AI search engines?",
+          "description": "I'll optimize your website so it ranks at the top of local search results and is cited as a reference by AI assistants."
         },
         "2": {
-          "title": "Once you understand your website, you'll finally be able to take control of it and grow it alongside your business."
+          "title": "Is your website slow or hard to read on a phone?",
+          "description": "More than half of visitors leave a website that takes more than 3 seconds to load. I design ultra-lightweight pages that capture attention, and keep your customers engaged."
         },
         "3": {
-          "title": "Master a tool that centralizes your operations and helps you find customers 24/7."
+          "title": "Are some customers having trouble navigating or placing orders?",
+          "description": "As a digital accessibility specialist, I make your website easy to navigate and readable for 100% of your users (and compliant with the legal requirements of the RGAA and GDPR)."
         },
         "4": {
-          "title": "Use a fast website that adheres to best practices in accessibility (WCAG), security, and user data management (GDPR)."
+          "title": "Are you afraid you'll break everything as soon as you change a comma?",
+          "description": "I'll provide you with a ready-to-use tool, featuring a simple interface and trainign so you can take full control of your website on your own."
         }
       },
-      "commitment": "My commitment? To develop interfaces that are so seamless and inclusive that your customers can browse and shop with you without even having to think about it."
+      "commitment": "My commitment? To develop interfaces that are so seamless and inclusive that your customers can browse and shop on your site without even having to think about it."
     },
     "services_section": {
-      "tag": "Services",
-      "title": "My services",
-      "description": "Choose the plan that best suits your needs. I'll then help you take it to the next level.",
+      "tag": "My Web Services",
+      "title": "Solutions tailored to your budget and goals",
+      "description": "Whether you need to get started quickly with a turnkey solution or build a custom, scalable platform, I'll choose the tool that best fits your business withotu locking you into unnecessary subscriptions.",
+      "learn_more": "Learn more",
+      "learn_more_about": "Learn more about {service}"
+    },
+    "services_secondary_section": {
+      "tag": "Additional Services",
+      "title": "Need some help with digital tools in your day-to-day life?",
+      "description": "In addition to web design, I help professionals and individuals in Ardèche, Drôme, and Haute-Loire regain control of their digital tools.",
       "learn_more": "Learn more",
       "learn_more_about": "Learn more about {service}",
       "want_more": {
@@ -119,7 +130,7 @@
       }
     },
     "expertise_section": {
-      "tag": "Project timeline",
+      "tag": "A simple, step-by-step method",
       "title": "My expertise",
       "description": "But tell me, how is it going?",
       "process": {
@@ -132,7 +143,7 @@
           "description": "I'll propose a simple and clear solution, and together we'll finalize the project, budget, and an acceptable deadline."
         },
         "3": {
-          "title": "Let's work!",
+          "title": "Design & Development",
           "description": "I create or improve your website and keep you updated on its progress."
         },
         "4": {
@@ -147,28 +158,28 @@
     },
     "differenciation_section": {
       "tag": "Differentiation",
-      "title": "Why work with me?",
-      "description": "Here are a few good reasons.",
+      "title": "Why work with CodeKorico?",
+      "description": "The expertise of a specialist, the convenience of a local craftsman",
       "process": {
         "1": {
-          "title": "User-centered approach.",
-          "description": "Design, yes, but always with the user in mind."
+          "title": "Rare Dual Expertise (Performance + Accessibility)",
+          "description": "Few developers truly master web accessibility. This ensures a cleaner, eco-friendly website that ranks higher on Google and is usable by 100% of your customers."
         },
         "2": {
-          "title": "Accessibility: Your site is accessible to everyone",
-          "description": "What's the point of building a site if no one can use it?"
+          "title": "Zero Jargon, 100% Education",
+          "description": "I’ll explain every step in simple terms. You’ll know exactly what you’re getting and how to manage your tool on your own."
         },
         "3": {
-          "title": "Performance: a fast and properly optimized site",
-          "description": "So fast that even Usain Bolt is left in the dust!"
+          "title": "Independence and transparency",
+          "description": "Your website belongs entirely to you. No hidden fees, no mandatory subscriptions, and no technical dependencies: you remain free."
         },
         "4": {
-          "title": "Simple explanations, no jargon.",
-          "description": "Always in an educational manner, I explain things using appropriate vocabulary because I know you're not a computer engineer."
+          "title": "A Commited, Local Partner",
+          "description": "Based in Lachapelle-sous-Aubenas, I prioritize personal interaction, common sense, and direct, local relationships to help your business grow."
         },
         "5": {
-          "title": "Everything is built and hosted locally",
-          "description": "Digital sovereignty matters too."
+          "title": "Digital Sovereignty",
+          "description": "Your website is designed in Ardèche and hosted locally, in France or Europe, with strict respect for your customers' data."
         }
       }
     },
@@ -197,7 +208,7 @@
       "tag": "Contact",
       "title": "Ready to discuss it?",
       "description": "Don't wait any longer, contact me now using the form below!",
-      "reassurance_banner": "From the Drôme to the Gard, via the Haute-Loire: I guarantee a sustainable and transparent project, from the initial quote all the way through to the maintenance of your website."
+      "reassurance_banner": "From the Ardèche to the Haute-Loire, including the Drôme and the Gard: I guarantee a sustainable and transparent project, from the initial quote all the way through to the maintenance of your website."
     }
   },
   "search": {
@@ -413,7 +424,7 @@
         "professionnel": "Professionnal IT",
         "custom": "Customized service",
         "ponctuelle": "One-time service",
-        "urgent":"This is urgent"
+        "urgent": "This is urgent"
       },
       "audit": {
         "accessibilite": "Accessibility Audit / WCAG Compliance",
@@ -511,8 +522,10 @@
   },
   "contact": {
     "modal-message": {
-      "title": "Send a message",
-      "description": "Send a message to CodeKorico team",
+      "title": "Qualification and Contact Form - CodeKorico",
+      "description": "An interactive, step-by-step form to assess needs for website creation, redesign, optimization, and maintenance, as well as training in digital skills and ethical AI for professionals, businesses, and individuals.",
+      "feed_title": "Contact Page",
+      "feed_summary": "Please, feel free to contact me",
       "send-message_button_label": "Send a message",
       "selectType_label": "Select a type",
       "email_label": "Email",
