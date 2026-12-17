@@ -1095,7 +1095,7 @@ export const accessibilityReport: AccessibilityReport = {
         {
           id: "1.1",
           thematic: "images",
-          criterion: "Chaque image a-t-elle une alternative textuelle ?",
+          criterion: "Does every image have an alternative text?",
           status: "C",
           pages: ["All"],
         },
@@ -1103,7 +1103,7 @@ export const accessibilityReport: AccessibilityReport = {
           id: "1.2",
           thematic: "images",
           criterion:
-            "Chaque image de décoration est-elle correctement ignorée par les technologies d’assistance  ?",
+            "Are all decorative images properly ignored by assistive technologies?",
           status: "C",
           pages: ["All"],
         },
@@ -1111,7 +1111,7 @@ export const accessibilityReport: AccessibilityReport = {
           id: "1.3",
           thematic: "images",
           criterion:
-            "Pour chaque image porteuse d’information ayant une alternative textuelle, cette alternative est-elle pertinente ?",
+            "For each image that conveys information and has a text alternative, is that alternative relevant?",
           status: "C",
           pages: ["All"],
         },
@@ -1119,7 +1119,7 @@ export const accessibilityReport: AccessibilityReport = {
           id: "1.4",
           thematic: "images",
           criterion:
-            "Pour chaque image utilisée comme composant d’interface (bouton, lien), son alternative textuelle permet-elle d'en connaître la fonction et la destination ?",
+            "For each image used as an interface component (button, link), does its alternative text clearly describe its function and destination?",
           status: "C",
           pages: ["All"],
         },
@@ -1127,7 +1127,7 @@ export const accessibilityReport: AccessibilityReport = {
           id: "1.5",
           thematic: "images",
           criterion:
-            "Pour chaque image texte porteuse d’information, existe-t-il une image de remplacement textuelle ou une alternative pertinente ?",
+            "For every image that conveys information, is there a text-based replacement image or a relevant alternative?",
           status: "NA",
           pages: ["All"],
         },
@@ -1135,7 +1135,7 @@ export const accessibilityReport: AccessibilityReport = {
           id: "1.6",
           thematic: "images",
           criterion:
-            "Chaque image porteuse d’information complexe a-t-elle, si nécessaire, une description détaillée complète ?",
+            "Does every image that conveys complex information have, if necessary, a complete and detailed description?",
           status: "C",
           pages: ["All"],
         },
@@ -1143,29 +1143,29 @@ export const accessibilityReport: AccessibilityReport = {
           id: "1.7",
           thematic: "images",
           criterion:
-            "Pour chaque image porteuse d’information complexe pour laquelle une description détaillée est nécessaire, cette description est-elle pertinente ?",
+            "For every image that conveys complex information and requires a detailed description, is that description relevant?",
           status: "C",
           pages: ["All"],
         },
         {
           id: "2.1",
           thematic: "cadre",
-          criterion: "Chaque cadre (iframe) a-t-il un titre de cadre ?",
+          criterion: "Does every frame (iframe) have a frame title?",
           status: "NA",
           pages: [],
-          justification: "Aucun élément iframe ou cadre n'est utilisé sur le site."
+          justification: "No iframes or frames are used on the site."
         },
         {
           id: "2.2",
           thematic: "cadre",
-          criterion: "Chaque titre de cadre (iframe) est-il pertinent ?",
+          criterion: "Is every iframe title relevant?",
           status: "NA",
           pages: ["All"],
         },
         {
           id: "3.1",
           thematic: "colors",
-          criterion: "L’information ne doit pas être donnée par la couleur uniquement. Cette règle est-elle respectée ?",
+          criterion: "Information should not be conveyed solely through color. Is this rule being followed?",
           status: "C",
           pages: ["All"],
         },
@@ -1173,7 +1173,7 @@ export const accessibilityReport: AccessibilityReport = {
           id: "3.2",
           thematic: "colors",
           criterion:
-            "• Dans chaque page web, le contraste entre la couleur du texte et la couleur de son arrière-plan est-il suffisant (hors cas particuliers) ?",
+            "On every web page, is there sufficient contrast between the text color and the background color (except in special cases)?",
           status: "C",
           pages: ["All"],
         },
@@ -1181,7 +1181,7 @@ export const accessibilityReport: AccessibilityReport = {
           id: "3.3",
           thematic: "colors",
           criterion:
-            "Dans chaque page web, les couleurs utilisées dans les composants d’interface ou les éléments graphiques porteurs d’information ont-elles un contraste suffisant ?",
+            "On each web page, do the colors used in interface components or informational graphic elements provide sufficient contrast?",
           status: "NA",
           pages: ["All"],
         },
@@ -1189,88 +1189,88 @@ export const accessibilityReport: AccessibilityReport = {
           id: "4.1",
           thematic: "multimedia",
           criterion:
-            "Chaque média temporel préenregistré (audio ou vidéo) a-t-il, si nécessaire, une transcription textuelle ou une audiodescription ?",
+            "Does each pre-recorded media file (audio or video) have a text transcript or audio description, if necessary?",
           status: "NA",
           pages: [],
-          justification: "Il n'y a aucun contenu vidéo ou audio préenregistré sur le site."
+          justification: "There is no pre-recorded video or audio content on the site."
         },
         {
           id: "4.2",
           thematic: "multimedia",
           criterion:
-            "Chaque média temporel synchronisé préenregistré (vidéo avec audio) a-t-il, si nécessaire, des sous-titres synchronisés ?",
+            "Does each pre-recorded, synchronized media file (video with audio) have synchronized subtitles, if necessary?",
           status: "NA",
           pages: [],
-          justification: "Il n'y a aucun contenu vidéo ou audio préenregistré sur le site."
+          justification: "There is no pre-recorded video or audio content on the site."
         },
         {
           id: "4.3",
           thematic: "multimedia",
           criterion:
-            "Chaque média temporel synchronisé préenregistré (vidéo avec audio) a-t-il, si nécessaire, une audiodescription synchronisée ?",
+            "Does each pre-recorded, synchronized media file (video with audio) include synchronized audio description, if necessary?",
           status: "NA",
           pages: [],
-          justification: "Il n'y a aucun contenu vidéo ou audio préenregistré sur le site."
+          justification: "There is no pre-recorded video or audio content on the site."
         },
         {
           id: "4.4",
           thematic: "multimedia",
           criterion:
-            "Chaque média temporel préenregistré (audio ou vidéo) a-t-il une transcription textuelle, des sous-titres ou une audiodescription pertinents ?",
+            "Does each pre-recorded media file (audio or video) have a relevant text transcript, subtitles, or audio description?",
           status: "NA",
           pages: [],
-          justification: "Il n'y a aucun contenu vidéo ou audio préenregistré sur le site."
+          justification: "There is no pre-recorded video or audio content on the site."
         },
         {
           id: "4.5",
           thematic: "multimedia",
           criterion:
-            "Chaque média temporel en direct (audio ou vidéo) a-t-il, si nécessaire, des sous-titres synchronisés ou une alternative textuelle ?",
+            "Does each live time-based media stream (audio or video) have synchronized captions or a text alternative, if necessary?",
           status: "NA",
           pages: [],
-          justification: "Il n'y a aucun contenu vidéo ou audio préenregistré sur le site."
+          justification: "There is no pre-recorded video or audio content on the site."
         },
         {
           id: "4.6",
           thematic: "multimedia",
           criterion:
-            "Chaque média temporel préenregistré (audio ou vidéo) est-il accompagné, si nécessaire, d’une interprétation en langue des signes ?",
+            "Is each pre-recorded media file (audio or video) accompanied, if necessary, by a sign language interpretation?",
           status: "NA",
           pages: [],
-          justification: "Il n'y a aucun contenu vidéo ou audio préenregistré sur le site."
+          justification: "There is no pre-recorded video or audio content on the site."
         },
         {
           id: "4.7",
           thematic: "multimedia",
           criterion:
-            "Chaque média temporel (audio ou vidéo) est-il contrôlable par le clavier et la souris ?",
+            "Can each type of media (audio or video) be controlled using the keyboard and mouse?",
           status: "NA",
           pages: [],
-          justification: "Il n'y a aucun contenu vidéo ou audio préenregistré sur le site."
+          justification: "There is no pre-recorded video or audio content on the site."
         },
         {
           id: "4.8",
           thematic: "multimedia",
           criterion:
-            "Chaque média temporel (audio ou vidéo) est-il compatible avec les technologies d’assistance ?",
+            "Is every type of media (audio or video) compatible with assistive technologies?",
           status: "NA",
           pages: [],
-          justification: "Il n'y a aucun contenu vidéo ou audio préenregistré sur le site."
+          justification: "There is no pre-recorded video or audio content on the site."
         },
         {
           id: "4.9",
           thematic: "multimedia",
           criterion:
-            "Le contenu audio d’un média temporel ne doit pas se lancer automatiquement, ou doit être contrôlable. Cette règle est-elle respectée ?",
+            "The audio content of a time-based media file must not play automatically, or must be controllable. Is this rule being followed?",
           status: "NA",
           pages: [],
-          justification: "Il n'y a aucun contenu vidéo ou audio préenregistré sur le site."
+          justification: "There is no pre-recorded video or audio content on the site."
         },
         {
           id: "5.1",
           thematic: "elements",
           criterion:
-            "Chaque tableau de données a-t-il un titre sémantique (caption) ?",
+            "Does each data table have a descriptive title (caption)?",
           status: "C",
           pages: ["Accessibility-report"]
         },
@@ -1278,7 +1278,7 @@ export const accessibilityReport: AccessibilityReport = {
           id: "5.2",
           thematic: "elements",
           criterion:
-            "Pour chaque tableau de données ayant un titre, ce titre est-il pertinent ?",
+            "For each data table that has a title, is that title relevant?",
           status: "C",
           pages: ["Accessibility-report"]
         },
@@ -1286,61 +1286,61 @@ export const accessibilityReport: AccessibilityReport = {
           id: "5.3",
           thematic: "elements",
           criterion:
-            "Pour chaque tableau de données ayant un titre, ce titre est-il pertinent ?",
+            "For each data table that has a title, is that title relevant?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "5.4",
           thematic: "elements",
           criterion:
-            "Chaque en-tête de tableau de données est-il correctement identifié (balise <th>) ?",
+            "Is each data table header correctly identified (with the <th> tag)?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "5.5",
           thematic: "elements",
           criterion:
-            "Dans chaque tableau de données, chaque cellule est-elle correctement associée à ses en-têtes ?",
+            "In each data table, is each cell correctly matched to its headers?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "5.6",
           thematic: "elements",
           criterion:
-            "Chaque tableau de données complexe a-t-il des en-têtes correctement liés aux cellules via des id et des attributs headers ?",
+            "Does every complex data table have headers that are correctly linked to the cells via IDs and “headers” attributes?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "5.7",
           thematic: "elements",
           criterion:
-            "Chaque tableau de mise en forme est-il correctement ignoré par les technologies d’assistance (rôle presentation ou none) ?",
+            "Are all formatting tables correctly ignored by assistive technologies (with the “presentation” or “none” role)?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "5.8",
           thematic: "elements",
           criterion:
-            "Chaque tableau de mise en forme n’utilise pas d’éléments sémantiques propres aux tableaux de données. Cette règle est-elle respectée ?",
+            "Not every formatting table uses semantic elements specific to data tables. Is this rule being followed?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "6.1",
           thematic: "links",
           criterion:
-            "Chaque lien est-il explicite (son intitulé seul ou avec son contexte permet de comprendre sa destination) ?",
+            "Is each link self-explanatory (does its label alone or in context make it clear where it leads)?",
           status: "C",
           pages: ["All"]
         },
@@ -1348,266 +1348,266 @@ export const accessibilityReport: AccessibilityReport = {
           id: "6.2",
           thematic: "links",
           criterion:
-            "Chaque intitulé de lien est-il pertinent (et évite les redondances visuelles inutiles) ?",
+            "Is each link title relevant (and does it avoid unnecessary visual redundancy)?",
           status: "C",
           pages: ["All"]
         },
         {
           id: "7.1",
           thematic: "scripts",
-          criterion: "Chaque script (composant interactif) est-il, si nécessaire, compatible avec les technologies d’assistance ?",
+          criterion: "Is each script (interactive component) compatible with assistive technologies, if necessary?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "7.2",
           thematic: "scripts",
-          criterion: "Chaque script est-il contrôlable par le clavier et par la souris ?",
+          criterion: "Can each script be controlled using both the keyboard and the mouse?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "7.3",
           thematic: "scripts",
-          criterion: "Chaque script est-il structuré de manière à ce que les changements de statut ou de contenu soient signalés aux technologies d’assistance ?",
+          criterion: "Is each script structured so that changes in status or content are reported to assistive technologies?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "7.4",
           thematic: "scripts",
-          criterion: "Les raccourcis clavier d’application ou de script ne doivent pas interférer avec le système, ou doivent pouvoir être désactivés/modifiés. Cette règle est-elle respectée ?",
+          criterion: "Application or script keyboard shortcuts must not interfere with the system, or must be able to be disabled or modified. Is this rule being followed?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "7.5",
           thematic: "scripts",
-          criterion: "Les alertes ou messages de statut temporels (notifications) sont-ils correctement transmis par les technologies d'assistance (via aria-live) ?",
+          criterion: "Are time-sensitive alerts or status messages (notifications) correctly conveyed by assistive technologies (via aria-live)?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "8.1",
           thematic: "mandatory",
-          criterion: "Chaque page web a-t-elle un code source valide selon son type de DOCTYPE (sans erreur critique d'imbrication ou d'attributs dupliqués) ?",
+          criterion: "Does each web page have valid source code according to its DOCTYPE (with no critical nesting errors or duplicate attributes)?",
           status: "C",
           pages: ["All"]
         },
         {
           id: "8.2",
           thematic: "mandatory",
-          criterion: "Pour chaque page web, les balises ne sont pas utilisées uniquement pour leur rendu visuel. Cette règle est-elle respectée ?",
+          criterion: "On every web page, tags are not used solely for visual rendering. Is this rule being followed?",
           status: "C",
           pages: ["All"]
         },
         {
           id: "8.3",
           thematic: "mandatory",
-          criterion: "La langue principale de chaque page web est-elle définie (via l'attribut lang sur l'élément <html>) ?",
+          criterion: "Is the primary language of each web page specified (using the lang attribute on the <html> element)?",
           status: "C",
           pages: ["All"]
         },
         {
           id: "8.4",
           thematic: "mandatory",
-          criterion: "Les changements de langue dans le texte sont-ils indiqués par un attribut lang approprié ?",
+          criterion: "Are changes in language within the text indicated by an appropriate 'lang' attribute?",
           status: "C",
           pages: ["All"]
         },
         {
           id: "8.5",
           thematic: "mandatory",
-          criterion: "Chaque page web a-t-elle un titre de page (<title>) unique et pertinent ?",
+          criterion: "Does each web page have a unique and relevant page title (<title>)?",
           status: "C",
           pages: ["All"]
         },
         {
           id: "8.6",
           thematic: "mandatory",
-          criterion: "Pour chaque page web, les changements de direction du texte (gauche à droite ou droite à gauche) sont-ils signalés si nécessaire ?",
+          criterion: "For each web page, are changes in text direction (left-to-right or right-to-left) indicated when necessary?",
           status: "C",
           pages: ["All"]
         },
         {
           id: "8.7",
           thematic: "mandatory",
-          criterion: "Dans chaque page web, chaque élément de contenu est-il structuré de manière appropriée (paragraphes, citations, listes) ?",
+          criterion: "On each web page, is every piece of content structured appropriately (paragraphs, quotes, lists)?",
           status: "C",
           pages: ["All"]
         },
         {
           id: "8.8",
           thematic: "mandatory",
-          criterion: "Les éléments de code informatique ou de citation utilisent-ils les balises sémantiques appropriées (<code>, <kbd>, <samp>, <blockquotes>) ?",
+          criterion: "Do the code snippets or quotations use the appropriate semantic tags (<code>, <kbd>, <samp>, <blockquotes>)?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "8.9",
           thematic: "mandatory",
-          criterion: "Dans chaque page web, les balises de mise en valeur (<strong>, <em>) ne sont pas détournées de leur sens. Cette règle est-elle respectée ?",
+          criterion: "On every web page, the formatting tags (<strong>, <em>) are not used for purposes other than their intended ones. Is this rule being followed?",
           status: "C",
           pages: ["All"]
         },
         {
           id: "8.10",
           thematic: "mandatory",
-          criterion: "Les textes insérés ou supprimés sont-ils signalés par les balises appropriées (<ins>, <del>) ?",
+          criterion: "Are the inserted or deleted text segments marked with the appropriate tags (<ins>, <del>) ?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "9.1",
           thematic: "relationship",
-          criterion: "Dans chaque page web, la hiérarchie des titres (<h1> à <h6> est-elle logiuqe et respectée ?",
+          criterion: "On each web page, is the heading hierarchyè (<h1> à <h6>) logical and followed?",
           status: "C",
           pages: ["All"]
         },
         {
           id: "9.2",
           thematic: "relationship",
-          criterion: "La structure générale de chaque page web utilise-t-elle correctement les balises de grandes zones (<header>, <nav>, <main>, <footer>, <aside>) ?",
+          criterion: "Does the overall structure of each web page correctly use the tags for major sections (<header>, <nav>, <main>, <footer>, <aside>) ?",
           status: "C",
           pages: ["All"]
         },
         {
           id: "9.3",
           thematic: "relationship",
-          criterion: "Dans chaque page web, chaque liste d’éléments est-elle correctement structurée (<ul>, <ol>, <dl>) ?",
+          criterion: "On every web page, is each list of items properly structured (<ul>, <ol>, <dl>)?",
           status: "C",
           pages: ["All"]
         },
         {
           id: "9.4",
           thematic: "relationship",
-          criterion: "Dans chaque page web, les regroupements de contenus similaires (comme les groupes de liens) sont-ils correctement structurés ?",
+          criterion: "On each web page, are groups of similar content (such as groups of links) properly structured?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "10.1",
           thematic: "presentation",
-          criterion: "Dans chaque page web, les feuilles de style (CSS) sont-elles utilisées pour gérer la mise en forme de manière exclusive ?",
+          criterion: "Are style sheets (CSS) used exclusively to control the formatting of every web page?",
           status: "C",
           pages: ["All"]
         },
         {
           id: "10.2",
           thematic: "presentation",
-          criterion: "Le contenu textuel reste-t-il entièrement visible et lisible lorsque les feuilles de style sont désactivées ?",
+          criterion: "Does the text content remain fully visible and readable when style sheets are disabled?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "10.3",
           thematic: "presentation",
-          criterion: "Dans chaque page web, l’information ne doit pas être véhiculée uniquement par la forme, la taille ou la position d’un élément. Cette règle est-elle respectée ?",
+          criterion: "On every web page, information must not be conveyed solely through the shape, size, or position of an element. Is this rule being followed?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "10.4",
           thematic: "presentation",
-          criterion: "Le texte reste-t-il lisible et l'interface utilisable lorsque la taille des caractères est augmentée jusqu’à 200% (zoom texte seul) ?",
+          criterion: "Is the text still readable and the interface still usable when the font size is increased to 200% (text-only zoom)?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "10.5",
           thematic: "presentation",
-          criterion: "Dans chaque page web, les déclarations de CSS ne bloquent pas le redimensionnement du texte par l'utilisateur. Cette règle est-elle respectée ?",
+          criterion: "On every web page, CSS declarations do not prevent users from resizing the text. Is this rule being followed?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "10.6",
           thematic: "presentation",
-          criterion: "Le contenu reste-t-il entièrement visible et fonctionnel lors d'un zoom d'écran à 400% sans faire apparaître de barre de défilement horizontale (Responsive / Reflow) ?",
+          criterion: "Does the contne tremain fully visible and functional when the screen is zoomed to 400% withotu a horizontal scroll bar appearing (Responsive / Reflow)?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "10.7",
           thematic: "presentation",
-          criterion: "Dans chaque page web, le contraste des textes reste-t-il suffisant lors de l'utilisation de polices de caractères ou de styles personnalisés ?",
+          criterion: "On every web page, is there sufficient text contrast when using custom fonts or styles?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "10.8",
           thematic: "presentation",
-          criterion: "Pour chaque page web, les espacements de texte personnalisés par l'utilisateur (interligne, espace entre les mots/lettres) ne provoquent pas de perte de contenu ou de chevauchement ?",
+          criterion: "For each web page, do the text spacing settings customized by the user (line spacing, spacing between words/letters) cause any loss of content or overlapping?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "10.9",
           thematic: "presentation",
-          criterion: "Dans chaque page web, les contenus cachés par défaut restent-ils invisibles pour les technologies d’assistance tant qu'ils ne sont pas activés ?",
+          criterion: "On every web page, does content that is hidden by default remain invisible to assistive technologies until it is enabled?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "10.10",
           thematic: "presentation",
-          criterion: "Dans chaque page web, l’utilisateur peut-il contrôler les animations, clignotements ou défilements automatiques de contenus ?",
+          criterion: "On every web page, can the user control animations, flashing, or automatic scrolling of content?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "10.11",
           thematic: "presentation",
-          criterion: "L’affichage d’un contenu additionnel au survol de la souris ou au focus du clavier (comme une infobulle) est-il contrôlable par l’utilisateur ?",
+          criterion: "Can the user control the display of additional content when the mouse hovers over an element or when the keyboard focus is on it (such as a tooltip)?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "10.12",
           thematic: "presentation",
-          criterion: "Le site ne doit pas imposer une orientation d’affichage unique (portrait ou paysage) à moins d'une contrainte technique absolue. Cette règle est-elle respectée ?",
+          criterion: "The website should not require a single display orientation (portrait or landscape) unless there is an absolute technical constraint. Is this rule being followed?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "10.13",
           thematic: "presentation",
-          criterion: "Les données de formulaires ou d’interfaces complexes restent-elles compréhensibles indépendamment de la mise en page choisie ?",
+          criterion: "Is the data from forms or complex interfaces still understandable regardless of the chosen layout?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "10.14",
           thematic: "presentation",
-          criterion: "Les textes justifiés, difficiles à lire pour les personnes dyslexiques, sont-ils évités ou désactivables ?",
+          criterion: "Is justified text, which can be difficult for people with dyslexia to read, avoided or can it be turned off?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "11.1",
           thematic: "forms",
-          criterion: "Chaque champ de formulaire a-t-il une étiquette (label) textuelle ?",
+          criterion: "Does each form field have a text label?",
           status: "C",
           pages: ["Contact Modal","Report"],
         },
@@ -1615,7 +1615,7 @@ export const accessibilityReport: AccessibilityReport = {
           id: "11.2",
           thematic: "forms",
           criterion:
-            "Chaque étiquette de champ est-elle correctement associée à son champ respectif (via l'attribut for et id) ?",
+            "Is each field label correctly associated with its respective field (using the 'for' and 'id' attributes)?",
           status: "C",
           pages: ["Contact Modal","Report"],
         },
@@ -1623,7 +1623,7 @@ export const accessibilityReport: AccessibilityReport = {
           id: "11.3",
           thematic: "forms",
           criterion:
-            "Dans chaque formulaire, les étiquettes de champs ayant la même fonction ou le même nom sont-elles différenciées si nécessaire ?",
+            "In each form, are field labels with the same function or name distinguished from one another when necessary?",
           status: "C",
           pages: ["Contact Modal","Report"],
         },
@@ -1631,7 +1631,7 @@ export const accessibilityReport: AccessibilityReport = {
           id: "11.4",
           thematic: "forms",
           criterion:
-            "Dans chaque formulaire, les champs de même nature ou liés entre eux sont-ils regroupés sémantiquement (<fieldset>, <legend>) ?",
+            "In each form, are fields of the same type or that are related to one another grouped semantically (<fieldset>, <legend>)?",
           status: "C",
           pages: ["Contact Modal","Report"],
         },
@@ -1639,16 +1639,16 @@ export const accessibilityReport: AccessibilityReport = {
           id: "11.5",
           thematic: "forms",
           criterion:
-            "Dans chaque formulaire, les indications sur le format attendu des saisies ou sur le caractère obligatoire d'un champ sont-elles accessibles ?",
+            "In each form, are instructions regarding the expected input format or whether a field is required clearly visible?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "11.6",
           thematic: "forms",
           criterion:
-            "Les messages d’erreur générés lors de la soumission d'un formulaire sont-ils explicites, faciles à localiser et liés aux champs concernés ?",
+            "Are the error messages generated when a form is submitted clear, easy to localte, and linked to the relevant fields?",
           status: "C",
           pages: ["Contact Modal","Report"],
         },
@@ -1656,25 +1656,25 @@ export const accessibilityReport: AccessibilityReport = {
           id: "11.7",
           thematic: "forms",
           criterion:
-            "Pour chaque message d'erreur de formulaire, des suggestions de correction sont-elles proposées à l'utilisateur si elles sont connues ?",
+            "For each form error message, are correction suggestions provided to the user if they are available?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "11.8",
           thematic: "forms",
           criterion:
-            "Les formulaires qui traitent des données juridiques, financières ou de tests permettent-ils à l'utilisateur de vérifier, corriger ou annuler sa saisie avant validation définitive ?",
+            "Do forms that handle legal, financial, or test data allow users ot review, correct, or cancel their entires before final submission?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "11.9",
           thematic: "forms",
           criterion:
-            "Les champs qui attendent des informations personnelles courantes de l'utilisateur permettent-ils le remplissage automatique (attribut autocomplete) ?",
+            "Do the fields that require common personal information from the user support autocomplete?",
           status: "NC",
           pages: ["Contact Modal","Report"],
         },
@@ -1682,7 +1682,7 @@ export const accessibilityReport: AccessibilityReport = {
           id: "11.10",
           thematic: "forms",
           criterion:
-            "Chaque bouton de formulaire a-t-il un intitulé textuel explicite qui indique sa fonction ?",
+            "Does each form button have a clear label that explains its function?",
           status: "C",
           pages: ["Contact Modal","Report"],
         },
@@ -1690,7 +1690,7 @@ export const accessibilityReport: AccessibilityReport = {
           id: "11.11",
           thematic: "forms",
           criterion:
-            " Dans chaque formulaire, le contrôle de la saisie n'est pas bloquant et s'exécute de manière accessible. Cette règle est-elle respectée ?",
+            "In each form, input validation does not block the user and is implemented in an accessible manner. Is this rule being followed?",
           status: "C",
           pages: ["Contact Modal","Report"],
         },
@@ -1698,7 +1698,7 @@ export const accessibilityReport: AccessibilityReport = {
           id: "11.12",
           thematic: "forms",
           criterion:
-            "L'utilisateur n'est pas soumis à une limite de temps pour remplir un formulaire ou cette limite est prolongeable. Cette règle est-elle respectée ?",
+            "The user is not subject to a time limit for completing a form, or that time limit can be extended. Is this rule being followed?",
           status: "C",
           pages: ["Contact Modal","Report"],
         },
@@ -1706,29 +1706,29 @@ export const accessibilityReport: AccessibilityReport = {
           id: "11.13",
           thematic: "forms",
           criterion:
-            "L'utilisation d'un mécanisme de sécurité (comme un CAPTCHA) est-elle accessible ou doublée d'une alternative accessible ?",
+            "Is the use of a security mechanism (such as a CAPTCHA) accessible, or is there an accessible alternative available?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "12.1",
           thematic: "navigation",
-          criterion: "Chaque page web contient-elle un lien d'évitement (skip-link) fonctionnel permettant de naviguer directement au contenu principal ?",
+          criterion: "Does every web page contain a working skip link that allows users to navigate directly to the main content?",
           status: "C",
           pages: ["All"],
         },
         {
           id: "12.2",
           thematic: "navigation",
-          criterion: "Le lien d'évitement est-il visible ou devient-il visible lors de la prise de focus au clavier ?",
+          criterion: "Is the skip link visible, or does it become visible when the focus is moved to it using the keyboard?",
           status: "C",
           pages: ["All"],
         },
         {
           id: "12.3",
           thematic: "navigation",
-          criterion: "La prise de focus clavier est-elle parfaitement visible sur tous les éléments interactifs de la page (liens, boutons, champs) ?",
+          criterion: "Is the keyboard focus clearly visible on all interactive elements on the page (links, buttons, fields)?",
           status: "C",
           pages: ["All"],
         },
@@ -1736,138 +1736,138 @@ export const accessibilityReport: AccessibilityReport = {
           id: "12.4",
           thematic: "navigation",
           criterion:
-            "L’ordre de tabulation au clavier (touche Tab) suit-il un ordre logique et prévisible pour l'utilisateur ?",
+            "Does the tab order on the keyboard (Tab key) follow a logicial and predictable sequence for the user?",
           status: "C",
           pages: ["All"],
         },
         {
           id: "12.5",
           thematic: "navigation",
-          criterion: "La navigation au clavier ne doit pas bloquer le focus sur un élément de manière définitive (absence de piège à focus hors modales contrôlées) ?",
+          criterion: "Should keyboard navigation prevent the focus from becoming permanently stuck on an element (no focus traps outside of controlled modals)?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "12.6",
           thematic: "navigation",
-          criterion: "Le site propose-t-il au moins deux méthodes de navigation différentes pour accéder aux pages (ex: menu de navigation principal ET plan du site ou moteur de recherche) ?",
+          criterion: "Does the site offer at least two different navigation methods for accessing pages (e.g: main navigation menu AND site map or search engine)?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "12.7",
           thematic: "navigation",
-          criterion: "Dans chaque page web, des indicateurs permettent-ils à l’utilisateur de localiser sa position dans le site (fil d'Ariane, état actif dans le menu) ?",
+          criterion: "Does each web page include indicators that help users determine their location within the site (breadcrumb trail, active status in the menu)?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "12.8",
           thematic: "navigation",
-          criterion: "Dans chaque page web, la zone de contenu principal est-elle facilement identifiable sémantiquement ?",
+          criterion: "On each web page, is the main content area easily identifiable semantically?",
           status: "C",
           pages: ["All"],
         },
         {
           id: "12.9",
           thematic: "navigation",
-          criterion: "La page web propose-t-elle des mécanismes pour faciliter la navigation rapide au sein du contenu textuel (ancres de table des matières par exemple) ?",
+          criterion: "Does the web page provide features to facilitate quick navigation within the text content (such as table of contents links)?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "12.10",
           thematic: "navigation",
-          criterion: "Les raccourcis clavier intégrés au site web sont-ils documentés et contrôlables ?",
+          criterion: "Are the keyboard shortcuts built into the website documented and testable?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "12.11",
           thematic: "navigation",
-          criterion: "Les gestes complexes requis par l'interface tactile (comme le glisser-déposer) peuvent-ils être exécutés par des gestes simples (simples clics ou boutons fléchés) ?",
+          criterion: "Can the complex gestures required by the touchscreen interface (such as drag-and-drop) be performed using simple gestures (such as single clicks or arrow buttons)?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "13.1",
           thematic: "consultation",
-          criterion: "Pour chaque document en téléchargement (PDF, Word, etc.), existe-t-il une version accessible ou une alternative textuelle équivalente ?",
+          criterion: "For each downloadable document (PDF, Word, etc.), is there an accessible version or an equivalent text alternative?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "13.2",
           thematic: "consultation",
-          criterion: "Chaque document en téléchargement accessible respecte-t-il les règles d'accessibilité propres à son format ?",
+          criterion: "Does every downloadable document comply with the accessibility guidelines specific to its format?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "13.3",
           thematic: "consultation",
-          criterion: "Pour chaque page web, les contenus additionnels en mouvement ou mis à jour automatiquement (carrousels, flux de actus) sont-ils contrôlables ?",
+          criterion: "For each web page, can additional content that moves or updates automatically (such as carousels and news feeds) be controlled?",
           status: "C",
           pages: ["All"],
         },
         {
           id: "13.4",
           thematic: "consultation",
-          criterion: "Les changements brusques de contexte (comme l'ouverture automatique d'une nouvelle fenêtre ou la redirection instantanée) ne doivent pas se produire sans en avertir l'utilisateur. Cette règle est-elle respectée ?",
+          criterion: "Sudden changes in context (such as a new window opening automatically or an instant redirect) should not occur without notifying the user. Is this rule being followed?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "13.5",
           thematic: "consultation",
-          criterion: "Les expressions inhabituelles, idiotismes, abréviations ou termes techniques font-ils l'objet d'une définition sémantique ou d'une explication accessible ?",
+          criterion: "Are unusual expressions, idioms, abbreviations, or technical terms provided with a semantic definition or an accessible explanation?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "13.6",
           thematic: "consultation",
-          criterion: "Les textes complexes ou de niveau de lecture élevé proposent-ils une version simplifiée ou un résumé en langage clair (Facile à Lire et à Comprendre - FALC) si nécessaire ?",
+          criterion: "Do complex texts or those with a high reading level offer a simplified version or a summary in plain language (Easy-to-Read and Understand) when necessary?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "13.7",
           thematic: "consultation",
-          criterion: "Le site ne provoque pas de réactions physiques ou de crises d'épilepsie liées à des flashs ou des variations lumineuses rapides (fréquence supérieure à 3 flashs par seconde). Cette règle est-elle respectée ?",
+          criterion: "The website does not cause physical reactions or epileptic seizures related to flashes or rapid changes in light (at a rate of more than 3 flashes per second). Is this rule being followed?",
           status: "C",
           pages: ["All"],
         },
         {
           id: "13.8",
           thematic: "consultation",
-          criterion: "L'accès aux fonctionnalités du site ne dépend pas d’une action matérielle exclusive (comme secouer le téléphone ou utiliser obligatoirement une caméra). Cette règle est-elle respectée ?",
+          criterion: "Access to the site's features does not depend on a specific physical action (such as shaking the phone or being required to use a camera). Is this rule being followed?",
           status: "C",
           pages: ["All"],
         },
         {
           id: "13.9",
           thematic: "consultation",
-          criterion: "Les sessions utilisateur qui expirent automatiquement (déconnexion de sécurité) permettent-elles de sauvegarder les données ou d'étendre le délai avant coupure ?",
+          criterion: "For user sessions that expire automatically (security logout), is it possible to save the data or extend the time before the session is terminated?",
           status: "NA",
           pages: [],
-          justification: "Aucun contenu de ce type n'est présent sur l'ensemble du site."
+          justification: "There is no content of this type anywhere on the site."
         },
         {
           id: "13.10",
           thematic: "consultation",
-          criterion: "Les composants d’interface utilisateur ou les icônes identiques d’une page à l’autre gardent-ils un nom accessible et une fonction cohérents sur l'ensemble du site ?",
+          criterion: "Do user interface components or icons that are identical across pages maintain consistent, accessible names and functions throughout the site?",
           status: "C",
           pages: ["All"],
         },

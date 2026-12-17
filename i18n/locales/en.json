@@ -369,6 +369,15 @@
     }
   },
   "accessibility-report": {
+    "global_conformity": "Global Conformity",
+    "criterion_conformity": "Criterion Conformity",
+    "non_conformity": "Non Conformity",
+    "non_applicable": "Non Applicable",
+    "regulatory_status": "Regulatory Status:",
+    "fully_compliant": "Fully Compliant",
+    "partially_compliant": "Partially Compliant",
+    "non_compliant": "Non Compliant",
+    "accessibility_issues": "Accessibility issues have been identified on the following pages:",
     "test_environment": {
       "keyboard_navigation": "Exhaustive keyboard navigation (Tab, Escape, Enter)"
     }

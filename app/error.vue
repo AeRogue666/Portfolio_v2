@@ -24,7 +24,7 @@ const accessibilityStore = useAccessibilityStore(),
             color: 'neutral',
             size: 'xl',
             icon: 'fa7-solid:arrow-left',
-            class: 'rounded-xl'
+            class: 'bg-(--bg-2) text-(--text) rounded-xl'
         }" :ui="{
             statusCode: 'font-semibold lg:text-center fs-small tracking-widest uppercase',
             statusMessage: 'fs-heading text-(--text)',

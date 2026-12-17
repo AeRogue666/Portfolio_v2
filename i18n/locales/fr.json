@@ -369,6 +369,15 @@
     }
   },
   "accessibility-report": {
+    "global_conformity": "Conformité globale",
+    "criterion_conformity": "Critères Conformes",
+    "non_conformity": "Non-Conformités",
+    "non_applicable": "Non Applicable",
+    "regulatory_status": "Statut réglementaire :",
+    "fully_compliant": "Totalement conforme",
+    "partially_compliant": "Partiellement conforme",
+    "non_compliant": "Non conforme",
+    "accessibility_issues": "Des défauts d'accessibilité ont été identifiés sur les pages suivantes :",
     "test_environment": {
       "keyboard_navigation": "Navigation clavier exhaustive (Tab, Échap, Entrée)"
     }

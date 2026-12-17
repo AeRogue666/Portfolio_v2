@@ -90,15 +90,15 @@ const pagesScores = computed(() => {
         let nonApplicable = 0;
 
         criteriaList.forEach((c) => {
-            if (c.status === "C") conforme++; 
+            if (c.status === "C") conforme++;
             else if (c.status === "NC") nonConforme++; // && Array.isArray(c.pages)
             else if (c.status === "NA") nonApplicable++;
         });
 
         const applicable = conforme + nonConforme;
         const score = applicable > 0
-        ? Math.round((conforme / applicable) * 100)
-        : 0;
+            ? Math.round((conforme / applicable) * 100)
+            : 0;
 
         return {
             ...pageData,
@@ -256,7 +256,7 @@ if (reportData.value) {
                 <!-- Taux Global de Conformité -->
                 <div class="flex flex-col bg-(--bg-2) p-4 border border-transparent rounded-xl">
                     <span class="fs-small text-(--text-muted) uppercase font-semibold tracking-wider">
-                        Conformité globale
+                        {{ t('accessibility-report.global_conformity') }}
                     </span>
                     <span class="text-4xl font-bold text-(--text) mt-1">
                         {{ stats.conformePercent }}
@@ -266,7 +266,7 @@ if (reportData.value) {
                 <!-- Critères Conformes -->
                 <div class="flex flex-col bg-(--bg-2) p-4 border border-transparent rounded-xl">
                     <span class="fs-small text-(--text-muted) uppercase font-semibold tracking-wider">
-                        Critères Conformes
+                        {{ t('accessibility-report.criterion_conformity') }}
                     </span>
                     <span class="text-4xl font-bold text-(--text) mt-1">
                         {{ stats.conformes }}
@@ -276,7 +276,7 @@ if (reportData.value) {
                 <!-- Critères Non-Conformes -->
                 <div class="flex flex-col bg-(--bg-2) p-4 border border-transparent rounded-xl">
                     <span class="fs-small text-(--text-muted) uppercase font-semibold tracking-wider">
-                        Non-Conformités
+                        {{ t('accessibility-report.non_conformity') }}
                     </span>
                     <span class="text-4xl font-bold text-(--text) mt-1">
                         {{ stats.nonConformes }}
@@ -286,33 +286,38 @@ if (reportData.value) {
                 <!-- Critères Non-Applicables -->
                 <div class="flex flex-col bg-(--bg-2) p-4 border border-transparent rounded-xl">
                     <span class="fs-small text-(--text-muted) uppercase font-semibold tracking-wider">
-                        Non Applicable
+                        {{ t('accessibility-report.non_applicable') }}
                     </span>
                     <span class="text-4xl font-bold text-(--text) mt-1">
-                        {{ stats.nonApplicables }} <span class="text-sm font-normal text-(--text-muted)">sur {{
+                        {{ stats.nonApplicables }} <span class="text-sm font-normal text-(--text-muted)">/ {{
                             stats.total
-                            }}</span>
+                        }}</span>
                     </span>
                 </div>
 
                 <!-- Mention du statut réglementaire -->
-                <p class="fs-body mt-4">
-                    Statut réglementaire :
-                    <span v-if="stats.conformePercent === 100" class="font-semibold text-(--success)">
-                        Totalement conforme
-                    </span>
-                    <span v-if="stats.conformePercent >= 50" class="font-semibold text-(--warning)">
-                        Partiellement conforme
-                    </span>
-                    <span v-else class="font-semibold text-(--danger)">
-                        Non conforme
-                    </span>
-                </p>
+                <div class="flex flex-col">
+                    <p class="fs-body mt-4 text-(--text-2)">
+                        {{ t('accessibility-report.regulatory_status') }}
+                    </p>
+                    <p class="fs-body mt-4 text-(--text)">
+                        <span v-if="stats.conformePercent === 100"
+                            class="font-semibold p-2 border-2 border-(--success) rounded-xl">
+                            {{ t('accessibility-report.fully_compliant') }}
+                        </span>
+                        <span v-if="stats.conformePercent >= 50" class="font-semibold p-2 border-2 border-(--warning) rounded-xl">
+                            {{ t('accessibility-report.partially_compliant') }}
+                        </span>
+                        <span v-else class="font-semibold p-2 border-2 border-(--danger) rounded-xl">
+                            {{ t('accessibility-report.non_compliant') }}
+                        </span>
+                    </p>
+                </div>
 
                 <!-- Liste automatique des pages avec anomalies -->
                 <div v-if="stats.pagesAnomalies && stats.pagesAnomalies.length > 0" class="fs-body mt-4">
                     <p>
-                        Des défauts d'accessibilité ont été identifiés sur les pages suivantes :
+                        {{ t('accessibility-report.accessibility_issues') }}
                         <code class="mx-0.5 px-1.5 py-0.5 bg-(--bg-3) text-sm rounded"
                             v-for="page in stats.pagesAnomalies" :key="page">
                     {{ page }}
@@ -322,7 +327,9 @@ if (reportData.value) {
             </div>
 
             <div class="mb-6 p-4 bg-(--bg-2) rounded-lg border-l-4 border-blue-500">
-                <h3 class="font-semibold mb-2 fs-subtitle">{{ reportData.technologiesTitle }}</h3>
+                <h3 class="font-semibold mb-2 fs-subtitle">
+                    {{ reportData.technologiesTitle }}
+                </h3>
                 <ul class="fs-small text-(--text-2) space-y-1">
                     <li v-for="tech in technologiesMap" :key="tech.value">
                         <UIcon :name="`fa7-solid:${tech.icon}`" size="xl" aria-hidden="true" />
@@ -332,7 +339,9 @@ if (reportData.value) {
             </div>
 
             <div class="mb-6 p-4 bg-(--bg-2) rounded-lg border-l-4 border-blue-500">
-                <h3 class="font-semibold mb-2 fs-subtitle">{{ reportData.testEnvironmentTitle }}</h3>
+                <h3 class="font-semibold mb-2 fs-subtitle">
+                    {{ reportData.testEnvironmentTitle }}
+                </h3>
                 <ul class="fs-small text-(--text-2) space-y-1">
                     <li v-for="test in testEnvironmentMap" :key="test.value">
                         <UIcon :name="`fa7-solid:${test.icon}`" size="xl" aria-hidden="true" />
@@ -397,7 +406,9 @@ if (reportData.value) {
 
         <!-- Tableau RGAA avec filtres -->
         <section class="mb-12" aria-labelledby="rgaa-heading">
-            <h2 id="rgaa-heading" class="font-bold mb-4 fs-title">{{ reportData.rgaaTitle }}</h2>
+            <h2 id="rgaa-heading" class="font-bold mb-4 fs-title">
+                {{ reportData.rgaaTitle }}
+            </h2>
 
             <!-- Filtres -->
             <div class="grid grid-cols-1 md:grid-cols-3 mb-6 gap-4 overflow-x-auto">
@@ -472,7 +483,7 @@ if (reportData.value) {
                             </th>
                             <td class="text-center px-4 py-3 font-medium fs-body">
                                 <span class="inline-block px-2 py-1 rounded"
-                                    :class="`bg-${getThematicColor(criteria.thematic)}-500/20`">
+                                    :class="`border-2 border-${getThematicColor(criteria.thematic)}-500`">
                                     {{ getThematicLabel(criteria.thematic) }}
                                 </span>
                             </td>
@@ -567,7 +578,7 @@ if (reportData.value) {
             <div class="space-y-4">
                 <div v-for="item in reportData.glossary" :key="item.term"
                     class="p-4 bg-(--bg-2) rounded-1g border border-(--border-subtle)">
-                    <h3 class="font-bold text-blue-500 mb-2 fs-subtitle">
+                    <h3 class="font-bold text-(--text-2) mb-2 fs-subtitle">
                         {{ item.term }}
                     </h3>
                     <p class="fs-body text-(--text-2)">{{ item.definition }}</p>
